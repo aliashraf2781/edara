@@ -8,6 +8,7 @@ import { useDict } from '~/lib/i18n/use-dict'
 import { Button } from '~/ui/button'
 import { Card, CardBody, CardHeader } from '~/ui/card'
 import { DataTable, type Column } from '~/ui/data-table'
+import { Dialog } from '~/ui/dialog'
 import { EmptyState } from '~/ui/empty-state'
 import { ErrorState } from '~/ui/error-state'
 import { Field } from '~/ui/field'
@@ -26,6 +27,7 @@ import {
   useImportReport,
   isImportPending,
   isImportStalled,
+  useDeleteImport,
   useTermCheck,
   useUploadResults,
 } from '../../api/imports'
@@ -35,6 +37,7 @@ import { schoolKeys } from '../../api/keys'
 import type { AcademicYear, ImportReport } from '../../api/types'
 import { useCurrentYearTerms, useCurriculumNames, yearLabel } from '../../api/use-options'
 import { AcademicYearField, GradeField } from '../../components/term-grade-fields'
+import { useSchoolSession } from '../../auth/session-context'
 import { schoolText } from '../../school.i18n'
 import { ImportReportPanel } from './import-report-panel'
 import { importsText } from './imports.i18n'
@@ -92,6 +95,24 @@ export function ImportsScreen() {
   const queryClient = useQueryClient()
   const history = useImportHistory()
   const upload = useUploadResults()
+  // Deleting an uploaded file: the school's owner and admins (the endpoint is theirs only).
+  const { can } = useSchoolSession()
+  const deleteImport = useDeleteImport()
+  const [deleting, setDeleting] = useState<ImportReport | null>(null)
+  const [alsoResults, setAlsoResults] = useState(false)
+
+  const confirmDelete = async () => {
+    if (!deleting) return
+    try {
+      await deleteImport.mutateAsync({ id: String(deleting.id), withResults: alsoResults })
+      if (reportId === String(deleting.id)) setReportId(null)
+      notify('success', text.deleted)
+      setDeleting(null)
+      setAlsoResults(false)
+    } catch (error) {
+      notifyError(error, shell.error.title)
+    }
+  }
   const terms = useAllExamPeriods()
   const years = useAcademicList<AcademicYear>('academic-years', {})
   const { year: currentYear, options: schoolTermOptions } = useCurrentYearTerms()
@@ -253,9 +274,23 @@ export function ImportsScreen() {
       key: 'open',
       header: text.historyColumns.details,
       cell: (row) => (
-        <Button variant="ghost" onClick={() => setReportId(String(row.id))}>
-          {text.view} #{row.id}
-        </Button>
+        <span className="flex items-center gap-1">
+          <Button variant="ghost" onClick={() => setReportId(String(row.id))}>
+            {text.view} #{row.id}
+          </Button>
+          {can.isAdmin && row.status !== 'processing' ? (
+            <Button
+              variant="ghost"
+              destructive
+              onClick={() => {
+                setAlsoResults(false)
+                setDeleting(row)
+              }}
+            >
+              {text.deleteUpload}
+            </Button>
+          ) : null}
+        </span>
       ),
     },
   ]
@@ -462,6 +497,43 @@ export function ImportsScreen() {
           />
         )}
       </div>
+
+      <Dialog
+        open={deleting !== null}
+        onClose={() => setDeleting(null)}
+        title={text.deleteTitle}
+        busy={deleteImport.isPending}
+        footer={
+          <>
+            <Button onClick={() => setDeleting(null)} disabled={deleteImport.isPending}>
+              {shell.common.cancel}
+            </Button>
+            <Button variant="primary" destructive loading={deleteImport.isPending} onClick={() => void confirmDelete()}>
+              {text.deleteConfirm}
+            </Button>
+          </>
+        }
+      >
+        <p dir="auto" className="font-medium text-ink">
+          {deleting?.file_name}
+        </p>
+        <p>{text.deleteBody}</p>
+        {deleting && deleting.imported_rows > 0 ? (
+          <label className="flex items-start gap-3 text-small text-ink">
+            <input
+              type="checkbox"
+              className="mt-1 size-4 shrink-0"
+              checked={alsoResults}
+              disabled={deleteImport.isPending}
+              onChange={(event) => setAlsoResults(event.target.checked)}
+            />
+            <span className="flex flex-col gap-1">
+              <span className="font-medium">{text.alsoResults(deleting.imported_rows)}</span>
+              <span className="text-muted">{text.alsoResultsHint}</span>
+            </span>
+          </label>
+        ) : null}
+      </Dialog>
     </div>
   )
 }

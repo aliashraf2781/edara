@@ -178,6 +178,19 @@ export function useUploadResults() {
   })
 }
 
+/**
+ * Deletes an uploaded file (record and stored copy). The results it saved stay unless `withResults`
+ * is set; results under review or approved are never deleted (the server answers 422).
+ */
+export function useDeleteImport() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: ({ id, withResults }: { id: string; withResults: boolean }) =>
+      schoolApi.del<{ removedResults: number }>(`/school/result-imports/${id}${withResults ? '?with_results=1' : ''}`),
+    onSuccess: () => client.invalidateQueries({ queryKey: schoolKeys.all }),
+  })
+}
+
 /** Poll every 4s while an import is queued/processing, give up after 3 minutes. */
 export const IMPORT_POLL_MS = 4000
 export const IMPORT_POLL_LIMIT_MS = 3 * 60 * 1000

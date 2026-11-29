@@ -21,6 +21,13 @@ export const importsText: Dict<{
   termKeep: string
   termUnclear: string
   termNoOptions: string
+  deleteUpload: string
+  deleteTitle: string
+  deleteBody: string
+  deleteConfirm: string
+  deleted: string
+  alsoResults: (count: number) => string
+  alsoResultsHint: string
   termLoadFailed: string
   yearDetectionFailed: string
   file: string
@@ -86,6 +93,13 @@ export const importsText: Dict<{
     currentYear: (year) => `العام الدراسي الحالي: ${year}`,
     termUnclear: 'الملف لا يوضح الترم. اختر الترم ثم أعد الرفع.',
     termNoOptions: 'لا توجد أي ترمات في المدرسة بعد. تواصل مع إدارة المنصة ثم أعد الرفع.',
+    deleteUpload: 'مسح',
+    deleteTitle: 'مسح هذا الملف المرفوع؟',
+    deleteBody: 'يُمسح سجل الرفع والملف المخزَّن، ويمكنك رفعه من جديد. النتائج التي حُفظت منه تبقى كما هي.',
+    deleteConfirm: 'مسح الملف',
+    deleted: 'تم مسح الملف.',
+    alsoResults: (count) => `امسح أيضًا النتائج التي حُفظت من هذا الملف (${count})`,
+    alsoResultsHint: 'لا تُمسح النتائج التي أصبحت قيد المراجعة أو معتمدة، وإن وُجدت منها لا يُمسح شيء.',
     termLoadFailed: 'تعذر تحميل الترمات. يمكنك الرفع، وسنطلب منك اختيار الترم إن لم يتضح من الملف.',
     yearDetectionFailed: 'لم نتمكن من التعرف على العام الدراسي من هذا الملف — اختره يدويًا ثم أعد الرفع.',
     file: 'ملف النتائج',
@@ -176,6 +190,13 @@ export const importsText: Dict<{
     currentYear: (year) => `Current academic year: ${year}`,
     termUnclear: "The file doesn't say which term it is for. Pick the term, then upload again.",
     termNoOptions: 'This school has no terms yet. Contact the platform admin, then upload again.',
+    deleteUpload: 'Delete',
+    deleteTitle: 'Delete this uploaded file?',
+    deleteBody: 'The upload record and the stored file are deleted, and you can upload it again. The results saved from it stay as they are.',
+    deleteConfirm: 'Delete file',
+    deleted: 'The file was deleted.',
+    alsoResults: (count) => `Also delete the results saved from this file (${count})`,
+    alsoResultsHint: 'Results already under review or approved are never deleted; if there are any, nothing is deleted.',
     termLoadFailed: "Couldn't load the terms. You can still upload, and you'll be asked for the term if the file doesn't make it clear.",
     yearDetectionFailed: "Couldn't detect the academic year from this file — pick it manually, then upload again.",
     file: 'Results file',
