@@ -179,14 +179,15 @@ export function useUploadResults() {
 }
 
 /**
- * Deletes an uploaded file (record and stored copy). The results it saved stay unless `withResults`
- * is set; results under review or approved are never deleted (the server answers 422).
+ * Deletes an uploaded file together with the data it brought: its results and the students it
+ * created. The school's structure is never touched; results under review or approved block it
+ * (the server answers 422).
  */
 export function useDeleteImport() {
   const client = useQueryClient()
   return useMutation({
-    mutationFn: ({ id, withResults }: { id: string; withResults: boolean }) =>
-      schoolApi.del<{ removedResults: number }>(`/school/result-imports/${id}${withResults ? '?with_results=1' : ''}`),
+    mutationFn: (id: string) =>
+      schoolApi.del<{ removedResults: number; removedStudents: number }>(`/school/result-imports/${id}`),
     onSuccess: () => client.invalidateQueries({ queryKey: schoolKeys.all }),
   })
 }

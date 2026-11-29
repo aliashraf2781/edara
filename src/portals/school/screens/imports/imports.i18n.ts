@@ -25,9 +25,8 @@ export const importsText: Dict<{
   deleteTitle: string
   deleteBody: string
   deleteConfirm: string
-  deleted: string
-  alsoResults: (count: number) => string
-  alsoResultsHint: string
+  deleteKeeps: string
+  deleted: (students: number, results: number) => string
   termLoadFailed: string
   yearDetectionFailed: string
   file: string
@@ -95,11 +94,10 @@ export const importsText: Dict<{
     termNoOptions: 'لا توجد أي ترمات في المدرسة بعد. تواصل مع إدارة المنصة ثم أعد الرفع.',
     deleteUpload: 'مسح',
     deleteTitle: 'مسح هذا الملف المرفوع؟',
-    deleteBody: 'يُمسح سجل الرفع والملف المخزَّن، ويمكنك رفعه من جديد. النتائج التي حُفظت منه تبقى كما هي.',
-    deleteConfirm: 'مسح الملف',
-    deleted: 'تم مسح الملف.',
-    alsoResults: (count) => `امسح أيضًا النتائج التي حُفظت من هذا الملف (${count})`,
-    alsoResultsHint: 'لا تُمسح النتائج التي أصبحت قيد المراجعة أو معتمدة، وإن وُجدت منها لا يُمسح شيء.',
+    deleteBody: 'سيُمسح سجل الرفع والملف المخزَّن، وكذلك الطلاب الذين أضافهم هذا الملف ودرجاتهم. يمكنك رفعه من جديد بعد ذلك.',
+    deleteKeeps: 'الهيكل الدراسي (الصفوف والمواد والفصول والأعوام) لا يتأثر، ولا يُمسح طلاب كانوا موجودين قبل الرفع. وإن كانت نتائج من هذا الملف قيد المراجعة أو معتمدة فلا يُمسح شيء.',
+    deleteConfirm: 'مسح الملف وبياناته',
+    deleted: (students, results) => `تم مسح الملف: ${students} طالب و${results} نتيجة.`,
     termLoadFailed: 'تعذر تحميل الترمات. يمكنك الرفع، وسنطلب منك اختيار الترم إن لم يتضح من الملف.',
     yearDetectionFailed: 'لم نتمكن من التعرف على العام الدراسي من هذا الملف — اختره يدويًا ثم أعد الرفع.',
     file: 'ملف النتائج',
@@ -192,11 +190,10 @@ export const importsText: Dict<{
     termNoOptions: 'This school has no terms yet. Contact the platform admin, then upload again.',
     deleteUpload: 'Delete',
     deleteTitle: 'Delete this uploaded file?',
-    deleteBody: 'The upload record and the stored file are deleted, and you can upload it again. The results saved from it stay as they are.',
-    deleteConfirm: 'Delete file',
-    deleted: 'The file was deleted.',
-    alsoResults: (count) => `Also delete the results saved from this file (${count})`,
-    alsoResultsHint: 'Results already under review or approved are never deleted; if there are any, nothing is deleted.',
+    deleteBody: 'The upload record and the stored file are deleted, and so are the students this file added and their marks. You can upload it again afterwards.',
+    deleteKeeps: 'The academic structure (grades, subjects, classrooms, years) is not touched, and students who existed before the upload stay. If any results from this file are under review or approved, nothing is deleted.',
+    deleteConfirm: 'Delete file and its data',
+    deleted: (students, results) => `File deleted: ${students} students and ${results} results.`,
     termLoadFailed: "Couldn't load the terms. You can still upload, and you'll be asked for the term if the file doesn't make it clear.",
     yearDetectionFailed: "Couldn't detect the academic year from this file — pick it manually, then upload again.",
     file: 'Results file',

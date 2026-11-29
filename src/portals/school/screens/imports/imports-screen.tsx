@@ -99,16 +99,14 @@ export function ImportsScreen() {
   const { can } = useSchoolSession()
   const deleteImport = useDeleteImport()
   const [deleting, setDeleting] = useState<ImportReport | null>(null)
-  const [alsoResults, setAlsoResults] = useState(false)
 
   const confirmDelete = async () => {
     if (!deleting) return
     try {
-      await deleteImport.mutateAsync({ id: String(deleting.id), withResults: alsoResults })
+      const removed = await deleteImport.mutateAsync(String(deleting.id))
       if (reportId === String(deleting.id)) setReportId(null)
-      notify('success', text.deleted)
+      notify('success', text.deleted(removed.removedStudents, removed.removedResults))
       setDeleting(null)
-      setAlsoResults(false)
     } catch (error) {
       notifyError(error, shell.error.title)
     }
@@ -282,10 +280,7 @@ export function ImportsScreen() {
             <Button
               variant="ghost"
               destructive
-              onClick={() => {
-                setAlsoResults(false)
-                setDeleting(row)
-              }}
+              onClick={() => setDeleting(row)}
             >
               {text.deleteUpload}
             </Button>
@@ -518,21 +513,7 @@ export function ImportsScreen() {
           {deleting?.file_name}
         </p>
         <p>{text.deleteBody}</p>
-        {deleting && deleting.imported_rows > 0 ? (
-          <label className="flex items-start gap-3 text-small text-ink">
-            <input
-              type="checkbox"
-              className="mt-1 size-4 shrink-0"
-              checked={alsoResults}
-              disabled={deleteImport.isPending}
-              onChange={(event) => setAlsoResults(event.target.checked)}
-            />
-            <span className="flex flex-col gap-1">
-              <span className="font-medium">{text.alsoResults(deleting.imported_rows)}</span>
-              <span className="text-muted">{text.alsoResultsHint}</span>
-            </span>
-          </label>
-        ) : null}
+        <p className="text-small">{text.deleteKeeps}</p>
       </Dialog>
     </div>
   )
