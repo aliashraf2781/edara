@@ -125,6 +125,7 @@ export const resultsText: Dict<{
   print: {
     title: string
     term: string
+    yearEnd: string
     kind: string
     kindStandard: string
     kindInternational: string
@@ -295,6 +296,7 @@ export const resultsText: Dict<{
     print: {
       title: 'مستخرج رسمي بنتيجة الصف الابتدائي',
       term: 'الترم',
+      yearEnd: 'نتيجة آخر العام',
       kind: 'نوع المستخرج',
       kindStandard: 'مستخرج نتيجة',
       kindInternational: 'مستخرج نتيجة دولي',
@@ -471,6 +473,7 @@ export const resultsText: Dict<{
     print: {
       title: 'Official primary-grade result extract',
       term: 'Term',
+      yearEnd: 'Year-end result',
       kind: 'Extract type',
       kindStandard: 'Result extract',
       kindInternational: 'International result extract',

@@ -194,7 +194,14 @@ function StudentExtract() {
             className="min-w-44"
             value={term?.term_id ?? ''}
             onChange={(event) => setValue('term', event.target.value)}
-            options={data.terms.map((row) => ({ value: row.term_id, label: row.term_name }))}
+            options={data.terms.map((row) => ({
+              value: row.term_id,
+              // The second term is where a year-end result is recorded, so it says so.
+              label:
+                termNumberOf(row, reference.data?.terms ?? []) === 2
+                  ? `${row.term_name} — ${text.print.yearEnd}`
+                  : row.term_name,
+            }))}
           />
           {internationalAllowed ? (
             <Select
