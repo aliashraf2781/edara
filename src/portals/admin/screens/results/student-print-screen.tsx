@@ -60,11 +60,6 @@ function gradeAtLevel(level: number): GradeStage | undefined {
   return undefined
 }
 
-const ROUND_WORDS: Record<number, string> = {
-  1: 'الأول',
-  2: 'الثاني',
-}
-
 function termNumberOf(term: StudentTermStats, referenceTerms: readonly ReferenceTerm[]): number | undefined {
   const listed = referenceTerms.find((row) => row.id === term.term_id)?.term
   if (listed === 1 || listed === 2) return listed
@@ -180,7 +175,8 @@ function StudentExtract() {
     yearFrom: Number.isFinite(yearStart) ? String(yearStart) : '',
     yearTo: Number.isFinite(yearStart) ? String(yearStart + 1) : '',
     seatNo: data.student.seat_no,
-    round: termNumber !== undefined ? (ROUND_WORDS[termNumber] ?? '') : '',
+    // The round (الدور) is the officer's choice in the issue dialog, never derived from the term.
+    round: '',
   }
 
   return (
@@ -257,7 +253,6 @@ function StudentExtract() {
           term={term}
           gradeLevel={gradeLevel}
           international={international}
-          termNumber={termNumber}
           academicYearId={classroom?.academic_year_id}
           issue={issue}
         />
@@ -272,13 +267,11 @@ type ExtractPageProps = {
   gradeLevel: number | undefined
   /** The international-education form: primary only, three subjects. */
   international: boolean
-  /** 1 = first term, 2 = second. Promotion wording only prints on 2. */
-  termNumber: number | undefined
   academicYearId: string | undefined
   issue: IssueDetails
 }
 
-function ExtractPage({ data, term, gradeLevel, international, termNumber, academicYearId, issue }: ExtractPageProps) {
+function ExtractPage({ data, term, gradeLevel, international, academicYearId, issue }: ExtractPageProps) {
   const text = useDict(resultsText)
   const { student, school } = data
   const current = gradeLevel !== undefined ? gradeAtLevel(gradeLevel) : undefined
@@ -289,7 +282,7 @@ function ExtractPage({ data, term, gradeLevel, international, termNumber, academ
   // even when the grade level could not be read off the record.
   const stageName = international ? 'الابتدائي' : current?.stage
   const nextStageName = next?.stage
-  const roundLabel = (termNumber !== undefined ? (ROUND_WORDS[termNumber] ?? '') : '') || issue.round
+  const roundLabel = issue.round
   const seatNo = issue.seatNo !== '' ? issue.seatNo : student.seat_no
   const fullName = [student.first_name, student.father_name, student.family_name]
     .filter((part) => part !== '')

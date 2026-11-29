@@ -34,7 +34,7 @@ export function AcademicsScreen() {
 
       <Tabs label={text.title} items={items} active={tab} onChange={setTab} />
 
-      {tab === 'years' ? <YearsPanel editable={editable} /> : null}
+      {tab === 'years' ? <YearsPanel /> : null}
       {tab === 'stages' ? <StagesPanel editable={editable} /> : null}
       {tab === 'grades' ? <GradesPanel editable={editable} /> : null}
       {tab === 'classrooms' ? <ClassroomsPanel editable={editable} /> : null}

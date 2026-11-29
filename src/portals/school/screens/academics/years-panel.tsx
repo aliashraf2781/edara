@@ -10,7 +10,11 @@ import { ResourcePanel } from './resource-panel'
 
 const FIELDS = ['code', 'name', 'starts_on', 'ends_on'] as const
 
-export function YearsPanel({ editable }: { editable: boolean }) {
+/**
+ * Read-only for a school: academic years are added only by the platform admin, who creates them
+ * in every school at once (and sets which one is current).
+ */
+export function YearsPanel() {
   const text = useDict(academicsText)
   const v = useDict(validationText)
 
@@ -25,7 +29,7 @@ export function YearsPanel({ editable }: { editable: boolean }) {
     <ResourcePanel<AcademicYear, z.infer<typeof schema>>
       resource="academic-years"
       title={text.tabs.years}
-      editable={editable}
+      editable={false}
       empty={text.empty.years}
       schema={schema}
       fields={FIELDS}

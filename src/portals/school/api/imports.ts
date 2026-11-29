@@ -30,6 +30,11 @@ export type UploadResultsInput = {
    * term 1 and term 2 in one upload. `termId` is not needed (and not sent).
    */
   allTerms?: boolean
+  /**
+   * All-or-nothing: a single problem row anywhere in the file means nothing is
+   * imported. The failed import then lists every problem row it found.
+   */
+  strict?: boolean
 }
 
 /** A term the school can import into, as the term-unclear 422 lists them. */
@@ -148,9 +153,10 @@ export function useTermCheck(file: File | null, term: { id: string; academicYear
 export function useUploadResults() {
   const client = useQueryClient()
   return useMutation({
-    mutationFn: ({ file, gradeId, termId, academicYearId, allTerms }: UploadResultsInput) => {
+    mutationFn: ({ file, gradeId, termId, academicYearId, allTerms, strict }: UploadResultsInput) => {
       const form = new FormData()
       form.append('file', file)
+      if (strict) form.append('strict', '1')
       if (gradeId) form.append('grade_id', gradeId)
       if (allTerms) form.append('all_terms', '1')
       else if (termId) form.append('term_id', termId)

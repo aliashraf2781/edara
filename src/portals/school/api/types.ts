@@ -211,6 +211,10 @@ export type ImportErrorCode =
   | 'invalid_rating'
   | 'processing_error'
   | 'no_classroom_available'
+  | 'student_in_other_grade'
+  | 'result_locked'
+  | 'sheet_processing_failed'
+  | 'strict_import_rejected'
 
 export type ImportRowError = {
   row_number: number

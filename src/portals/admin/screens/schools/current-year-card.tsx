@@ -7,7 +7,8 @@ import { Select } from '~/ui/select'
 import { Stamp } from '~/ui/stamp'
 import { useToast } from '~/ui/toast'
 import { adminText } from '../../admin.i18n'
-import { useCurrentYear, useSetCurrentYear } from '../../api/academic-year'
+import { TextInput } from '~/ui/text-input'
+import { isValidYearCode, useAddYear, useCurrentYear, usePlatformYears, useSetCurrentYear } from '../../api/academic-year'
 import { PERMISSION } from '../../api/permissions'
 import { useAdminSession } from '../../auth/session-context'
 import { currentYearText } from './current-year.i18n'
@@ -28,6 +29,21 @@ export function CurrentYearCard() {
   const setYear = useSetCurrentYear()
   const [picked, setPicked] = useState('')
   const [confirming, setConfirming] = useState(false)
+  const platformYears = usePlatformYears(can(PERMISSION.viewTenants))
+  const addYear = useAddYear()
+  const [newYear, setNewYear] = useState('')
+  const newYearValid = isValidYearCode(newYear.trim())
+
+  const add = async () => {
+    const code = newYear.trim()
+    try {
+      await addYear.mutateAsync(code)
+      notify('success', text.yearAdded(code))
+      setNewYear('')
+    } catch (error) {
+      notifyError(error, shell.error.title)
+    }
+  }
 
   if (query.isError) {
     return (
@@ -46,8 +62,8 @@ export function CurrentYearCard() {
 
   const apply = async () => {
     try {
-      await setYear.mutateAsync(choice)
-      notify('success', text.updated(choice))
+      const result = await setYear.mutateAsync(choice)
+      notify('success', text.updated(choice, result.archivedResults ?? 0, result.archiveFailed?.length ?? 0))
       setPicked('')
       setConfirming(false)
     } catch (error) {
@@ -93,6 +109,44 @@ export function CurrentYearCard() {
         ) : (
           <p className="text-small text-muted">{text.readOnly}</p>
         )}
+
+        <div className="flex flex-col gap-3 border-t border-line pt-4">
+          <h3 className="text-body font-semibold text-ink">{text.yearsTitle}</h3>
+          <p className="max-w-prose text-small text-muted">{text.yearsHint}</p>
+
+          {platformYears.data ? (
+            <ul className="flex flex-wrap gap-2">
+              {platformYears.data.years.map((year) => (
+                <li key={year.code}>
+                  <Stamp tone={year.isCurrent ? 'success' : 'neutral'}>
+                    {`‎${year.code}‎ · ${text.yearSchools(year.schools, platformYears.data.schools)}`}
+                  </Stamp>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+
+          {isGlobalAdmin ? (
+            <div className="flex flex-wrap items-end gap-3">
+              <div className="w-48" dir="ltr">
+                <TextInput
+                  aria-label={text.addYear}
+                  placeholder="2027/2028"
+                  value={newYear}
+                  onChange={(event) => setNewYear(event.target.value)}
+                  disabled={addYear.isPending}
+                  aria-invalid={newYear !== '' && !newYearValid}
+                />
+              </div>
+              <Button variant="primary" disabled={!newYearValid || addYear.isPending} onClick={() => void add()}>
+                {text.addYear}
+              </Button>
+              {newYear !== '' && !newYearValid ? (
+                <p className="text-small text-attention">{text.invalidYear}</p>
+              ) : null}
+            </div>
+          ) : null}
+        </div>
       </CardBody>
 
       <ConfirmDialog

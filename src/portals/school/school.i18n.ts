@@ -6,7 +6,7 @@ export const schoolText: Dict<{
   nav: {
     dashboard: string
     academics: string
-    examPeriods: string
+    archive: string
     students: string
     results: string
     imports: string
@@ -60,7 +60,7 @@ export const schoolText: Dict<{
     nav: {
       dashboard: 'لوحة المتابعة',
       academics: 'الهيكل الدراسي',
-      examPeriods: 'فترات الامتحان',
+      archive: 'الأرشيف',
       students: 'الطلاب',
       results: 'النتائج',
       imports: 'رفع النتائج',
@@ -136,7 +136,7 @@ export const schoolText: Dict<{
     nav: {
       dashboard: 'Dashboard',
       academics: 'Academic structure',
-      examPeriods: 'Exam periods',
+      archive: 'Archive',
       students: 'Students',
       results: 'Results',
       imports: 'Upload results',

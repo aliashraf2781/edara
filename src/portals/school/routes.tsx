@@ -22,10 +22,8 @@ export const schoolRoutes: RouteObject = {
           lazy: async () => ({ Component: (await import('./screens/academics/academics-screen')).AcademicsScreen }),
         },
         {
-          path: 'exam-periods',
-          lazy: async () => ({
-            Component: (await import('./screens/exam-periods/exam-periods-screen')).ExamPeriodsScreen,
-          }),
+          path: 'archive',
+          lazy: async () => ({ Component: (await import('./screens/archive/archive-screen')).ArchiveScreen }),
         },
         {
           path: 'students',

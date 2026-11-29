@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
-import { isValidationError } from '~/lib/api/error'
+import { isApiError, isValidationError } from '~/lib/api/error'
 import { validationText } from '~/lib/forms/validation.i18n'
 import { formatDateTime } from '~/lib/format'
 import { useLocale } from '~/lib/i18n/locale-context'
@@ -202,6 +202,10 @@ export function ImportsScreen() {
       setTermRequest(null)
       setNeedsAcademicYear(false)
     } catch (error) {
+      // 409: another import for this school is still running (or this one was already
+      // confirmed). Nothing was written; the file is kept so the operator can retry.
+      if (isApiError(error) && error.status === 409) return notify('danger', text.importBusy)
+
       // A sheet with no detectable grade/term (grades 1-2 never split
       // results by term at all) or no "العام الدراسى ..." metadata line —
       // reveal the matching picker instead of just showing the error, so

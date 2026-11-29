@@ -144,7 +144,7 @@ export function IssueDetailsDialog({
           </Field>
         ) : null}
 
-        {autoFilled && autoFilled.round === '' ? (
+        {autoFilled ? (
           <Field label={text.round}>
             {(props) => (
               <Select
@@ -152,8 +152,8 @@ export function IssueDetailsDialog({
                 value={values.round}
                 onChange={(event) => set('round')(event.target.value)}
                 options={[
-                  { value: text.roundFirst, label: text.roundFirst },
-                  { value: text.roundSecond, label: text.roundSecond },
+                  { value: text.roundFirst, label: `${text.round} ${text.roundFirst}` },
+                  { value: text.roundSecond, label: `${text.round} ${text.roundSecond}` },
                 ]}
                 placeholder={text.round}
               />

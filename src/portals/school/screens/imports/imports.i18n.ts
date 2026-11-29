@@ -10,6 +10,7 @@ export const importsText: Dict<{
   termHint: string
   allTermsLabel: string
   allTermsHint: string
+  importBusy: string
   uploadSummary: (file: string, term: string, year: string | null) => string
   currentYear: (year: string) => string
   termChecking: string
@@ -77,13 +78,14 @@ export const importsText: Dict<{
     termSwitch: (name) => `التبديل إلى ${name}`,
     termKeep: 'سيُستخدم الترم المختار إن تابعت الرفع.',
     termHint: 'يُستخدم الترم الذي تختاره دائمًا، حتى لو بدا أن الملف يخص ترمًا آخر.',
-    allTermsLabel: 'الفصلان الأول والثاني معًا (نتيجة آخر العام)',
-    allTermsHint: 'لملفات الصف الأول والثاني التي تضم الفصلين جنبًا إلى جنب. يُسجَّل الفصلان في رفعة واحدة ولا حاجة لاختيار الترم.',
+    allTermsLabel: 'نتيجة آخر العام',
+    allTermsHint: 'لملفات نهاية العام. إن كان الملف يضم الفصلين جنبًا إلى جنب (الصف الأول والثاني) يُسجَّل الفصلان في رفعة واحدة. وإن كان فيه درجة نهائية واحدة لكل مادة (الصفوف من الثالث إلى السادس) تُسجَّل كنتيجة الترم الثاني. لا حاجة لاختيار الترم في الحالتين.',
+    importBusy: 'هناك عملية رفع أخرى لهذه المدرسة ما زالت تعمل. انتظر دقيقة ثم حاول مرة أخرى — لم يُحفظ شيء من هذه المحاولة.',
     uploadSummary: (file, term, year) =>
       year ? `سيتم رفع «${file}» إلى ${term}، العام الدراسي ${year}.` : `سيتم رفع «${file}» إلى ${term}.`,
     currentYear: (year) => `العام الدراسي الحالي: ${year}`,
     termUnclear: 'الملف لا يوضح الترم. اختر الترم ثم أعد الرفع.',
-    termNoOptions: 'لا توجد أي ترمات في المدرسة بعد. أضف الترم من شاشة الفترات الامتحانية ثم أعد الرفع.',
+    termNoOptions: 'لا توجد أي ترمات في المدرسة بعد. تواصل مع إدارة المنصة ثم أعد الرفع.',
     termLoadFailed: 'تعذر تحميل الترمات. يمكنك الرفع، وسنطلب منك اختيار الترم إن لم يتضح من الملف.',
     yearDetectionFailed: 'لم نتمكن من التعرف على العام الدراسي من هذا الملف — اختره يدويًا ثم أعد الرفع.',
     file: 'ملف النتائج',
@@ -133,6 +135,10 @@ export const importsText: Dict<{
       invalid_rating: 'تقدير غير معروف',
       processing_error: 'خطأ غير متوقع في هذا الصف',
       no_classroom_available: 'لا يوجد فصل لهذا الصف الدراسي لتسجيل الطالب فيه',
+      student_in_other_grade: 'الطالب في صف آخر ونتائجه هناك قيد المراجعة أو معتمدة — لم يُنقل',
+      result_locked: 'النتيجة تجاوزت مرحلة المسودة ولا يمكن تعديلها من الاستيراد',
+      sheet_processing_failed: 'تعذّرت معالجة هذا الشيت',
+      strict_import_rejected: 'لم يُحفظ الملف لأن فيه أخطاء (وضع الكل أو لا شيء)',
     },
     startOver: 'رفع ملف آخر',
     historyTitle: 'آخر عمليات الرفع',
@@ -162,13 +168,14 @@ export const importsText: Dict<{
     termSwitch: (name) => `Switch to ${name}`,
     termKeep: 'The term you picked will be used if you upload anyway.',
     termHint: "The term you choose is always used, even if the file looks like it belongs to another term.",
-    allTermsLabel: 'Both terms together (year-end result)',
-    allTermsHint: 'For grade 1-2 files that carry both terms side by side. Both terms are recorded in one upload, so no term needs picking.',
+    allTermsLabel: 'Year-end result',
+    allTermsHint: 'For year-end files. A file with both terms side by side (grades 1-2) records both terms in one upload; a file with one final score per subject (grades 3-6) is recorded as the second term\'s result. No term needs picking either way.',
+    importBusy: 'Another upload for this school is still running. Wait a minute and try again — nothing from this attempt was saved.',
     uploadSummary: (file, term, year) =>
       year ? `"${file}" will be uploaded to ${term}, academic year ${year}.` : `"${file}" will be uploaded to ${term}.`,
     currentYear: (year) => `Current academic year: ${year}`,
     termUnclear: "The file doesn't say which term it is for. Pick the term, then upload again.",
-    termNoOptions: 'This school has no terms yet. Add one on the exam periods screen, then upload again.',
+    termNoOptions: 'This school has no terms yet. Contact the platform admin, then upload again.',
     termLoadFailed: "Couldn't load the terms. You can still upload, and you'll be asked for the term if the file doesn't make it clear.",
     yearDetectionFailed: "Couldn't detect the academic year from this file — pick it manually, then upload again.",
     file: 'Results file',
@@ -218,6 +225,10 @@ export const importsText: Dict<{
       invalid_rating: 'Unrecognised pass/fail text',
       processing_error: 'Unexpected error on this row',
       no_classroom_available: 'No classroom exists for this grade to enroll the student into',
+      student_in_other_grade: 'Student is in another grade and the results there are under review or approved — not moved',
+      result_locked: 'This result is past draft and cannot be changed by an import',
+      sheet_processing_failed: 'This sheet could not be processed',
+      strict_import_rejected: 'Nothing was saved because the file has errors (all-or-nothing mode)',
     },
     startOver: 'Upload another file',
     historyTitle: 'Recent uploads',

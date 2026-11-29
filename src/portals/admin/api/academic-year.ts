@@ -10,6 +10,36 @@ export type CurrentYear = {
   schools: number
   /** Schools whose own current year already matches `current`. */
   schoolsInSync: number
+  /** Only in the answer to changing the year: results moved into the schools' archives. */
+  archivedResults?: number
+  /** Results of the new current year that came back from the archive. */
+  restoredResults?: number
+  /** Schools whose archive step failed (their year still changed). */
+  archiveFailed?: string[]
+}
+
+/** Every academic year of the platform; only the platform admin adds one, and every school gets it. */
+export type PlatformYears = {
+  current: string
+  schools: number
+  years: { code: string; isCurrent: boolean; /** Schools that have this year. */ schools: number }[]
+}
+
+export function usePlatformYears(enabled: boolean) {
+  return useQuery({
+    queryKey: adminKeys.platformYears(),
+    queryFn: ({ signal }) => adminApi.get<PlatformYears>('/admin/academic-years', undefined, { signal }),
+    enabled,
+  })
+}
+
+/** Adds a year to every school at once (global-admin / super-admin only). */
+export function useAddYear() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (code: string) => adminApi.post<PlatformYears>('/admin/academic-years', { code }),
+    onSuccess: (data) => client.setQueryData(adminKeys.platformYears(), data),
+  })
 }
 
 /** Two four-digit years, the second one year after the first. */
