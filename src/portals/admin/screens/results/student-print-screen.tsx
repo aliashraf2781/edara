@@ -157,7 +157,11 @@ function StudentExtract() {
   }
 
   const data = detail.data
-  const term = data.terms.find((row) => row.term_id === values.term) ?? data.terms[0]
+  // The year-end result (the second term) is the default; the first only when it is the only one.
+  const term =
+    data.terms.find((row) => row.term_id === values.term) ??
+    data.terms.find((row) => termNumberOf(row, reference.data?.terms ?? []) === 2) ??
+    data.terms[0]
   const classroom = reference.data?.classrooms.find((room) => room.id === data.student.classroom_id)
   const grade = reference.data?.grades.find((row) => row.id === data.student.grade_id)
   const gradeLevel = grade?.level ?? gradeLevelFromName(data.grade_name)
