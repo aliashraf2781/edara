@@ -3,6 +3,7 @@ import type { Dict } from '~/lib/i18n/locales'
 export const resultsText: Dict<{
   overview: {
     title: string
+    searchLabel: string
     description: string
     emptyTitle: string
     emptyBody: string
@@ -174,6 +175,7 @@ export const resultsText: Dict<{
   ar: {
     overview: {
       title: 'نتائج المدارس',
+      searchLabel: 'ابحث بالاسم أو الكود',
       description: 'أرقام النتائج لكل مدرسة في المنصة، مرتبة بنسبة النجاح.',
       emptyTitle: 'لا توجد مدارس بعد',
       emptyBody: 'أنشئ مدرسة أولًا، ثم ارفع نتائجها لتظهر هنا.',
@@ -351,6 +353,7 @@ export const resultsText: Dict<{
   en: {
     overview: {
       title: 'School results',
+      searchLabel: 'Search by name or code',
       description: 'Result figures for every school on the platform, ranked by pass rate.',
       emptyTitle: 'No schools yet',
       emptyBody: 'Create a school first, then upload its results to see them here.',

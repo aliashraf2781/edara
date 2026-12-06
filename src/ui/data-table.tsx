@@ -20,6 +20,8 @@ type DataTableProps<T> = {
   isLoading?: boolean
   /** Rows carrying a secondary line get the taller rhythm. */
   tall?: boolean
+  /** Tailwind max-height class; when set the table scrolls vertically inside it. */
+  maxHeightClass?: string
   empty?: ReactNode
 }
 
@@ -33,6 +35,7 @@ export function DataTable<T>({
   onRowActivate,
   isLoading = false,
   tall = false,
+  maxHeightClass,
   empty,
 }: DataTableProps<T>) {
   if (!isLoading && rows.length === 0 && empty) {
@@ -46,7 +49,13 @@ export function DataTable<T>({
   }
 
   return (
-    <div className="overflow-x-auto rounded-card border border-line bg-surface shadow-xs">
+    <div
+      className={cn(
+        'overflow-x-auto rounded-card border border-line bg-surface shadow-xs',
+        maxHeightClass && 'overflow-y-auto',
+        maxHeightClass,
+      )}
+    >
       <table className="w-full border-collapse text-body">
         <caption className="sr-only">{caption}</caption>
         <thead className="sticky top-0 z-10 bg-sunken">

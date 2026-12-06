@@ -160,6 +160,7 @@ export function ImportReportPanel({
             rows={report.errors}
             rowKey={(row) => String(row.row_number)}
             tall
+            maxHeightClass="max-h-[28rem]"
           />
         </div>
       )}
