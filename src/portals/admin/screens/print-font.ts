@@ -6,7 +6,7 @@
  */
 export const PRINT_FONT_FAMILY = "'Sultan', serif"
 
-const PRINT_FONT_URL = `${import.meta.env.BASE_URL}Sultan-Medium.ttf`
+const PRINT_FONT_URL = `${import.meta.env.BASE_URL}alfont_com_sultan-medium_gha.ttf`
 
 export const PRINT_FONT_FACE = `
 @font-face{
