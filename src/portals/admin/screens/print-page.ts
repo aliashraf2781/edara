@@ -79,7 +79,9 @@ ${styles}
     iframe.remove()
   }
 
-  const trigger = () => {
+  const trigger = async () => {
+    // The sheet's font is a web font; print only once it has loaded.
+    await frameDoc.fonts?.ready.catch(() => undefined)
     frameWin.focus()
     frameWin.addEventListener('afterprint', cleanup, { once: true })
     frameWin.print()

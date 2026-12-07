@@ -1,4 +1,6 @@
-const TEXT = 'ادارة شؤون الطلبة والامتحانات بالدقهلية'
+import { PRINT_FONT_FAMILY } from './print-font'
+
+const TEXT ='ادارة شؤون الطلبة والامتحانات بالدقهلية'
 const COLS = 8
 const ROWS = 28
 const DX = 260
@@ -23,7 +25,7 @@ export function PrintWatermark() {
           x={x}
           y={y}
           transform={`rotate(-25 ${x} ${y})`}
-          fontFamily="'Arial', sans-serif"
+          fontFamily={PRINT_FONT_FAMILY}
           fontSize="20"
           fontWeight="800"
           fill="#000"

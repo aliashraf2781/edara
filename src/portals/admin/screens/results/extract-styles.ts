@@ -1,3 +1,5 @@
+import { PRINT_FONT_FACE, PRINT_FONT_FAMILY } from '../print-font'
+
 /**
  * The official extract's own stylesheet, carried over from
  * `src/templates/grades(4-5-6).html` almost verbatim — every rule is scoped
@@ -6,7 +8,7 @@
  * a design-system screen, which is why it does not use the semantic tokens.
  */
 export const EXTRACT_CSS = `
-@import url('https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400..900&family=Noto+Kufi+Arabic:wght@400..700&display=swap');
+${PRINT_FONT_FACE}
 
 .extract-screen{ background:#e9e9e4; min-height:100vh; }
 .extract{
@@ -16,7 +18,7 @@ export const EXTRACT_CSS = `
   padding:24px;
   display:flex;
   justify-content:center;
-  font-family:'Noto Naskh Arabic', serif;
+  font-family:${PRINT_FONT_FAMILY};
   font-weight:700;
   color:var(--ink);
 }
@@ -55,7 +57,7 @@ export const EXTRACT_CSS = `
   align-items:center;
   justify-content:space-evenly;
   pointer-events:none;
-  font-family:'Noto Naskh Arabic', serif;
+  font-family:${PRINT_FONT_FAMILY};
   font-size:96px;
   font-weight:800;
   line-height:1;

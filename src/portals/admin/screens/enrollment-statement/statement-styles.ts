@@ -1,3 +1,5 @@
+import { PRINT_FONT_FACE, PRINT_FONT_FAMILY } from '../print-font'
+
 /**
  * The بيان قيد form's own stylesheet — a portrait A4 sheet reproduced from the
  * paper form, independent of the result extract's landscape one. Every rule is
@@ -5,7 +7,7 @@
  * picks up the app's theme, which is why it does not use the semantic tokens.
  */
 export const STATEMENT_CSS = `
-@import url('https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400..900&display=swap');
+${PRINT_FONT_FACE}
 
 .statement-screen{ background:#e9e9e4; min-height:100vh; }
 .statement{
@@ -14,7 +16,7 @@ export const STATEMENT_CSS = `
   padding:24px;
   display:flex;
   justify-content:center;
-  font-family:'Noto Naskh Arabic', serif;
+  font-family:${PRINT_FONT_FAMILY};
   font-weight:600;
   color:var(--ink);
 }
