@@ -69,12 +69,18 @@ const INTERNATIONAL_SLOTS: readonly InternationalSlot[] = [
   { key: 'religion', label: 'التربية الدينية', matches: /دينيه|الدين|religio/i },
 ]
 
-/** Always three columns; a subject with no record stays empty. */
+/**
+ * Social studies is not taught in grades 1–3, so those grades print only
+ * Arabic and religion. Every other grade (or an unread one) gets all three
+ * columns; a subject with no record stays empty.
+ */
 export const pickInternationalSubjects = (
   subjects: readonly StudentTermSubject[],
-  _gradeLevel?: number,
+  gradeLevel?: number,
 ) =>
-  INTERNATIONAL_SLOTS.map((slot) => ({
+  INTERNATIONAL_SLOTS.filter(
+    (slot) => !(slot.key === 'social' && gradeLevel !== undefined && gradeLevel <= 3),
+  ).map((slot) => ({
     slot,
     subject: subjects.find((subject) => slot.matches.test(fold(subject.subject_name))) ?? null,
   }))

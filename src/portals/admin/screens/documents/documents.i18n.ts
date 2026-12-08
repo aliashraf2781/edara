@@ -64,7 +64,7 @@ export const documentsText: Dict<{
       resultExtract: 'Official result extract',
       resultExtractHint: "The student's full grade table for one term.",
       internationalExtract: 'Official international result extract',
-      internationalExtractHint: 'Primary grades 1–6 — Arabic and religious education, plus social studies from grade 3.',
+      internationalExtractHint: 'Primary grades 1–6 — Arabic and religious education, plus social studies from grade 4.',
       enrollmentStatement: 'Enrollment statement',
       enrollmentStatementHint: 'Confirms the student is enrolled at the school, ready to print.',
     },
