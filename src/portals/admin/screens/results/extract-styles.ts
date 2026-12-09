@@ -175,7 +175,8 @@ ${PRINT_FONT_FACE}
   display:inline;
   white-space:normal;
   min-width:0;
-  padding:0;
+  padding:0 7px;
+  font-size:22px;
   text-align:start;
 }
 .extract .blank.filled.b-ord{ min-width:0; padding:0 2px; margin:0 3px; }
