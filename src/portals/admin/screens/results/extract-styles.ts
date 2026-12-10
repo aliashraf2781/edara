@@ -239,10 +239,12 @@ ${PRINT_FONT_FACE}
   padding:0;
 }
 .extract .vertical-text span{
-  display:inline-block;
-  transform:rotate(-90deg);
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%, -50%) rotate(-90deg);
   white-space:nowrap;
-  letter-spacing:1px;
+  font-size:13px;
 }
 .extract .num-row td{ height:26px; }
 .extract .fill-row td{ height:34px; }

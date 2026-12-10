@@ -97,6 +97,40 @@ const GROUP_LABEL: Record<SubjectGroup, string> = {
   blank: '',
 }
 
+type RatingBand =
+  | 'exceeds_expectations'
+  | 'meets_expectations'
+  | 'sometimes_meets_expectations'
+  | 'below_expectations'
+
+/** Grades 1–2 primary: expectation phrases. */
+const PRIMARY_LOWER_LABEL: Record<RatingBand, string> = {
+  exceeds_expectations: 'يفوق التوقعات',
+  meets_expectations: 'يلبي التوقعات',
+  sometimes_meets_expectations: 'يلبي التوقعات احيانا',
+  below_expectations: 'اقل من المتوقع',
+}
+
+/** Grades 3–6 primary: color words. */
+const PRIMARY_UPPER_LABEL: Record<RatingBand, string> = {
+  exceeds_expectations: 'ازرق',
+  meets_expectations: 'اخضر',
+  sometimes_meets_expectations: 'اصفر',
+  below_expectations: 'احمر',
+}
+
+function bandFromScore(score: number, maxScore: number | null): RatingBand {
+  const pct = maxScore !== null && maxScore > 0 ? (score / maxScore) * 100 : score
+  if (pct >= 85) return 'exceeds_expectations'
+  if (pct >= 65) return 'meets_expectations'
+  if (pct >= 50) return 'sometimes_meets_expectations'
+  return 'below_expectations'
+}
+
+function lookupRating(labels: Record<RatingBand, string>, rating: string): string {
+  return rating in labels ? labels[rating as RatingBand] : rating
+}
+
 /** Run-length encodes the subjects into the form's column groups, straight off each subject's own print_group. */
 function groupRuns(subjects: readonly StudentTermSubject[]) {
   const runs: { group: SubjectGroup; span: number }[] = []
@@ -309,8 +343,36 @@ function ExtractPage({ data, term, gradeLevel, international, academicYearId, is
   // numeric table the other grades use.
   const allQualitative = subjects.length > 0 && numeric.length === 0
 
-  const verdict = (subject: StudentTermSubject) =>
-    subject.is_absent ? text.print.absentMark : subject.passed ? text.print.passed : text.print.failed
+  const isLowerPrimary = gradeLevel === 1 || gradeLevel === 2
+  const isUpperPrimary = gradeLevel !== undefined && gradeLevel >= 3 && gradeLevel <= 6
+
+  const verdict = (subject: StudentTermSubject) => {
+    if (subject.is_absent) return text.print.absentMark
+
+    if (isUpperPrimary && subject.grading_type === 'numeric') {
+      if (subject.score != null) {
+        return PRIMARY_UPPER_LABEL[bandFromScore(subject.score, subject.max_score)]
+      }
+      if (subject.qualitative_rating) {
+        return lookupRating(PRIMARY_UPPER_LABEL, subject.qualitative_rating)
+      }
+    }
+
+    if (isLowerPrimary) {
+      if (subject.qualitative_rating) {
+        return lookupRating(PRIMARY_LOWER_LABEL, subject.qualitative_rating)
+      }
+      if (subject.score != null) {
+        return PRIMARY_LOWER_LABEL[bandFromScore(subject.score, subject.max_score)]
+      }
+    }
+
+    if (subject.qualitative_rating) {
+      return lookupRating(PRIMARY_LOWER_LABEL, subject.qualitative_rating)
+    }
+
+    return subject.passed ? text.print.passed : text.print.failed
+  }
 
   // International form: always exactly the three printed columns. A subject
   // the student has no record for stays an empty column to be filled by hand,
@@ -440,11 +502,9 @@ function ExtractPage({ data, term, gradeLevel, international, academicYearId, is
                   {internationalColumns.map(({ slot, subject }) =>
                     subject?.grading_type === 'qualitative' ? null : (
                       <td key={slot.key}>
-                        {subject === null || (subject.score == null && !subject.is_absent)
+                        {subject === null || (subject.score == null && subject.qualitative_rating == null && !subject.is_absent)
                           ? null
-                          : subject.passed
-                            ? text.print.passed
-                            : text.print.failed}
+                          : verdict(subject)}
                       </td>
                     ),
                   )}
@@ -547,7 +607,7 @@ function ExtractPage({ data, term, gradeLevel, international, academicYearId, is
               <tr className="fill-row">
                 <td className="label-col">التقييم</td>
                 {numeric.map((subject) => (
-                  <td key={subject.subject_id}>{subject.passed ? text.print.passed : text.print.failed}</td>
+                  <td key={subject.subject_id}>{verdict(subject)}</td>
                 ))}
               </tr>
             </tbody>
