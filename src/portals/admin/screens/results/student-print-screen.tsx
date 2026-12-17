@@ -26,6 +26,7 @@ import {
   canIssueInternational,
   EXTRACT_KIND_PARAM,
   gradeLevelFromName,
+  isNonFormativeSubject,
   parseExtractKind,
   pickInternationalSubjects,
   WITHIN_STAGE_ORDINAL,
@@ -346,10 +347,19 @@ function ExtractPage({ data, term, gradeLevel, international, academicYearId, is
   const isLowerPrimary = gradeLevel === 1 || gradeLevel === 2
   const isUpperPrimary = gradeLevel !== undefined && gradeLevel >= 3 && gradeLevel <= 6
 
+  const isFormative = (subject: StudentTermSubject) => {
+    if (isNonFormativeSubject(subject.subject_name)) return false
+    if (subject.print_group === 'formative') return true
+    return isUpperPrimary
+  }
+
   const verdict = (subject: StudentTermSubject) => {
     if (subject.is_absent) return text.print.absentMark
+    if (isFormative(subject)) {
+      return subject.passed ? text.print.passed : text.print.failed
+    }
 
-    if (isUpperPrimary && subject.grading_type === 'numeric') {
+    if (isUpperPrimary) {
       if (subject.score != null) {
         return PRIMARY_UPPER_LABEL[bandFromScore(subject.score, subject.max_score)]
       }

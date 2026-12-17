@@ -84,3 +84,20 @@ export const pickInternationalSubjects = (
     slot,
     subject: subjects.find((subject) => slot.matches.test(fold(subject.subject_name))) ?? null,
   }))
+
+const NON_FORMATIVE_PATTERNS: readonly RegExp[] = [
+  /عربي|arabic/i,
+  /انجليز|english/i,
+  /لغه.*(?:ثانيه|تانيه)|الثانيه|التانيه|فرنسي|فرنساوي|الماني|second\s+language|french|german/i,
+  /رياضيات|حساب|math/i,
+  /دينيه|الدين|religio/i,
+  /مستوي|رفيع|level/i,
+  /دراسات|اجتماعي|social/i,
+  /علوم|science/i,
+  /\bi\.?c\.?t\.?\b|تكنولوجيا/i,
+]
+
+export const isNonFormativeSubject = (name: string): boolean => {
+  const folded = fold(name)
+  return NON_FORMATIVE_PATTERNS.some((pattern) => pattern.test(folded))
+}
