@@ -76,7 +76,7 @@ export function ProvisionPanel({ tenant }: { tenant: Tenant }) {
         footer={null}
       >
         <p className="flex items-center gap-3">
-          <Spinner className="text-accent" label={text.provision.running} />
+          <Spinner className="text-ink" label={text.provision.running} />
           {text.provision.runningBody}
         </p>
       </Dialog>

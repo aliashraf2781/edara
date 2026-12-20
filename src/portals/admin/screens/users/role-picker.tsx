@@ -32,7 +32,7 @@ export function RolePicker({ value, onChange, error }: RolePickerProps) {
     <fieldset className="flex flex-col gap-2">
       <legend className="label-form mb-2">{text.fields.roles}</legend>
       {roles.isPending ? (
-        <Spinner className="text-accent" label={shell.guard.loading} />
+        <Spinner className="text-ink" label={shell.guard.loading} />
       ) : roles.isError ? (
         <p className="text-small text-danger">{roles.error.message}</p>
       ) : names.length === 0 ? (

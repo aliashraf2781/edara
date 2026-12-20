@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { useDict } from '~/lib/i18n/use-dict'
 import { validationText } from '~/lib/forms/validation.i18n'
+import { Avatar } from '~/ui/avatar'
 import { Button } from '~/ui/button'
 import { Card, CardBody, CardHeader } from '~/ui/card'
 import { ConfirmDialog } from '~/ui/dialog'
@@ -52,20 +53,7 @@ export function AvatarCard({ user }: { user: GlobalUser }) {
     <Card>
       <CardHeader title={text.avatarTitle} />
       <CardBody className="flex flex-wrap items-center gap-6">
-        {user.avatar ? (
-          <img
-            src={user.avatar}
-            alt=""
-            width={64}
-            height={64}
-            className="size-16 rounded-card border border-line object-cover"
-          />
-        ) : (
-          // Not a random gradient: the accent is the one interactive colour.
-          <span className="flex size-16 items-center justify-center rounded-card border border-line bg-sunken text-h1 font-semibold text-accent">
-            {user.name.slice(0, 1)}
-          </span>
-        )}
+        <Avatar name={user.name} src={user.avatar} size="xl" shape="rounded" />
 
         <div className="flex flex-col gap-3">
           <p className="text-small text-muted">{text.avatarBody}</p>

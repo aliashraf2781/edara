@@ -66,7 +66,7 @@ export function SchoolCreatedDialog({
         <>
           <Link
             to="/school/login"
-            className="inline-flex h-10 items-center gap-2 rounded-control border border-line-strong bg-surface px-4 text-body font-medium text-ink shadow-xs transition-colors duration-150 ease-out hover:bg-sunken"
+            className="inline-flex h-11 items-center gap-2 rounded-control border border-line bg-sunken px-4 text-small font-medium text-ink transition-colors duration-120 ease-out hover:bg-muted-surface"
           >
             <Icon name="school" />
             {text.loginEmail.openPortal}

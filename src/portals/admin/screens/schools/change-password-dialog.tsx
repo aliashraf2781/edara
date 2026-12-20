@@ -1,6 +1,7 @@
 import { validationText } from '~/lib/forms/validation.i18n'
 import { useDict } from '~/lib/i18n/use-dict'
 import { Button } from '~/ui/button'
+import { Checkbox } from '~/ui/checkbox'
 import { Dialog } from '~/ui/dialog'
 import { FormAlert } from '~/ui/form-alert'
 import { Icon } from '~/ui/icon'
@@ -54,6 +55,7 @@ export function ChangePasswordDialog({ code, open, onClose }: ChangePasswordDial
         value={form.password}
         onChange={(event) => form.setPassword(event.target.value)}
         type={fieldType}
+        revealable={false}
         dir="ltr"
         autoComplete="new-password"
       />
@@ -62,14 +64,16 @@ export function ChangePasswordDialog({ code, open, onClose }: ChangePasswordDial
         value={form.confirm}
         onChange={(event) => form.setConfirm(event.target.value)}
         type={fieldType}
+        revealable={false}
         dir="ltr"
         autoComplete="new-password"
       />
 
-      <label className="flex items-center gap-2 text-small">
-        <input type="checkbox" checked={form.isVisible} onChange={(event) => form.setIsVisible(event.target.checked)} />
-        {form.isVisible ? text.hide : text.show}
-      </label>
+      <Checkbox
+        label={form.isVisible ? text.hide : text.show}
+        checked={form.isVisible}
+        onChange={(event) => form.setIsVisible(event.target.checked)}
+      />
     </Dialog>
   )
 }

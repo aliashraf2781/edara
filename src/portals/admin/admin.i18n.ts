@@ -13,7 +13,18 @@ export const adminText: Dict<{
     comingSoon: string
     groups: { overview: string; results: string; access: string; account: string }
   }
-  header: { signOut: string; theme: string; language: string; menu: string }
+  header: {
+    signOut: string
+    theme: string
+    language: string
+    menu: string
+    search: string
+    breadcrumb: string
+    accountMenu: string
+    collapseSidebar: string
+    expandSidebar: string
+    newSchool: string
+  }
   guard: { loading: string; signedOut: string; noAccess: string }
   error: { title: string; retry: string; rateLimited: (seconds: number) => string }
   common: {
@@ -45,7 +56,18 @@ export const adminText: Dict<{
         account: 'الحساب',
       },
     },
-    header: { signOut: 'تسجيل الخروج', theme: 'المظهر', language: 'اللغة', menu: 'القائمة' },
+    header: {
+      signOut: 'تسجيل الخروج',
+      theme: 'المظهر',
+      language: 'اللغة',
+      menu: 'القائمة',
+      search: 'بحث سريع…',
+      breadcrumb: 'مسار التنقل',
+      accountMenu: 'قائمة الحساب',
+      collapseSidebar: 'طي القائمة الجانبية',
+      expandSidebar: 'توسيع القائمة الجانبية',
+      newSchool: 'إضافة مدرسة جديدة',
+    },
     guard: {
       loading: 'جارٍ فتح لوحة الإدارة',
       signedOut: 'انتهت الجلسة',
@@ -85,7 +107,18 @@ export const adminText: Dict<{
         account: 'Account',
       },
     },
-    header: { signOut: 'Sign out', theme: 'Theme', language: 'Language', menu: 'Menu' },
+    header: {
+      signOut: 'Sign out',
+      theme: 'Theme',
+      language: 'Language',
+      menu: 'Menu',
+      search: 'Quick search…',
+      breadcrumb: 'Breadcrumb',
+      accountMenu: 'Account menu',
+      collapseSidebar: 'Collapse sidebar',
+      expandSidebar: 'Expand sidebar',
+      newSchool: 'Create new school',
+    },
     guard: {
       loading: 'Opening the admin portal',
       signedOut: 'Session ended',

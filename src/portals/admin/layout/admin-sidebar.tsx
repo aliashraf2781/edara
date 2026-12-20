@@ -1,11 +1,11 @@
 import { useDict } from '~/lib/i18n/use-dict'
-import { SidebarNavFooter, SidebarNavGroup, SidebarNavLink } from '~/ui/sidebar-nav'
 import type { IconName } from '~/ui/icon'
+import { SidebarBrand, SidebarNavFooter, SidebarNavGroup, SidebarNavLink } from '~/ui/sidebar-nav'
 import { adminText } from '../admin.i18n'
 import { PERMISSION } from '../api/permissions'
 import { useAdminSession } from '../auth/session-context'
 
-type NavItem = {
+interface NavItem {
   to: string
   label: string
   icon: IconName
@@ -13,7 +13,7 @@ type NavItem = {
   pending?: boolean
 }
 
-export function AdminSidebar() {
+export function AdminSidebar({ onToggleCollapse }: { onToggleCollapse: () => void }) {
   const text = useDict(adminText)
   const { can } = useAdminSession()
 
@@ -27,8 +27,6 @@ export function AdminSidebar() {
   const access: NavItem[] = [
     { to: '/admin/users', label: text.nav.users, icon: 'users', permission: PERMISSION.viewGlobalUsers },
     { to: '/admin/roles', label: text.nav.roles, icon: 'shield', permission: PERMISSION.viewGlobalUsers },
-    // The endpoint is not implemented yet, so the item says so instead of
-    // leading to a screen that can only fail.
     { to: '/admin/audit-log', label: text.nav.audit, icon: 'clock', permission: PERMISSION.viewAuditLog, pending: true },
   ]
   const account: NavItem[] = [{ to: '/admin/profile', label: text.nav.profile, icon: 'user', permission: null }]
@@ -36,7 +34,15 @@ export function AdminSidebar() {
   const visible = (items: NavItem[]) => items.filter((item) => item.permission === null || can(item.permission))
 
   return (
-    <nav aria-label={text.portal} className="flex h-full flex-col gap-5 p-3">
+    <nav aria-label={text.portal} className="flex h-full flex-col gap-4 overflow-y-auto p-3">
+      <SidebarBrand
+        title={text.portal}
+        icon="shield"
+        collapseLabel={text.header.collapseSidebar}
+        expandLabel={text.header.expandSidebar}
+        onToggleCollapse={onToggleCollapse}
+      />
+
       <SidebarNavGroup label={text.nav.groups.overview}>
         {visible(overview).map((item) => (
           <SidebarNavLink key={item.to} to={item.to} icon={item.icon} label={item.label} />
@@ -58,7 +64,7 @@ export function AdminSidebar() {
             label={item.label}
             badge={
               item.pending ? (
-                <span className="rounded-pill bg-white/10 px-2 py-0.5 text-micro font-semibold text-sidebar-muted">
+                <span className="rounded-pill bg-sunken px-2 py-0.5 text-[11px] font-medium text-muted">
                   {text.nav.comingSoon}
                 </span>
               ) : undefined
