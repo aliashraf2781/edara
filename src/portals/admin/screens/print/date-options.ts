@@ -5,7 +5,23 @@ const MONTHS_IN_YEAR = 12
 const YEARS_BEFORE_NOW = 10
 const YEAR_WINDOW = 12
 const TWO_DIGIT_YEAR_BASE = 2000
-const GRADE_WORDS = ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس'] as const
+const GRADE_WORDS = [
+  'الأول الابتدائي',
+  'الثاني الابتدائي',
+  'الثالث الابتدائي',
+  'الرابع الابتدائي',
+  'الخامس الابتدائي',
+  'السادس الابتدائي',
+  'الأول الاعدادي',
+  'الثاني الاعدادي',
+  'الثالث الاعدادي',
+  'الأول الثانوي',
+  'الثاني الثانوي (علمي)',
+  'الثاني الثانوي (علمي علوم)',
+  'الثاني الثانوي (علمي رياضة)',
+  'الثاني الثانوي (أدبي)',
+  'الثالث الثانوي',
+] as const
 
 const numberOptions = (count: number): SelectOption[] =>
   Array.from({ length: count }, (_, index) => {

@@ -1,28 +1,34 @@
 import type { AdminReference, StudentDetail } from '~/portals/admin/api/school-data-types'
 import { yearRange } from '../print/academic-year'
+import { gradeAtLevel } from '../results/extract/grade-stage'
+import { resolveGradeLevel, resolveGradeTrack } from '../results/grade-name'
 import { EMPTY_ISSUE_SLOTS, type StatementDetails } from './statement-details'
-
-/** Grade level -> ordinal word, printed as «ال[ordinal] الابتدائي». */
-const ORDINAL_WORDS: Record<number, string> = {
-  1: 'أول',
-  2: 'ثاني',
-  3: 'ثالث',
-  4: 'رابع',
-  5: 'خامس',
-  6: 'سادس',
-}
 
 /** What the school's records already say, before the officer edits anything. */
 export function fromRecords(data: StudentDetail, reference: AdminReference | undefined): StatementDetails {
   const { student, school } = data
   const classroom = reference?.classrooms.find((room) => room.id === student.classroom_id)
-  const level = reference?.grades.find((row) => row.id === student.grade_id)?.level
-  const ordinal = level !== undefined ? ORDINAL_WORDS[level] : undefined
+  const refGrade = reference?.grades.find((row) => row.id === student.grade_id)
+  const level = resolveGradeLevel({
+    gradeLevel: data.grade_level,
+    referenceLevel: refGrade?.level,
+    gradeName: data.grade_name,
+    referenceName: refGrade?.name,
+  })
+  const stage = gradeAtLevel(level)
+  const track = resolveGradeTrack({
+    gradeLevel: level,
+    gradeName: data.grade_name,
+    referenceName: refGrade?.name,
+    classroomName: classroom?.name ?? data.classroom_name,
+  })
+  const baseGrade = stage ? `${stage.ordinal} ${stage.stage}` : data.grade_name
+  const grade = stage && track ? `${baseGrade} (${track})` : baseGrade
   const years = yearRange(classroom?.academic_year_id)
 
   return {
     ...EMPTY_ISSUE_SLOTS,
-    grade: ordinal ? `ال${ordinal} الابتدائي` : data.grade_name,
+    grade,
     schoolName: school.name,
     yearFrom: years.from,
     yearTo: years.to,

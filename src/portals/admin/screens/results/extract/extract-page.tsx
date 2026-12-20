@@ -2,6 +2,7 @@ import type { StudentDetail, StudentTermStats } from '~/portals/admin/api/school
 import { PrintWatermark, SeatWatermark } from '~/portals/admin/screens/print-watermark'
 import { toArabicDigits } from '../arabic-digits'
 import type { IssueDetails } from '../issue-details'
+import { gradeLevelFromName, resolveGradeTrack, type SecondaryTrack } from '../grade-name'
 import { ExtractFooter } from './extract-footer'
 import { ExtractGrades } from './extract-grades'
 import { ExtractInfo } from './extract-info'
@@ -12,14 +13,24 @@ interface ExtractPageProps {
   data: StudentDetail
   term: StudentTermStats
   gradeLevel: number | undefined
-  /** The international-education form: primary only, three subjects. */
+  gradeTrack: SecondaryTrack | undefined
+  /** The international-education form (national identity subjects). */
   international: boolean
   academicYearId: string | undefined
   issue: IssueDetails
 }
 
-export function ExtractPage({ data, term, gradeLevel, international, academicYearId, issue }: ExtractPageProps) {
-  const identity = buildIdentity({ data, gradeLevel, international, academicYearId, issue })
+export function ExtractPage({ data, term, gradeLevel, gradeTrack, international, academicYearId, issue }: ExtractPageProps) {
+  const effectiveLevel = gradeLevel ?? gradeLevelFromName(issue.gradeOrdinal)
+  const effectiveTrack =
+    gradeTrack ?? resolveGradeTrack({ gradeLevel: effectiveLevel, gradeName: issue.gradeOrdinal })
+  const identity = buildIdentity({
+    data,
+    gradeLevel: effectiveLevel,
+    gradeTrack: effectiveTrack,
+    academicYearId,
+    issue,
+  })
 
   return (
     <div className="extract" dir="rtl" lang="ar">
@@ -28,7 +39,7 @@ export function ExtractPage({ data, term, gradeLevel, international, academicYea
         <SeatWatermark value={toArabicDigits(identity.seatNo)} />
         <ExtractTop identity={identity} issue={issue} international={international} />
         <ExtractInfo identity={identity} round={issue.round} />
-        <ExtractGrades subjects={term.subjects} gradeLevel={gradeLevel} international={international} />
+        <ExtractGrades subjects={term.subjects} gradeLevel={effectiveLevel} international={international} />
         <ExtractFooter issue={issue} />
       </div>
     </div>

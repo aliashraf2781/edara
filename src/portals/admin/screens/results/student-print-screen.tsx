@@ -86,6 +86,7 @@ function StudentExtract() {
           data={data}
           term={term}
           gradeLevel={selection.gradeLevel}
+          gradeTrack={selection.gradeTrack}
           international={international}
           academicYearId={selection.academicYearId}
           issue={issue}

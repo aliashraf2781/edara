@@ -5,8 +5,9 @@ import { hasNoRecord, type InternationalColumn } from './international-columns'
 interface InternationalNumericTableProps {
   columns: readonly InternationalColumn[]
   showMinRow: boolean
+  showRatingRow?: boolean
   absentMark: string
-  verdict: (subject: StudentTermSubject) => string
+  verdict: (subject: StudentTermSubject, markShown?: boolean) => string
 }
 
 const isQualitative = (subject: StudentTermSubject | null) => subject?.grading_type === 'qualitative'
@@ -20,11 +21,12 @@ function markCell(subject: StudentTermSubject | null, absentMark: string) {
 export function InternationalNumericTable({
   columns,
   showMinRow,
+  showRatingRow = true,
   absentMark,
   verdict,
 }: InternationalNumericTableProps) {
   // A qualitative column spans every row, so it carries its verdict in the first one.
-  const rowCount = showMinRow ? 4 : 3
+  const rowCount = 2 + (showMinRow ? 1 : 0) + (showRatingRow ? 1 : 0)
 
   return (
     <table className="grades international">
@@ -65,14 +67,16 @@ export function InternationalNumericTable({
             isQualitative(subject) ? null : <td key={slot.key}>{markCell(subject, absentMark)}</td>,
           )}
         </tr>
-        <tr className="fill-row">
-          <td className="label-col">التقييم</td>
-          {columns.map(({ slot, subject }) =>
-            isQualitative(subject) ? null : (
-              <td key={slot.key}>{subject === null || hasNoRecord(subject) ? null : verdict(subject)}</td>
-            ),
-          )}
-        </tr>
+        {showRatingRow ? (
+          <tr className="fill-row">
+            <td className="label-col">التقييم</td>
+            {columns.map(({ slot, subject }) =>
+              isQualitative(subject) ? null : (
+                <td key={slot.key}>{subject === null || hasNoRecord(subject) ? null : verdict(subject, true)}</td>
+              ),
+            )}
+          </tr>
+        ) : null}
       </tbody>
     </table>
   )

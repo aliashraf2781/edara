@@ -45,7 +45,7 @@ export const printResultsText: Dict<{
 }> = {
   ar: {
     print: {
-      title: 'مستخرج رسمي بنتيجة الصف الابتدائي',
+      title: 'مستخرج رسمي بالنتيجة',
       term: 'الترم',
       yearEnd: 'نتيجة آخر العام',
       kind: 'نوع المستخرج',
@@ -89,7 +89,7 @@ export const printResultsText: Dict<{
   },
   en: {
     print: {
-      title: 'Official primary-grade result extract',
+      title: 'Official result extract',
       term: 'Term',
       yearEnd: 'Year-end result',
       kind: 'Extract type',

@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router'
 import { useDict } from '~/lib/i18n/use-dict'
 import { adminText } from '~/portals/admin/admin.i18n'
+import { useAdminReference } from '~/portals/admin/api/insights'
 import { useSchoolStudent } from '~/portals/admin/api/school-students'
 import { Button } from '~/ui/button'
 import { ErrorState } from '~/ui/error-state'
@@ -8,7 +9,7 @@ import { Icon } from '~/ui/icon'
 import { Modal } from '~/ui/modal'
 import { LoadingBlock } from '~/ui/loading-block'
 import { canIssueInternational, extractPath } from '../extract-kind'
-import { gradeLevelFromName } from '../grade-name'
+import { resolveGradeLevel } from '../grade-name'
 import { ReportCardTable } from '../report-card-table'
 import { resultsText } from '../results.i18n'
 
@@ -26,8 +27,19 @@ export function StudentPreviewModal({ code, student, termId, onClose }: StudentP
   const shell = useDict(adminText)
   const navigate = useNavigate()
   const detail = useSchoolStudent(code, student?.id ?? '', student !== null)
+  const reference = useAdminReference(student !== null ? code : '')
   const term = detail.data?.terms.find((row) => row.term_id === termId)
-  const canIssueIntl = canIssueInternational(detail.data ? gradeLevelFromName(detail.data.grade_name) : undefined)
+  const refGrade = reference.data?.grades.find((row) => row.id === detail.data?.student.grade_id)
+  const canIssueIntl = canIssueInternational(
+    detail.data
+      ? resolveGradeLevel({
+          gradeLevel: detail.data.grade_level,
+          referenceLevel: refGrade?.level,
+          gradeName: detail.data.grade_name,
+          referenceName: refGrade?.name,
+        })
+      : undefined,
+  )
 
   const renderBody = () => {
     if (termId === '') return <p className="text-small text-muted">{text.reportCard.pickTermPrompt}</p>

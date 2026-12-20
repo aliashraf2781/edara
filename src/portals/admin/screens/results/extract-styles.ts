@@ -127,7 +127,7 @@ ${PRINT_FONT_FACE}
 .extract .title-wrap{
   display:flex;
   justify-content:center;
-  margin:0 0 14px;
+  margin:-36px 0 14px;
 }
 .extract .title-box{
   padding:6px 26px;
@@ -136,6 +136,11 @@ ${PRINT_FONT_FACE}
   display:flex;
   align-items:baseline;
   gap:8px;
+}
+.extract .title-box.compact{
+  font-size:30px;
+  padding:6px 12px;
+  white-space:nowrap;
 }
 .extract .title-box .blank{
   display:inline-block;
@@ -265,25 +270,24 @@ ${PRINT_FONT_FACE}
 /* ---------- signatures ---------- */
 .extract .signatures{
   display:flex;
-  align-items:flex-start;
   justify-content:space-between;
-  margin-top:auto;
-  margin-bottom:6mm;
+  margin-top:3mm;
+  margin-bottom:0mm;
   padding-top:0;
   font-size:18px;
   font-weight:700;
   padding-inline:6px;
   padding-bottom:0;
-  transform:translateY(-10px);
+  transform:translateY(-5px);
 }
 .extract .signatures > div{
   display:flex;
   flex-direction:column;
   align-items:center;
-  gap:48px;
+  gap:24px;
 }
 /* The post holder's name, printed under the title of the post. */
-.extract .signatures .holder-name{ font-weight:900;font-size:20px; }
+.extract .signatures .holder-name{ font-weight:900;font-size:29px; }
 
 @media print{
   @page{ size:A4 landscape; margin:0mm; }

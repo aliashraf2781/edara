@@ -1,6 +1,6 @@
 import type { AdminReference, StudentDetail } from '~/portals/admin/api/school-data-types'
 import { canIssueInternational, parseExtractKind } from '../extract-kind'
-import { gradeLevelFromName } from '../grade-name'
+import { resolveGradeLevel, resolveGradeTrack } from '../grade-name'
 import { yearRange } from '~/portals/admin/screens/print/academic-year'
 import { gradeAtLevel, termNumberOf } from './grade-stage'
 
@@ -21,9 +21,20 @@ export function selectExtract(data: StudentDetail, reference: AdminReference | u
     data.terms[0]
   const classroom = reference?.classrooms.find((room) => room.id === data.student.classroom_id)
   const grade = reference?.grades.find((row) => row.id === data.student.grade_id)
-  const gradeLevel = grade?.level ?? gradeLevelFromName(data.grade_name)
-  // A stale `?kind=international` on a grade the form does not exist for
-  // (7+) quietly falls back to the standard extract.
+  const gradeLevel = resolveGradeLevel({
+    gradeLevel: data.grade_level,
+    referenceLevel: grade?.level,
+    gradeName: data.grade_name,
+    referenceName: grade?.name,
+  })
+  const gradeTrack = resolveGradeTrack({
+    gradeLevel,
+    gradeName: data.grade_name,
+    referenceName: grade?.name,
+    classroomName: classroom?.name ?? data.classroom_name,
+  })
+  // A stale `?kind=international` on a certificate year (9 or 12) quietly
+  // falls back to the standard extract.
   const internationalAllowed = canIssueInternational(gradeLevel)
   const years = yearRange(classroom?.academic_year_id)
   const isYearEndTerm = (termId: string) => {
@@ -34,6 +45,7 @@ export function selectExtract(data: StudentDetail, reference: AdminReference | u
   return {
     term,
     gradeLevel,
+    gradeTrack,
     internationalAllowed,
     international: internationalAllowed && parseExtractKind(params.kind) === 'international',
     academicYearId: classroom?.academic_year_id,

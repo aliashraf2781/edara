@@ -1,48 +1,71 @@
 import type { StudentTermSubject } from '~/portals/admin/api/school-data-types'
 import { fold } from './arabic-fold'
 
-type InternationalSlot = {
-  key: 'arabic' | 'social' | 'religion'
+export type InternationalSlotKey = 'arabic' | 'social' | 'history' | 'religion' | 'civics'
+
+export type InternationalSlot = {
+  key: InternationalSlotKey
   label: string
   matches: RegExp
 }
 
-/** The three printed columns, in order. Patterns run against folded names. */
-const INTERNATIONAL_SLOTS: readonly InternationalSlot[] = [
-  { key: 'arabic', label: 'اللغة العربية', matches: /عربي|arabic/i },
-  { key: 'social', label: 'الدراسات الاجتماعية', matches: /دراسات|اجتماعي|social/i },
-  { key: 'religion', label: 'التربية الدينية', matches: /دينيه|الدين|religio/i },
-]
+/** Patterns run against folded subject names. */
+const SLOT_MAP: Readonly<Record<InternationalSlotKey, InternationalSlot>> = {
+  arabic: { key: 'arabic', label: 'اللغة العربية', matches: /عربي|arabic/i },
+  social: { key: 'social', label: 'الدراسات الاجتماعية', matches: /دراسات|اجتماعي|social/i },
+  history: { key: 'history', label: 'التاريخ', matches: /تاريخ|history/i },
+  religion: {
+    key: 'religion',
+    label: 'التربية الدينية',
+    matches: /دينيه|الدين|(?:^|\s)دين(?:\s|$)|religio/i,
+  },
+  civics: {
+    key: 'civics',
+    label: 'التربية الوطنية',
+    matches: /وطني|مواطنه|civics|national\s+ed/i,
+  },
+}
+
+const hasSubjectRecord = (subject: StudentTermSubject) =>
+  subject.score != null || subject.qualitative_rating != null || subject.is_absent
+
+function slotKeysFor(
+  subjects: readonly StudentTermSubject[],
+  gradeLevel?: number,
+): readonly InternationalSlotKey[] {
+  if (gradeLevel !== undefined) {
+    if (gradeLevel <= 3) return ['arabic', 'religion']
+    if (gradeLevel <= 8) return ['arabic', 'social', 'religion']
+    if (gradeLevel === 10) return ['arabic', 'history', 'religion']
+    if (gradeLevel === 11) return ['arabic', 'history', 'religion', 'civics']
+  }
+  const names = subjects.map((subject) => fold(subject.subject_name))
+  if (names.some((name) => SLOT_MAP.civics.matches.test(name))) {
+    return ['arabic', 'history', 'religion', 'civics']
+  }
+  if (names.some((name) => SLOT_MAP.history.matches.test(name))) {
+    return ['arabic', 'history', 'religion']
+  }
+  return ['arabic', 'social', 'religion']
+}
 
 /**
- * Social studies is not taught in grades 1–3, so those grades print only
- * Arabic and religion. Every other grade (or an unread one) gets all three
- * columns; a subject with no record stays empty.
+ * Picks the international-extract columns for the grade in printed order.
+ * Each subject can claim at most one slot, preferring a subject with a grade
+ * record (e.g. Islamic vs. Christian religion). Missing slots stay empty.
  */
 export const pickInternationalSubjects = (
   subjects: readonly StudentTermSubject[],
   gradeLevel?: number,
-) =>
-  INTERNATIONAL_SLOTS.filter(
-    (slot) => !(slot.key === 'social' && gradeLevel !== undefined && gradeLevel <= 3),
-  ).map((slot) => ({
-    slot,
-    subject: subjects.find((subject) => slot.matches.test(fold(subject.subject_name))) ?? null,
-  }))
-
-const NON_FORMATIVE_PATTERNS: readonly RegExp[] = [
-  /عربي|arabic/i,
-  /انجليز|english/i,
-  /لغه.*(?:ثانيه|تانيه)|الثانيه|التانيه|فرنسي|فرنساوي|الماني|second\s+language|french|german/i,
-  /رياضيات|حساب|math/i,
-  /دينيه|الدين|religio/i,
-  /مستوي|رفيع|level/i,
-  /دراسات|اجتماعي|social/i,
-  /علوم|science/i,
-  /\bi\.?c\.?t\.?\b|تكنولوجيا/i,
-]
-
-export const isNonFormativeSubject = (name: string): boolean => {
-  const folded = fold(name)
-  return NON_FORMATIVE_PATTERNS.some((pattern) => pattern.test(folded))
+) => {
+  const usedIds = new Set<string>()
+  return slotKeysFor(subjects, gradeLevel).map((key) => {
+    const slot = SLOT_MAP[key]
+    const candidates = subjects.filter(
+      (subject) => !usedIds.has(subject.subject_id) && slot.matches.test(fold(subject.subject_name)),
+    )
+    const match = candidates.find(hasSubjectRecord) ?? candidates[0] ?? null
+    if (match) usedIds.add(match.subject_id)
+    return { slot, subject: match }
+  })
 }

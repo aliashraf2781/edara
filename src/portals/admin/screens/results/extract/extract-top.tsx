@@ -24,10 +24,11 @@ export function ExtractTop({ identity, issue, international }: ExtractTopProps) 
       </div>
 
       <div className="title-wrap">
-        <div className="title-box">
+        <div className={international && identity.track ? 'title-box compact' : 'title-box'}>
           <span>مستخرج رسمي بنتيجة الصف</span>
           <Blank value={identity.ordinal} />
           {identity.stageName ? <span>{identity.stageName}</span> : null}
+          {identity.track ? <span>({identity.track})</span> : null}
           {international ? <span>تعليم دولي</span> : null}
         </div>
       </div>

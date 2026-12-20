@@ -26,7 +26,9 @@ export function ExtractInfo({ identity, round }: ExtractInfoProps) {
         </span>{' '}
         منقول من الصف
         <Blank className="b-md b-ord" value={identity.ordinal} />
-        {identity.stageName ? <> {identity.stageName}</> : null} الى الصف
+        {identity.stageName ? <> {identity.stageName}</> : null}
+        {identity.track ? <> ({identity.track})</> : null}{' '}
+        الى الصف
         <Blank className="b-md b-ord" value={identity.nextOrdinal} />
         {identity.nextStageName ? <> {identity.nextStageName}</> : null}
         <br />
