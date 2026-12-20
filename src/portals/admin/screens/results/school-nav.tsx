@@ -28,7 +28,7 @@ export function SchoolNav({ code, label }: { code: string; label: string }) {
               'flex h-11 shrink-0 items-center border-b-2 px-4 text-body whitespace-nowrap',
               'transition-colors duration-150 ease-out',
               isActive
-                ? 'border-accent font-semibold text-ink'
+                ? 'border-primary font-semibold text-ink'
                 : 'border-transparent text-muted hover:text-ink',
             )
           }

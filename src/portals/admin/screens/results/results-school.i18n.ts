@@ -48,6 +48,10 @@ export const schoolResultsText: Dict<{
     emptyBody: string
     noResultsTitle: string
     noResultsBody: string
+    charts: {
+      gradePassRate: string
+      subjectPassRate: string
+    }
   }
 }> = {
   ar: {
@@ -98,6 +102,10 @@ export const schoolResultsText: Dict<{
       emptyBody: 'لم ترفع هذه المدرسة أي نتائج حتى الآن.',
       noResultsTitle: 'لا توجد نتائج مطابقة',
       noResultsBody: 'جرّب تعديل عوامل التصفية أو كلمة البحث.',
+      charts: {
+        gradePassRate: 'نسبة النجاح حسب الصف',
+        subjectPassRate: 'نسبة النجاح حسب المادة',
+      },
     },
   },
   en: {
@@ -148,6 +156,10 @@ export const schoolResultsText: Dict<{
       emptyBody: 'This school has not uploaded any results so far.',
       noResultsTitle: 'No matching results',
       noResultsBody: 'Try changing the filters or the search term.',
+      charts: {
+        gradePassRate: 'Pass rate by grade',
+        subjectPassRate: 'Pass rate by subject',
+      },
     },
   },
 }

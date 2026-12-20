@@ -17,16 +17,32 @@ const isUploaded = (term: StudentTermStats) =>
   term.subjects.some((row) => row.score !== null || row.qualitative_rating !== null || row.is_absent)
 
 export function StudentTermSection({ term, studentName }: StudentTermSectionProps) {
-  const text = useDict(resultsText).student
+  const results = useDict(resultsText)
+  const text = results.student
+  const absentLabel = results.reportCard.absent
   const verdicts = { passed: text.passed, failed: text.failed }
   const head = text.subjectColumns
 
   const columns: readonly Column<StudentTermSubject>[] = [
     { key: 'subject', header: head.subject, cell: (row) => row.subject_name },
-    { key: 'mark', header: head.mark, numeric: true, cell: (row) => <MarkCell value={row} /> },
+    {
+      key: 'mark',
+      header: head.mark,
+      numeric: true,
+      cell: (row) => <MarkCell value={row} absentLabel={absentLabel} />,
+    },
     { key: 'finalMark', header: head.finalMark, numeric: true, cell: (row) => row.max_score ?? '—' },
     { key: 'minMark', header: head.minMark, numeric: true, cell: (row) => row.pass_score ?? '—' },
-    { key: 'verdict', header: head.verdict, cell: (row) => <VerdictStamp passed={row.passed} labels={verdicts} /> },
+    {
+      key: 'verdict',
+      header: head.verdict,
+      cell: (row) =>
+        row.is_absent ? (
+          <Stamp tone="neutral">{absentLabel}</Stamp>
+        ) : (
+          <VerdictStamp passed={row.passed} labels={verdicts} />
+        ),
+    },
   ]
 
   const figures = [

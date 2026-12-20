@@ -15,6 +15,7 @@ import { adminText } from '~/portals/admin/admin.i18n'
 import { useSchoolInsights } from '~/portals/admin/api/insights'
 import { PERMISSION } from '~/portals/admin/api/permissions'
 import { useAdminSession } from '~/portals/admin/auth/session-context'
+import { InsightsCharts } from './overview/insights-charts'
 import {
   filterByNameOrCode,
   OVERVIEW_PAGE_SIZE,
@@ -49,10 +50,12 @@ export function InsightsOverviewScreen() {
   const current = pageOf(filtered, page)
   const totals = platformTotals(rows)
   const stats = text.overview.stats
+  const passPct = totals.results > 0 ? Math.round((totals.passed / totals.results) * 100) : 0
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-6 lg:gap-8">
       <PageHeader
+        eyebrow={shell.nav.groups.results}
         title={text.overview.title}
         description={text.overview.description}
         actions={
@@ -68,10 +71,16 @@ export function InsightsOverviewScreen() {
 
       <StatCards
         items={[
+          {
+            label: stats.passRate,
+            value: formatPercent(totals.passed, totals.results),
+            detail: `${totals.passed} / ${totals.results}`,
+            progress: passPct,
+            variant: 'inverted',
+          },
           { label: stats.schools, value: String(rows.length) },
           { label: stats.students, value: String(totals.students) },
           { label: stats.results, value: String(totals.results) },
-          { label: stats.passRate, value: formatPercent(totals.passed, totals.results) },
           { label: stats.average, value: formatScore(totals.average) },
         ]}
       />
@@ -80,10 +89,13 @@ export function InsightsOverviewScreen() {
         <ErrorState error={insights.error} onRetry={() => void insights.refetch()} labels={shell.error} />
       ) : (
         <>
+          <InsightsCharts rows={rows} totals={totals} />
+
           <SearchInput
             label={text.overview.searchLabel}
             value={values.search}
             onChange={(event) => setValue('search', event.target.value)}
+            className="sm:max-w-sm"
           />
           <DataTable
             caption={text.overview.title}

@@ -1,15 +1,9 @@
+import { qualitativeRatingLabel } from '~/lib/qualitative'
 import { useDict } from '~/lib/i18n/use-dict'
 import { EmptyState } from '~/ui/empty-state'
 import { Stamp } from '~/ui/stamp'
 import type { StudentTermSubject } from '~/portals/admin/api/school-data-types'
 import { resultsText } from './results.i18n'
-
-const QUALITATIVE_LABEL: Record<string, string> = {
-  exceeds_expectations: 'يفوق التوقعات',
-  meets_expectations: 'التوقعات',
-  sometimes_meets_expectations: 'أحيانا التوقعات',
-  below_expectations: 'أقل من التوقعات',
-}
 
 /**
  * The printed report-card layout: subjects run across as columns, the
@@ -30,13 +24,13 @@ export function ReportCardTable({ subjects }: { subjects: StudentTermSubject[] }
   const scoreCell = (subject: StudentTermSubject) => {
     if (subject.is_absent) return card.absent
     if (subject.grading_type === 'qualitative') {
-      return subject.qualitative_rating ? (QUALITATIVE_LABEL[subject.qualitative_rating] ?? subject.qualitative_rating) : card.none
+      return qualitativeRatingLabel(subject.qualitative_rating) ?? card.none
     }
     return subject.score ?? card.none
   }
 
   return (
-    <div className="overflow-x-auto rounded-card border border-line bg-surface shadow-xs">
+    <div className="overflow-x-auto rounded-card bg-surface">
       <table className="w-full border-collapse text-body">
         <caption className="sr-only">{card.title}</caption>
         <thead>
@@ -81,7 +75,10 @@ export function ReportCardTable({ subjects }: { subjects: StudentTermSubject[] }
               {card.rows.score}
             </th>
             {subjects.map((subject) => (
-              <td key={subject.subject_id} className="px-4 text-center font-mono">
+              <td
+                key={subject.subject_id}
+                className={`px-4 text-center ${subject.grading_type === 'numeric' && !subject.is_absent ? 'font-mono' : ''}`}
+              >
                 {scoreCell(subject)}
               </td>
             ))}

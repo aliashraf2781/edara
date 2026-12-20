@@ -15,6 +15,7 @@ import { narrowFilters, type FilterKey } from './filters'
 import { resultsText } from './results.i18n'
 import { ResultsToolbar } from './results-toolbar'
 import { GradeStatsTable } from './school/grade-stats-table'
+import { SchoolCharts } from './school/school-charts'
 import { SchoolPageHeader } from './school/school-page-header'
 import { SchoolStudentsTable } from './school/school-students-table'
 import { StudentPreviewModal, type PreviewedStudent } from './school/student-preview-modal'
@@ -70,15 +71,23 @@ export function SchoolResultsScreen() {
 
       {figures ? (
         <StatCards
+          columns={4}
           items={[
+            {
+              label: text.overview.stats.passRate,
+              value: formatPercent(figures.passed, figures.results),
+              detail: `${figures.passed} / ${figures.results}`,
+              progress: figures.results > 0 ? Math.round((figures.passed / figures.results) * 100) : 0,
+              variant: 'inverted',
+            },
             { label: text.overview.stats.students, value: String(figures.students) },
             { label: text.overview.stats.results, value: String(figures.results) },
-            { label: text.overview.stats.passRate, value: formatPercent(figures.passed, figures.results) },
             { label: text.overview.stats.average, value: formatScore(figures.average) },
           ]}
-          className="xl:grid-cols-4"
         />
       ) : null}
+
+      {figures ? <SchoolCharts figures={figures} /> : null}
 
       <SchoolStudentsTable
         students={students}

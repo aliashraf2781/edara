@@ -1,30 +1,35 @@
-import { cn } from '~/ui/cn'
+import { KpiCard, KpiGrid, type KpiVariant } from '~/ui/kpi-card'
 
-export type Stat = { label: string; value: string }
+export interface Stat {
+  label: string
+  value: string
+  detail?: string
+  progress?: number
+  variant?: KpiVariant
+}
 
-/**
- * Figures, not decoration: a label and one tabular numeral each. No icon
- * circles, no gauges — the design system rejects both.
- */
-export function StatCards({ items, className }: { items: readonly Stat[]; className?: string }) {
+export function StatCards({
+  items,
+  columns,
+  className,
+}: {
+  items: readonly Stat[]
+  columns?: 3 | 4 | 5
+  className?: string
+}) {
+  const resolved = columns ?? (items.length === 3 ? 3 : items.length === 4 ? 4 : 5)
   return (
-    <dl
-      className={cn(
-        'grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5',
-        className,
-      )}
-    >
+    <KpiGrid columns={resolved} className={className}>
       {items.map((item) => (
-        <div
+        <KpiCard
           key={item.label}
-          className="flex flex-col gap-1.5 rounded-card border border-line bg-surface p-4 shadow-xs"
-        >
-          <dt className="label-micro">{item.label}</dt>
-          <dd className="font-mono text-display leading-none font-medium text-ink" dir="ltr">
-            {item.value}
-          </dd>
-        </div>
+          label={item.label}
+          value={item.value}
+          detail={item.detail}
+          progress={item.progress}
+          variant={item.variant}
+        />
       ))}
-    </dl>
+    </KpiGrid>
   )
 }

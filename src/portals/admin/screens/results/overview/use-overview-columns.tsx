@@ -12,26 +12,56 @@ export function useOverviewColumns(): readonly Column<SchoolStats>[] {
   const head = text.columns
 
   return [
-    { key: 'school', header: head.school, cell: (row) => row.name },
+    {
+      key: 'school',
+      header: head.school,
+      sortValue: (row) => row.name,
+      cell: (row) => <span className="font-medium text-ink">{row.name}</span>,
+    },
     {
       key: 'code',
       header: head.code,
+      sortValue: (row) => row.code,
       cell: (row) => (
-        <span className="font-mono text-small" dir="ltr">
+        <span className="font-mono text-small text-muted" dir="ltr">
           {row.code}
         </span>
       ),
     },
-    { key: 'students', header: head.students, numeric: true, cell: (row) => row.students },
-    { key: 'results', header: head.results, numeric: true, cell: (row) => row.results },
-    { key: 'passRate', header: head.passRate, numeric: true, cell: (row) => formatPercent(row.passed, row.results) },
-    { key: 'average', header: head.average, numeric: true, cell: (row) => formatScore(row.average) },
+    {
+      key: 'students',
+      header: head.students,
+      numeric: true,
+      sortValue: (row) => row.students,
+      cell: (row) => row.students,
+    },
+    {
+      key: 'results',
+      header: head.results,
+      numeric: true,
+      sortValue: (row) => row.results,
+      cell: (row) => row.results,
+    },
+    {
+      key: 'passRate',
+      header: head.passRate,
+      numeric: true,
+      sortValue: (row) => (row.results > 0 ? row.passed / row.results : -1),
+      cell: (row) => formatPercent(row.passed, row.results),
+    },
+    {
+      key: 'average',
+      header: head.average,
+      numeric: true,
+      sortValue: (row) => row.average,
+      cell: (row) => formatScore(row.average),
+    },
     {
       key: 'actions',
       header: head.actions,
       cell: (row) => (
         <div className="flex justify-end" onClick={(event) => event.stopPropagation()}>
-          <Button variant="ghost" onClick={() => navigate(`/admin/schools/${row.code}/results`)}>
+          <Button variant="ghost" size="sm" onClick={() => navigate(`/admin/schools/${row.code}/results`)}>
             {text.open}
           </Button>
         </div>

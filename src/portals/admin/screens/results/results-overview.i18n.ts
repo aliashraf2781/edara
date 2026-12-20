@@ -24,6 +24,12 @@ export const overviewText: Dict<{
       actions: string
     }
     open: string
+    charts: {
+      topSchools: string
+      passBreakdown: string
+      passed: string
+      other: string
+    }
   }
   filters: {
     term: string
@@ -64,6 +70,12 @@ export const overviewText: Dict<{
         actions: 'إجراءات',
       },
       open: 'فتح النتائج',
+      charts: {
+        topSchools: 'مقارنة نسب النجاح بالمدارس',
+        passBreakdown: 'توزيع النتائج على المنصة',
+        passed: 'ناجح',
+        other: 'أخرى / راسب',
+      },
     },
     filters: {
       term: 'الترم',
@@ -104,6 +116,12 @@ export const overviewText: Dict<{
         actions: 'Actions',
       },
       open: 'Open results',
+      charts: {
+        topSchools: 'Pass rate across schools',
+        passBreakdown: 'Platform outcome split',
+        passed: 'Passed',
+        other: 'Other / failed',
+      },
     },
     filters: {
       term: 'Term',
