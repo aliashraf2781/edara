@@ -21,3 +21,13 @@ export const isLocale = (value: unknown): value is Locale =>
  * pulls in strings belonging to another screen.
  */
 export type Dict<T> = Record<Locale, T>
+
+type UnionToIntersection<U> = (U extends unknown ? (value: U) => void : never) extends (value: infer I) => void
+  ? I
+  : never
+
+/** Joins several dictionaries into one, so a big screen's text can live in several small files. */
+export function mergeDicts<D extends readonly Dict<object>[]>(...parts: D): Dict<UnionToIntersection<D[number][Locale]>> {
+  const forLocale = (locale: Locale) => Object.assign({}, ...parts.map((part) => part[locale]))
+  return { ar: forLocale('ar'), en: forLocale('en') }
+}

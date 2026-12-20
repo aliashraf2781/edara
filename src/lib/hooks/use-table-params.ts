@@ -1,4 +1,3 @@
-import { useCallback, useMemo } from 'react'
 import { useSearchParams } from 'react-router'
 
 const PAGE_KEY = 'page'
@@ -11,13 +10,9 @@ const PAGE_KEY = 'page'
 export function useTableParams<K extends string>(defaults: Readonly<Record<K, string>>) {
   const [params, setParams] = useSearchParams()
 
-  const values = useMemo(() => {
-    const entries = Object.keys(defaults).map((key) => [
-      key,
-      params.get(key) ?? defaults[key as K],
-    ])
-    return Object.fromEntries(entries) as Record<K, string>
-  }, [params, defaults])
+  const values = Object.fromEntries(
+    Object.keys(defaults).map((key) => [key, params.get(key) ?? defaults[key as K]]),
+  ) as Record<K, string>
 
   const page = Math.max(1, Number(params.get(PAGE_KEY)) || 1)
 
@@ -30,44 +25,36 @@ export function useTableParams<K extends string>(defaults: Readonly<Record<K, st
    * caller that used to change more than one key via back-to-back
    * setValue() calls must go through this instead.
    */
-  const setValues = useCallback(
-    (changes: Partial<Record<K, string>>) => {
-      setParams(
-        (current) => {
-          const next = new URLSearchParams(current)
-          for (const [key, value] of Object.entries(changes) as [K, string][]) {
-            if (value === '' || value === defaults[key]) next.delete(key)
-            else next.set(key, value)
-          }
-          next.delete(PAGE_KEY)
-          return next
-        },
-        { replace: true },
-      )
-    },
-    [setParams, defaults],
-  )
+  const setValues = (changes: Partial<Record<K, string>>) => {
+    setParams(
+      (current) => {
+        const next = new URLSearchParams(current)
+        for (const [key, value] of Object.entries(changes) as [K, string][]) {
+          if (value === '' || value === defaults[key]) next.delete(key)
+          else next.set(key, value)
+        }
+        next.delete(PAGE_KEY)
+        return next
+      },
+      { replace: true },
+    )
+  }
 
-  const setValue = useCallback((key: K, value: string) => setValues({ [key]: value } as Partial<Record<K, string>>), [
-    setValues,
-  ])
+  const setValue = (key: K, value: string) => setValues({ [key]: value } as Partial<Record<K, string>>)
 
-  const setPage = useCallback(
-    (nextPage: number) => {
-      setParams(
-        (current) => {
-          const next = new URLSearchParams(current)
-          if (nextPage <= 1) next.delete(PAGE_KEY)
-          else next.set(PAGE_KEY, String(nextPage))
-          return next
-        },
-        { replace: true },
-      )
-    },
-    [setParams],
-  )
+  const setPage = (nextPage: number) => {
+    setParams(
+      (current) => {
+        const next = new URLSearchParams(current)
+        if (nextPage <= 1) next.delete(PAGE_KEY)
+        else next.set(PAGE_KEY, String(nextPage))
+        return next
+      },
+      { replace: true },
+    )
+  }
 
-  const clear = useCallback(() => setParams(new URLSearchParams(), { replace: true }), [setParams])
+  const clear = () => setParams(new URLSearchParams(), { replace: true })
 
   return { values, page, setValue, setValues, setPage, clear }
 }

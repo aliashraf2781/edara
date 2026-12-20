@@ -11,11 +11,10 @@
  */
 
 import * as XLSX from 'xlsx'
-import {
-  FAILED_LABEL,
-  PASSED_LABEL,
-  type CurriculumSubject,
-} from '~/lib/curriculum'
+import type { CurriculumSubject } from '~/lib/curriculum'
+import { FAILED_LABEL, PASSED_LABEL } from '~/lib/qualitative'
+import { sampleValue } from './sample-value'
+import { buildSubjectKeySheet } from './subject-key-sheet'
 
 export type TemplateStudent = {
   serial: number
@@ -35,27 +34,6 @@ export type TemplateInput = {
 }
 
 export const FIXED_HEADERS = ['م', 'كود الطالب', 'اسم الطالب', 'الفصل'] as const
-
-/** Deterministic per student + subject, so two downloads agree. */
-function sampleValue(subject: CurriculumSubject, seed: string): string | number {
-  let hash = 2166136261
-  const key = `${seed}:${subject.id}`
-  for (let index = 0; index < key.length; index += 1) {
-    hash ^= key.charCodeAt(index)
-    hash = Math.imul(hash, 16777619)
-  }
-  const unit = (hash >>> 0) / 4294967296
-
-  if (subject.grading_type === 'qualitative') {
-    return unit < 0.975 ? PASSED_LABEL : FAILED_LABEL
-  }
-
-  const pass = subject.pass_score ?? 50
-  const max = subject.max_score ?? 100
-  return unit < 0.975
-    ? pass + (Math.floor(unit * (max - pass + 1)) % (max - pass + 1))
-    : Math.round(pass * 0.5) + Math.floor(unit * 10)
-}
 
 export function buildResultsWorkbook(input: TemplateInput): XLSX.WorkBook {
   const { subjects, students, prefill = true } = input
@@ -96,18 +74,7 @@ export function buildResultsWorkbook(input: TemplateInput): XLSX.WorkBook {
   XLSX.utils.book_append_sheet(book, sheet, 'النتائج')
 
   // A second, read-only tab documenting the marks each column accepts.
-  const key = XLSX.utils.aoa_to_sheet([
-    ['المادة', 'نوع التقييم', 'الدرجة النهائية', 'الدرجة الصغرى'],
-    ...subjects.map((subject) => [
-      subject.name,
-      subject.grading_type === 'numeric' ? 'درجات' : 'اجتياز / لم يجتز',
-      subject.max_score ?? '—',
-      subject.pass_score ?? '—',
-    ]),
-  ])
-  key['!cols'] = [{ wch: 28 }, { wch: 18 }, { wch: 14 }, { wch: 14 }]
-  key['!views'] = [{ RTL: true }]
-  XLSX.utils.book_append_sheet(book, key, 'دليل المواد')
+  XLSX.utils.book_append_sheet(book, buildSubjectKeySheet(subjects), 'دليل المواد')
 
   return book
 }

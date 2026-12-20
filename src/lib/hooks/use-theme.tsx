@@ -1,4 +1,4 @@
-import { createContext, use, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { createContext, use, useEffect, useState, type ReactNode } from 'react'
 
 const STORAGE_KEY = 'edara.theme'
 const THEMES = ['light', 'dark', 'system'] as const
@@ -44,8 +44,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     return () => media.removeEventListener('change', apply)
   }, [preference])
 
-  const value = useMemo(() => ({ preference, setPreference }), [preference])
-  return <ThemeContext value={value}>{children}</ThemeContext>
+  return <ThemeContext value={{ preference, setPreference }}>{children}</ThemeContext>
 }
 
 export function useTheme(): ThemeContextValue {

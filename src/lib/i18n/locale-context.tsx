@@ -1,4 +1,4 @@
-import { createContext, use, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { createContext, use, useEffect, useState, type ReactNode } from 'react'
 import { DEFAULT_LOCALE, directionOf, isLocale, type Direction, type Locale } from './locales'
 
 const STORAGE_KEY = 'edara.locale'
@@ -35,12 +35,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     }
   }, [locale, direction])
 
-  const value = useMemo<LocaleContextValue>(
-    () => ({ locale, direction, setLocale: setLocaleState }),
-    [locale, direction],
-  )
-
-  return <LocaleContext value={value}>{children}</LocaleContext>
+  return <LocaleContext value={{ locale, direction, setLocale: setLocaleState }}>{children}</LocaleContext>
 }
 
 export function useLocale(): LocaleContextValue {
