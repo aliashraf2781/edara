@@ -26,7 +26,7 @@ export function QueryPickList<T extends Pickable>({ query, codeOf, onPick, empty
   if (query.isError) {
     return <ErrorState error={query.error} onRetry={() => void query.refetch()} labels={shell.error} />
   }
-  if (query.isPending) return <Spinner className="text-accent" label={shell.guard.loading} />
+  if (query.isPending) return <Spinner className="text-ink" label={shell.guard.loading} />
   if (query.data.data.length === 0) return <EmptyState title={emptyTitle} description={emptyBody} />
 
   return (
