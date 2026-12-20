@@ -35,7 +35,6 @@ export function SchoolSidebar({ onToggleCollapse }: { onToggleCollapse: () => vo
       <SidebarBrand
         title={school.name}
         subtitle={school.code}
-        icon="school"
         collapseLabel={text.header.collapseSidebar}
         expandLabel={text.header.expandSidebar}
         onToggleCollapse={onToggleCollapse}

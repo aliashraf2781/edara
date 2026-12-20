@@ -18,7 +18,6 @@ export function StudentIdentityCard({ detail }: { detail: StudentDetail }) {
         <DefinitionList
           columns={3}
           items={[
-            { term: text.code, value: student.student_code, mono: true },
             { term: text.seat, value: student.seat_no, mono: true },
             { term: text.nationalId, value: student.national_id, mono: true },
             { term: text.gender, value: text.genders[student.gender] },

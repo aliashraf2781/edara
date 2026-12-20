@@ -39,5 +39,5 @@ export function useStudentColumns(onView?: (row: SchoolStudentRow) => void): rea
       </div>
     ),
   }
-  return [name, code, seat, grade, classroom, actions]
+  return [name, seat, grade, classroom, actions]
 }

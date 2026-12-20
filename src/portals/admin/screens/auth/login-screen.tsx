@@ -10,7 +10,6 @@ import { AuthLayout } from '~/ui/auth-layout'
 import { Button } from '~/ui/button'
 import { Field } from '~/ui/field'
 import { FormAlert } from '~/ui/form-alert'
-import { Icon } from '~/ui/icon'
 import { TextInput } from '~/ui/text-input'
 import { adminText } from '~/portals/admin/admin.i18n'
 import { useAdminLogin, useAdminToken } from '~/portals/admin/auth/use-admin-session'
@@ -57,7 +56,6 @@ export function AdminLoginScreen() {
       eyebrow={text.eyebrow}
       title={text.title}
       subtitle={text.subtitle}
-      accent={<Icon name="shield" />}
       preferenceLabels={{ language: shell.header.language, theme: shell.header.theme }}
     >
       <form noValidate onSubmit={onSubmit} className="flex flex-col gap-4">

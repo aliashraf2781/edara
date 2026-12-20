@@ -2,6 +2,7 @@ import { createContext, use, type ReactNode } from 'react'
 import { NavLink } from 'react-router'
 import { cn } from './cn'
 import { Icon, type IconName } from './icon'
+import { Logo } from './logo'
 
 const SidebarCollapsedContext = createContext(false)
 
@@ -18,7 +19,6 @@ export function SidebarCollapsedProvider({
 interface SidebarBrandProps {
   title: string
   subtitle?: string
-  icon: IconName
   collapseLabel: string
   expandLabel: string
   onToggleCollapse: () => void
@@ -27,7 +27,6 @@ interface SidebarBrandProps {
 export function SidebarBrand({
   title,
   subtitle,
-  icon,
   collapseLabel,
   expandLabel,
   onToggleCollapse,
@@ -42,13 +41,7 @@ export function SidebarBrand({
       )}
     >
       <div className={cn('flex min-w-0 items-center gap-2.5', collapsed && 'justify-center')}>
-        <span className="relative flex size-9 shrink-0 items-center justify-center rounded-control bg-primary text-primary-foreground">
-          <Icon name={icon} className="size-4.5" />
-          <span
-            aria-hidden="true"
-            className="absolute -end-0.5 -top-0.5 size-2.5 rounded-full border-2 border-surface bg-accent"
-          />
-        </span>
+        <Logo className="size-9" />
         {!collapsed ? (
           <div className="flex min-w-0 flex-col">
             <span className="truncate text-small font-semibold text-ink">{title}</span>

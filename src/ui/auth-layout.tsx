@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import type { Dict } from '~/lib/i18n/locales'
 import { useDict } from '~/lib/i18n/use-dict'
+import { Logo } from './logo'
 import { LocaleToggle, ThemeToggle } from './preference-controls'
 
 const brandText: Dict<{ mark: string; tagline: string; edition: string }> = {
@@ -21,7 +22,6 @@ interface AuthLayoutProps {
   title: string
   subtitle: string
   children: ReactNode
-  accent: ReactNode
   preferenceLabels: { language: string; theme: string }
 }
 
@@ -30,7 +30,6 @@ export function AuthLayout({
   title,
   subtitle,
   children,
-  accent,
   preferenceLabels,
 }: AuthLayoutProps) {
   const brand = useDict(brandText)
@@ -45,9 +44,7 @@ export function AuthLayout({
 
         <div className="relative flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <span className="flex size-10 items-center justify-center rounded-control bg-accent text-accent-foreground">
-              {accent}
-            </span>
+            <Logo className="size-10" />
             <p className="text-h2 font-semibold">{brand.mark}</p>
           </div>
           <span className="rounded-pill border border-inverted-muted/30 px-3 py-1 font-mono text-xs text-inverted-muted">
@@ -76,9 +73,7 @@ export function AuthLayout({
         <main className="flex flex-1 items-center justify-center px-4 pb-12 sm:px-6 sm:pb-16">
           <div className="flex w-full max-w-md flex-col gap-6">
             <div className="flex flex-col items-center gap-3 text-center">
-              <span className="flex size-12 items-center justify-center rounded-control bg-accent text-accent-foreground lg:hidden">
-                {accent}
-              </span>
+              <Logo className="size-12 lg:hidden" />
               <p className="label-micro">{eyebrow}</p>
               <h1 className="heading-display text-display text-ink">{title}</h1>
               <p className="text-small text-muted">{subtitle}</p>

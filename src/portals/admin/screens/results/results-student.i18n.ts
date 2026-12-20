@@ -4,7 +4,6 @@ export const studentResultsText: Dict<{
   student: {
     description: string
     identity: string
-    code: string
     seat: string
     nationalId: string
     gender: string
@@ -49,7 +48,6 @@ export const studentResultsText: Dict<{
     student: {
       description: 'إحصائيات الطالب في الترمين، ومستخرج النتيجة الرسمي.',
       identity: 'بيانات الطالب',
-      code: 'كود الطالب',
       seat: 'رقم الجلوس',
       nationalId: 'الرقم القومي',
       gender: 'النوع',
@@ -99,7 +97,6 @@ export const studentResultsText: Dict<{
     student: {
       description: 'This student’s figures across both terms, and the official extract.',
       identity: 'Student record',
-      code: 'Student code',
       seat: 'Seat number',
       nationalId: 'National ID',
       gender: 'Gender',

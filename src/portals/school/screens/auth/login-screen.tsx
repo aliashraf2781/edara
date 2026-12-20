@@ -11,7 +11,6 @@ import { AuthLayout } from '~/ui/auth-layout'
 import { Button } from '~/ui/button'
 import { Field } from '~/ui/field'
 import { FormAlert } from '~/ui/form-alert'
-import { Icon } from '~/ui/icon'
 import { TextInput } from '~/ui/text-input'
 import { useSchoolLogin, useSchoolToken } from '~/portals/school/auth/use-school-session'
 import { schoolText } from '~/portals/school/school.i18n'
@@ -65,7 +64,6 @@ export function SchoolLoginScreen() {
       eyebrow={text.eyebrow}
       title={text.title}
       subtitle={text.subtitle}
-      accent={<Icon name="school" />}
       preferenceLabels={{ language: shell.header.language, theme: shell.header.theme }}
     >
       <form noValidate onSubmit={onSubmit} className="flex flex-col gap-4">
