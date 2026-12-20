@@ -3,7 +3,7 @@ import { validationText } from '~/lib/forms/validation.i18n'
 import { useDict } from '~/lib/i18n/use-dict'
 import { Field } from '~/ui/field'
 import { NumeralInput, TextInput } from '~/ui/text-input'
-import type { EducationalStage } from '../../api/types'
+import type { EducationalStage } from '~/portals/school/api/types'
 import { academicsText } from './academics.i18n'
 import { ResourcePanel } from './resource-panel'
 

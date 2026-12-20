@@ -1,5 +1,5 @@
 import type { Dict } from '~/lib/i18n/locales'
-import type { SchoolUserStatus } from '../../api/types'
+import type { SchoolUserStatus } from '~/portals/school/api/types'
 
 export const staffText: Dict<{
   title: string

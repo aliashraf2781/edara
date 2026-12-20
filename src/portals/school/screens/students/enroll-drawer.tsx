@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import { z } from 'zod'
 import { applyFieldErrors } from '~/lib/forms/apply-field-errors'
@@ -12,9 +12,9 @@ import { FormAlert } from '~/ui/form-alert'
 import { Select } from '~/ui/select'
 import { TextInput } from '~/ui/text-input'
 import { useToast } from '~/ui/toast'
-import { useEnrollStudent } from '../../api/students'
-import { useClassroomOptions, useGradeOptions, useYearOptions } from '../../api/use-options'
-import { schoolText } from '../../school.i18n'
+import { useEnrollStudent } from '~/portals/school/api/student-enrollments'
+import { useClassroomOptions, useGradeOptions, useYearOptions } from '~/portals/school/api/use-options'
+import { schoolText } from '~/portals/school/school.i18n'
 import { studentsText } from './students.i18n'
 
 const FIELDS = ['academic_year_id', 'grade_id', 'classroom_id', 'enrolled_on'] as const
@@ -35,16 +35,12 @@ export function EnrollDrawer({
   const enroll = useEnrollStudent(studentId)
   const [formMessage, setFormMessage] = useState<string | null>(null)
 
-  const schema = useMemo(
-    () =>
-      z.object({
-        academic_year_id: z.string().min(1, v.required),
-        grade_id: z.string().min(1, v.required),
-        classroom_id: z.string().min(1, v.required),
-        enrolled_on: z.string(),
-      }),
-    [v.required],
-  )
+  const schema = z.object({
+    academic_year_id: z.string().min(1, v.required),
+    grade_id: z.string().min(1, v.required),
+    classroom_id: z.string().min(1, v.required),
+    enrolled_on: z.string(),
+  })
 
   const form = useForm<z.infer<typeof schema>>({
     resolver: zodResolver(schema),

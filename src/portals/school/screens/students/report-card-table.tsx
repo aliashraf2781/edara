@@ -1,7 +1,7 @@
 import { useDict } from '~/lib/i18n/use-dict'
 import { EmptyState } from '~/ui/empty-state'
 import { Stamp } from '~/ui/stamp'
-import type { StudentTermSubject } from '../../api/types'
+import type { StudentTermSubject } from '~/portals/school/api/types'
 import { studentsText } from './students.i18n'
 
 const QUALITATIVE_LABEL: Record<string, string> = {

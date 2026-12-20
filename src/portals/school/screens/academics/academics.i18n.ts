@@ -1,5 +1,5 @@
 import type { Dict } from '~/lib/i18n/locales'
-import type { GradingType } from '../../api/types'
+import type { GradingType } from '~/portals/school/api/types'
 
 export const academicsText: Dict<{
   title: string

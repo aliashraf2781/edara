@@ -1,4 +1,4 @@
-import { isQualitativePass } from '~/lib/curriculum'
+import { isQualitativePass } from '~/lib/qualitative'
 import { useTableParams } from '~/lib/hooks/use-table-params'
 import { useDict } from '~/lib/i18n/use-dict'
 import { DataTable, type Column } from '~/ui/data-table'
@@ -7,10 +7,11 @@ import { ErrorState } from '~/ui/error-state'
 import { Field } from '~/ui/field'
 import { PageHeader } from '~/ui/page-header'
 import { Pagination } from '~/ui/pagination'
+import { paginationLabels } from '~/ui/pagination-labels'
 import { Select } from '~/ui/select'
-import { type ArchivedResult, useArchiveYears, useArchivedResults } from '../../api/archive'
-import { useCurriculumNames } from '../../api/use-options'
-import { schoolText } from '../../school.i18n'
+import { type ArchivedResult, useArchiveYears, useArchivedResults } from '~/portals/school/api/archive'
+import { useCurriculumNames } from '~/portals/school/api/use-term-options'
+import { schoolText } from '~/portals/school/school.i18n'
 import { archiveText } from './archive.i18n'
 
 const PER_PAGE = 30
@@ -98,11 +99,7 @@ export function ArchiveScreen() {
                 <Pagination
                   meta={list.data.meta}
                   onPageChange={setPage}
-                  labels={{
-                    previous: shell.common.previous,
-                    next: shell.common.next,
-                    summary: (meta) => shell.common.pageSummary(meta.current_page, meta.last_page, meta.total),
-                  }}
+                  labels={paginationLabels(shell.common)}
                 />
               ) : null}
             </>

@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Navigate, useNavigate } from 'react-router'
 import { z } from 'zod'
@@ -13,8 +13,8 @@ import { Field } from '~/ui/field'
 import { FormAlert } from '~/ui/form-alert'
 import { Icon } from '~/ui/icon'
 import { TextInput } from '~/ui/text-input'
-import { useSchoolLogin, useSchoolToken } from '../../auth/use-school-session'
-import { schoolText } from '../../school.i18n'
+import { useSchoolLogin, useSchoolToken } from '~/portals/school/auth/use-school-session'
+import { schoolText } from '~/portals/school/school.i18n'
 import { schoolLoginText } from './login.i18n'
 
 const makeSchema = (v: ValidationText) =>
@@ -34,7 +34,7 @@ export function SchoolLoginScreen() {
   const login = useSchoolLogin()
   const [formMessage, setFormMessage] = useState<string | null>(null)
 
-  const schema = useMemo(() => makeSchema(v), [v])
+  const schema = makeSchema(v)
   const form = useForm<LoginForm>({
     resolver: zodResolver(schema),
     defaultValues: { email: '', password: '' },

@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation } from '@tanstack/react-query'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { isApiError, isValidationError } from '~/lib/api/error'
@@ -14,7 +14,7 @@ import { FormAlert } from '~/ui/form-alert'
 import { Icon } from '~/ui/icon'
 import { TextInput } from '~/ui/text-input'
 import { useToast } from '~/ui/toast'
-import { schoolApi } from '../../api/client'
+import { schoolApi } from '~/portals/school/api/client'
 import { schoolProfileText } from './profile.i18n'
 
 const FIELDS = ['current_password', 'new_password', 'new_password_confirmation'] as const
@@ -59,7 +59,7 @@ export function PasswordCard() {
     return () => window.clearTimeout(timer)
   }, [wait])
 
-  const schema = useMemo(() => makeSchema(v, text), [v, text])
+  const schema = makeSchema(v, text)
   const form = useForm<PasswordForm>({
     resolver: zodResolver(schema),
     defaultValues: { current_password: '', new_password: '', new_password_confirmation: '' },

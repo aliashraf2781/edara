@@ -4,7 +4,7 @@ import { useDict } from '~/lib/i18n/use-dict'
 import { Field } from '~/ui/field'
 import { Stamp } from '~/ui/stamp'
 import { TextInput } from '~/ui/text-input'
-import type { AcademicYear } from '../../api/types'
+import type { AcademicYear } from '~/portals/school/api/types'
 import { academicsText } from './academics.i18n'
 import { ResourcePanel } from './resource-panel'
 
