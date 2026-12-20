@@ -66,6 +66,12 @@
   }
 }
 
+/* A quiet dot grid for decorative panels; the dots take the element's text colour. */
+@utility bg-dotted {
+  background-image: radial-gradient(currentColor 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
 @utility rule-double {
   border-block-end: 1px solid var(--color-line);
 }

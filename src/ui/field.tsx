@@ -1,6 +1,13 @@
 import { useId, type ReactNode } from 'react'
 import { cn } from './cn'
 
+/** The wiring `Field` hands to the control it wraps. */
+export type FieldControlProps = {
+  id: string
+  'aria-invalid': boolean | undefined
+  'aria-describedby': string | undefined
+}
+
 type FieldProps = {
   label: string
   error?: string
@@ -8,11 +15,7 @@ type FieldProps = {
   required?: boolean
   className?: string
   /** Receives the wiring every control needs to stay announced correctly. */
-  children: (props: {
-    id: string
-    'aria-invalid': boolean | undefined
-    'aria-describedby': string | undefined
-  }) => ReactNode
+  children: (props: FieldControlProps) => ReactNode
 }
 
 export function Field({ label, error, hint, required, className, children }: FieldProps) {

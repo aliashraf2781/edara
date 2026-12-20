@@ -1,4 +1,4 @@
-import { createContext, use, useCallback, useMemo, useState, type ReactNode } from 'react'
+import { createContext, use, useState, type ReactNode } from 'react'
 import { isApiError } from '~/lib/api/error'
 import { cn } from './cn'
 import { Icon, type IconName } from './icon'
@@ -34,23 +34,20 @@ let nextId = 0
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<readonly Toast[]>([])
 
-  const notify = useCallback((tone: ToastTone, message: string) => {
+  const notify = (tone: ToastTone, message: string) => {
     const id = nextId++
     setToasts((current) => [...current, { id, tone, message }])
     setTimeout(() => setToasts((current) => current.filter((item) => item.id !== id)), DISMISS_MS)
-  }, [])
+  }
 
-  const notifyError = useCallback(
-    (error: unknown, fallback: string) => {
-      // The server's own message is already localised by Accept-Language, and
-      // on a 429 it already names the wait in seconds — so it is shown as-is
-      // rather than rebuilt here, which would hardcode one language.
-      notify('danger', isApiError(error) ? error.message : fallback)
-    },
-    [notify],
-  )
+  const notifyError = (error: unknown, fallback: string) => {
+    // The server's own message is already localised by Accept-Language, and
+    // on a 429 it already names the wait in seconds — so it is shown as-is
+    // rather than rebuilt here, which would hardcode one language.
+    notify('danger', isApiError(error) ? error.message : fallback)
+  }
 
-  const value = useMemo(() => ({ notify, notifyError }), [notify, notifyError])
+  const value = { notify, notifyError }
 
   return (
     <ToastContext value={value}>

@@ -35,12 +35,7 @@ export function AuthLayout({
       <aside className="relative hidden w-[38%] max-w-md shrink-0 overflow-hidden bg-sidebar lg:flex lg:flex-col lg:justify-between lg:px-10 lg:py-12">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-[0.07]"
-          style={{
-            backgroundImage: 'radial-gradient(currentColor 1px, transparent 1px)',
-            backgroundSize: '20px 20px',
-            color: 'var(--color-sidebar-ink)',
-          }}
+          className="pointer-events-none absolute inset-0 bg-dotted text-sidebar-ink opacity-[0.07]"
         />
 
         <div className="relative flex items-center gap-3">
