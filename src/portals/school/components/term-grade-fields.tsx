@@ -1,7 +1,8 @@
 import { useDict } from '~/lib/i18n/use-dict'
 import { Field } from '~/ui/field'
 import { Select } from '~/ui/select'
-import { useAllExamPeriodOptions, useGradeOptions, useYearOptions } from '../api/use-options'
+import { useAllExamPeriodOptions } from '../api/use-term-options'
+import { useGradeOptions, useYearOptions } from '../api/use-options'
 import { schoolText } from '../school.i18n'
 
 type PickerProps = {

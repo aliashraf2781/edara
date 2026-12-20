@@ -1,4 +1,4 @@
-import { createContext, use, useMemo, type ReactNode } from 'react'
+import { createContext, use, type ReactNode } from 'react'
 import { capabilitiesFor, type SchoolCapabilities } from '../api/roles'
 import type { SchoolIdentity } from '../api/types'
 
@@ -17,10 +17,7 @@ export function SchoolSessionProvider({
   identity: SchoolIdentity
   children: ReactNode
 }) {
-  const value = useMemo<SessionValue>(
-    () => ({ ...identity, can: capabilitiesFor(identity.user.roles) }),
-    [identity],
-  )
+  const value: SessionValue = { ...identity, can: capabilitiesFor(identity.user.roles) }
 
   return <SessionContext value={value}>{children}</SessionContext>
 }
