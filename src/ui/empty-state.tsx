@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Icon } from './icon'
 
-type EmptyStateProps = {
+interface EmptyStateProps {
   title: string
   description: string
   action?: ReactNode
@@ -9,11 +9,11 @@ type EmptyStateProps = {
 
 export function EmptyState({ title, description, action }: EmptyStateProps) {
   return (
-    <div className="flex flex-col items-center gap-4 rounded-card border border-line bg-surface px-6 py-16 text-center shadow-xs">
-      <span className="flex size-14 items-center justify-center rounded-full bg-sunken text-muted">
+    <div className="flex flex-col items-center gap-4 rounded-card bg-surface px-6 py-16 text-center">
+      <span className="flex size-14 items-center justify-center rounded-compact bg-sunken text-ink">
         <Icon name="inbox" className="size-6" />
       </span>
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-1.5">
         <p className="text-h2 font-semibold text-ink">{title}</p>
         <p className="max-w-prose text-small text-muted">{description}</p>
       </div>

@@ -11,11 +11,11 @@ export function Textarea({
       {...rest}
       rows={rows}
       className={cn(
-        'w-full rounded-input border bg-surface px-4 py-3 text-body text-ink shadow-xs',
-        'outline-none transition-[border-color,box-shadow] duration-200 ease-out-soft',
+        'w-full rounded-input border bg-input px-3.5 py-3 text-[16px] text-ink sm:text-body',
+        'outline-none transition-[border-color,box-shadow] duration-120 ease-out',
         rest['aria-invalid'] === true
           ? 'border-danger focus:border-danger focus:shadow-ring-danger'
-          : 'border-line-strong hover:border-muted focus:border-accent focus:shadow-ring',
+          : 'border-line hover:border-line-strong focus:border-primary focus:shadow-ring',
         className,
       )}
     />

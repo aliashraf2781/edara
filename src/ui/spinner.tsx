@@ -1,6 +1,5 @@
 import { cn } from './cn'
 
-/** Used only where the UI genuinely blocks, e.g. synchronous provisioning. */
 export function Spinner({ className, label }: { className?: string; label?: string }) {
   return (
     <span
@@ -15,15 +14,14 @@ export function Spinner({ className, label }: { className?: string; label?: stri
   )
 }
 
-/** Progress for uploads: a thin bar, never a circular gauge. */
 export function ProgressBar({ label }: { label: string }) {
   return (
     <div
       role="progressbar"
       aria-label={label}
-      className="h-1 w-full overflow-hidden rounded-control bg-sunken"
+      className="h-1.5 w-full overflow-hidden rounded-pill bg-muted-surface"
     >
-      <div className="h-full w-2/5 animate-progress bg-accent" />
+      <div className="h-full w-2/5 animate-progress rounded-pill bg-primary" />
     </div>
   )
 }

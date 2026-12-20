@@ -1,27 +1,36 @@
 import {
   AlertTriangle,
+  ArrowDown,
+  ArrowUp,
+  ArrowUpDown,
   BarChart3,
   BookOpen,
+  Calendar,
   Check,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
   ChevronUp,
   Clock,
+  Command,
   Copy,
+  CornerDownLeft,
   Download,
   Eye,
   EyeOff,
   FileSpreadsheet,
+  FileUp,
   Filter,
   Globe,
   Inbox,
   Info,
-  type LucideIcon,
+  KeyRound,
   LogOut,
   Menu,
   Minus,
   Moon,
+  PanelLeftClose,
+  PanelLeftOpen,
   Pencil,
   Plus,
   RefreshCw,
@@ -34,10 +43,10 @@ import {
   User,
   Users,
   X,
+  type LucideIcon,
 } from 'lucide-react'
 import { cn } from './cn'
 
-/** One icon set, one stroke weight. Every screen draws from this list only. */
 const ICONS = {
   search: Search,
   plus: Plus,
@@ -54,6 +63,7 @@ const ICONS = {
   pencil: Pencil,
   copy: Copy,
   upload: Upload,
+  fileUp: FileUp,
   download: Download,
   eye: Eye,
   eyeOff: EyeOff,
@@ -61,6 +71,7 @@ const ICONS = {
   users: Users,
   user: User,
   ledger: BookOpen,
+  calendar: Calendar,
   sheet: FileSpreadsheet,
   chart: BarChart3,
   shield: Shield,
@@ -73,16 +84,22 @@ const ICONS = {
   inbox: Inbox,
   menu: Menu,
   refresh: RefreshCw,
+  sort: ArrowUpDown,
+  sortAsc: ArrowUp,
+  sortDesc: ArrowDown,
+  command: Command,
+  enter: CornerDownLeft,
+  key: KeyRound,
+  sidebarCollapse: PanelLeftClose,
+  sidebarExpand: PanelLeftOpen,
 } as const satisfies Record<string, LucideIcon>
 
 export type IconName = keyof typeof ICONS
 
-type IconProps = {
+interface IconProps {
   name: IconName
   className?: string
-  /** Icons are decorative unless given a label; then they are announced. */
   label?: string
-  /** Arrows and chevrons mirror in RTL; search, filter and download do not. */
   directional?: boolean
 }
 
@@ -95,7 +112,7 @@ export function Icon({ name, className, label, directional }: IconProps) {
       aria-label={label}
       data-directional={directional ? 'true' : undefined}
       strokeWidth={1.75}
-      className={cn('size-5 shrink-0', className)}
+      className={cn('size-[18px] shrink-0', className)}
     />
   )
 }

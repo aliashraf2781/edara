@@ -6,16 +6,28 @@ interface TextFieldProps extends Omit<ComponentProps<'input'>, 'id'> {
   label: string
   hint?: string
   error?: string
-  /** Codes and amounts: left-to-right, set in mono. */
   numeral?: boolean
+  revealable?: boolean
 }
 
-/** A labelled single-line input. */
-export function TextField({ label, hint, error, required, numeral = false, ...inputProps }: TextFieldProps) {
-  const Input = numeral ? NumeralInput : TextInput
+export function TextField({
+  label,
+  hint,
+  error,
+  required,
+  numeral = false,
+  revealable,
+  ...inputProps
+}: TextFieldProps) {
   return (
     <Field label={label} hint={hint} error={error} required={required}>
-      {(props) => <Input {...props} {...inputProps} />}
+      {(props) =>
+        numeral ? (
+          <NumeralInput {...props} {...inputProps} />
+        ) : (
+          <TextInput {...props} {...inputProps} revealable={revealable} />
+        )
+      }
     </Field>
   )
 }

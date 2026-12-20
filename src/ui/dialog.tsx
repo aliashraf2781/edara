@@ -2,13 +2,12 @@ import type { ReactNode } from 'react'
 import { Button } from './button'
 import { useModalElement } from './use-modal-element'
 
-type DialogProps = {
+interface DialogProps {
   open: boolean
   onClose: () => void
   title: string
   children: ReactNode
   footer: ReactNode
-  /** Blocks Esc and backdrop dismissal while a synchronous call is running. */
   busy?: boolean
 }
 
@@ -22,23 +21,22 @@ export function Dialog({ open, onClose, title, children, footer, busy = false }:
       onClose={busy ? undefined : onClose}
       onCancel={busy ? (event) => event.preventDefault() : undefined}
       onClick={busy ? undefined : onBackdropClick}
-      className="m-auto w-full max-w-md rounded-large border border-line bg-surface p-0 text-ink shadow-drawer backdrop:bg-ink-strong/50"
+      className="animate-dialog-in m-auto w-[calc(100%-2rem)] max-w-md rounded-card border border-line bg-surface p-0 text-ink backdrop:bg-scrim sm:w-full"
     >
-      <div className="flex flex-col gap-4 p-6">
-        <h2 className="text-h1 font-semibold">{title}</h2>
-        <div className="flex flex-col gap-3 text-body text-muted">{children}</div>
-        <div className="flex flex-wrap items-center justify-end gap-3 pt-2">{footer}</div>
+      <div className="flex flex-col gap-5 p-6">
+        <h2 className="text-h1 font-semibold text-ink">{title}</h2>
+        <div className="flex flex-col gap-3 text-body text-secondary-ink">{children}</div>
+        <div className="flex flex-wrap items-center justify-end gap-2.5 pt-2">{footer}</div>
       </div>
     </dialog>
   )
 }
 
-type ConfirmDialogProps = {
+interface ConfirmDialogProps {
   open: boolean
   onClose: () => void
   onConfirm: () => void
   title: string
-  /** Restates the consequence in plain language, not "are you sure?". */
   consequence: string
   confirmLabel: string
   cancelLabel: string

@@ -9,9 +9,8 @@ export type ToastTone = 'success' | 'danger' | 'info'
 
 type Toast = { id: number; tone: ToastTone; message: string }
 
-type ToastContextValue = {
+interface ToastContextValue {
   notify: (tone: ToastTone, message: string) => void
-  /** Turns any thrown value into one line, with the 429 wait spelled out. */
   notifyError: (error: unknown, fallback: string) => void
 }
 
@@ -24,9 +23,9 @@ const TONE_ICON: Record<ToastTone, IconName> = {
 }
 
 const TONE_CLASS: Record<ToastTone, string> = {
-  success: 'border-s-success text-success',
-  danger: 'border-s-danger text-danger',
-  info: 'border-s-accent text-accent',
+  success: 'bg-accent text-accent-foreground',
+  danger: 'bg-danger text-primary-foreground',
+  info: 'bg-info text-primary-foreground',
 }
 
 let nextId = 0
@@ -41,33 +40,26 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   }
 
   const notifyError = (error: unknown, fallback: string) => {
-    // The server's own message is already localised by Accept-Language, and
-    // on a 429 it already names the wait in seconds — so it is shown as-is
-    // rather than rebuilt here, which would hardcode one language.
     notify('danger', isApiError(error) ? error.message : fallback)
   }
 
-  const value = { notify, notifyError }
-
   return (
-    <ToastContext value={value}>
+    <ToastContext value={{ notify, notifyError }}>
       {children}
       <div
         aria-live="polite"
         aria-atomic="false"
-        className="pointer-events-none fixed bottom-6 start-6 z-50 flex flex-col gap-2"
+        className="pointer-events-none fixed inset-x-4 bottom-6 z-50 flex flex-col gap-2 sm:inset-x-auto sm:start-6 sm:max-w-md"
       >
         {toasts.map((toast) => (
           <p
             key={toast.id}
-            className={cn(
-              'animate-toast-in flex items-center gap-3 rounded-card border border-line border-s-2 bg-surface px-4 py-3',
-              'text-body text-ink shadow-toast',
-              TONE_CLASS[toast.tone],
-            )}
+            className="animate-toast-in pointer-events-auto flex items-center gap-3 rounded-compact border border-inverted-muted/20 bg-inverted px-4 py-3 text-small font-medium text-inverted-foreground"
           >
-            <Icon name={TONE_ICON[toast.tone]} className="size-4" />
-            <span className="text-ink">{toast.message}</span>
+            <span className={cn('flex size-6 shrink-0 items-center justify-center rounded-pill', TONE_CLASS[toast.tone])}>
+              <Icon name={TONE_ICON[toast.tone]} className="size-3.5" />
+            </span>
+            <span className="min-w-0 flex-1">{toast.message}</span>
           </p>
         ))}
       </div>

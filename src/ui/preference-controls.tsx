@@ -4,15 +4,14 @@ import { LOCALE_LABEL } from '~/lib/i18n/locales'
 import { Button } from './button'
 import { Icon } from './icon'
 
-/** Switches the whole app between ar/rtl and en/ltr, including the API header. */
 export function LocaleToggle({ label }: { label: string }) {
   const { locale, setLocale } = useLocale()
   const next = locale === 'ar' ? 'en' : 'ar'
 
   return (
-    <Button variant="ghost" onClick={() => setLocale(next)} aria-label={`${label}: ${LOCALE_LABEL[next]}`}>
-      <Icon name="globe" />
-      <span className="text-small">{LOCALE_LABEL[next]}</span>
+    <Button variant="ghost" size="sm" onClick={() => setLocale(next)} aria-label={`${label}: ${LOCALE_LABEL[next]}`}>
+      <Icon name="globe" className="size-4" />
+      <span className="hidden text-small sm:inline">{LOCALE_LABEL[next]}</span>
     </Button>
   )
 }
@@ -24,11 +23,13 @@ export function ThemeToggle({ label }: { label: string }) {
   return (
     <Button
       variant="ghost"
+      size="sm"
+      iconOnly
       onClick={() => setPreference(isDark ? 'light' : 'dark')}
       aria-label={label}
       aria-pressed={isDark}
     >
-      <Icon name={isDark ? 'sun' : 'moon'} />
+      <Icon name={isDark ? 'sun' : 'moon'} className="size-4" />
     </Button>
   )
 }

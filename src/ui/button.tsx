@@ -2,30 +2,39 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import { cn } from './cn'
 import { Spinner } from './spinner'
 
-/** Three variants, two sizes. Adding a variant per screen is how systems drift. */
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost'
-export type ButtonSize = 'md' | 'lg'
+export type ButtonVariant = 'primary' | 'secondary' | 'accent' | 'ghost'
+export type ButtonSize = 'sm' | 'md' | 'lg'
 
 const VARIANTS: Record<ButtonVariant, string> = {
   primary:
-    'bg-ink text-paper shadow-button border border-ink hover:bg-ink-strong hover:border-ink-strong focus-visible:shadow-ring',
+    'bg-primary text-primary-foreground border border-transparent hover:bg-primary-hover focus-visible:shadow-ring',
   secondary:
-    'bg-surface text-ink shadow-xs border border-line-strong hover:bg-sunken hover:border-muted focus-visible:border-accent focus-visible:shadow-ring',
-  ghost: 'bg-transparent text-ink border border-transparent hover:bg-sunken focus-visible:shadow-ring',
+    'bg-sunken text-ink border border-line hover:bg-muted-surface hover:border-line-strong focus-visible:border-primary focus-visible:shadow-ring',
+  accent:
+    'bg-accent text-accent-foreground border border-transparent hover:bg-accent-hover focus-visible:shadow-ring',
+  ghost:
+    'bg-transparent text-ink border border-transparent hover:bg-sunken focus-visible:shadow-ring',
 }
 
 const SIZES: Record<ButtonSize, string> = {
-  // Both clear the 40px minimum target, including for row actions.
-  md: 'h-10 px-4 text-body',
-  lg: 'h-12 px-6 text-h2',
+  sm: 'h-10 sm:h-9 px-3 text-small',
+  md: 'h-11 px-4 text-small font-medium',
+  lg: 'h-12 px-6 text-body font-medium',
 }
 
-type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+const ICON_SIZES: Record<ButtonSize, string> = {
+  sm: 'size-10 sm:size-9 px-0',
+  md: 'size-11 px-0',
+  lg: 'size-12 px-0',
+}
+
+interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant
   size?: ButtonSize
   loading?: boolean
-  /** Danger is a state, not a fourth variant: it recolours primary/secondary. */
   destructive?: boolean
+  iconOnly?: boolean
+  fullWidth?: boolean
   children?: ReactNode
 }
 
@@ -34,6 +43,8 @@ export function Button({
   size = 'md',
   loading = false,
   destructive = false,
+  iconOnly = false,
+  fullWidth = false,
   disabled,
   className,
   children,
@@ -44,17 +55,19 @@ export function Button({
     <button
       {...rest}
       type={type}
-      // Disabling on submit is the first defence against the 429 tier.
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       className={cn(
-        'inline-flex items-center justify-center gap-2 rounded-control font-medium outline-none',
-        'transition-[background-color,border-color,box-shadow] duration-150 ease-out',
-        'disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none',
+        'inline-flex shrink-0 items-center justify-center gap-2 rounded-control whitespace-nowrap outline-none',
+        'transition-[background-color,border-color,color,transform] duration-120 ease-out active:scale-[0.98]',
+        'disabled:pointer-events-none disabled:opacity-45',
         VARIANTS[variant],
-        SIZES[size],
-        destructive && variant === 'primary' && 'border-danger bg-danger hover:border-danger hover:bg-danger',
-        destructive && variant !== 'primary' && 'text-danger',
+        iconOnly ? ICON_SIZES[size] : SIZES[size],
+        fullWidth && 'w-full',
+        destructive &&
+          variant === 'primary' &&
+          'border-danger bg-danger text-primary-foreground hover:bg-danger/90 focus-visible:shadow-ring-danger',
+        destructive && variant !== 'primary' && 'text-danger hover:bg-danger/10',
         className,
       )}
     >
