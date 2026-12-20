@@ -5,11 +5,11 @@ import { DataTable, type Column } from '~/ui/data-table'
 import { EmptyState } from '~/ui/empty-state'
 import { ErrorState } from '~/ui/error-state'
 import { Icon } from '~/ui/icon'
-import { Spinner } from '~/ui/spinner'
-import { useReportSummary } from '../../api/reports'
-import type { ReportSummary } from '../../api/types'
-import { useCurriculumNames } from '../../api/use-options'
-import { schoolText } from '../../school.i18n'
+import { LoadingBlock } from '~/ui/loading-block'
+import { useReportSummary } from '~/portals/school/api/reports'
+import type { ReportSummary } from '~/portals/school/api/types'
+import { useCurriculumNames } from '~/portals/school/api/use-term-options'
+import { schoolText } from '~/portals/school/school.i18n'
 import { reportsText } from './reports.i18n'
 
 type GradeRow = ReportSummary['byGrade'][number]
@@ -39,10 +39,7 @@ export function SummaryPanel({ termId, showByGrade }: { termId: string; showByGr
 
   if (summary.isPending) {
     return (
-      <div className="flex items-center gap-3 text-muted">
-        <Spinner className="text-accent" label={shell.guard.loading} />
-        <p className="text-small">{shell.guard.loading}</p>
-      </div>
+      <LoadingBlock label={shell.guard.loading} />
     )
   }
 

@@ -1,24 +1,12 @@
-import { useMemo } from 'react'
 import { formatPercent, formatScore } from '~/lib/format'
 import { useDict } from '~/lib/i18n/use-dict'
-import { subjectsForGrade } from '~/lib/curriculum'
 import { Card, CardBody, CardHeader } from '~/ui/card'
 import { DataTable, type Column } from '~/ui/data-table'
 import { ErrorState } from '~/ui/error-state'
-import type { GradingType } from '../../api/types'
-import { useGradeTermResults } from '../../api/results'
-import { schoolText } from '../../school.i18n'
+import { useGradeTermResults } from '~/portals/school/api/grade-term-results'
+import { schoolText } from '~/portals/school/school.i18n'
 import { reportsText } from './reports.i18n'
-
-type SubjectRow = {
-  subject_id: string
-  subject_name: string
-  grading_type: GradingType
-  total: number
-  passed: number
-  /** Null for the pass/fail subjects, which carry no mark to average. */
-  average: number | null
-}
+import { subjectRows, type SubjectRow } from './subject-rows'
 
 /**
  * The summary endpoint stops at the grade, so the subject split is folded from
@@ -29,24 +17,7 @@ export function SubjectBreakdownPanel({ termId, gradeId }: { termId: string; gra
   const shell = useDict(schoolText)
   const results = useGradeTermResults(termId, gradeId)
 
-  const rows = useMemo<SubjectRow[]>(() => {
-    const marks = results.data ?? []
-    return subjectsForGrade(gradeId).map((subject) => {
-      const own = marks.filter((mark) => mark.subject_id === subject.id)
-      const scored = own.filter((mark) => mark.score !== null)
-      return {
-        subject_id: subject.id,
-        subject_name: subject.name,
-        grading_type: subject.grading_type,
-        total: own.length,
-        passed: own.filter((mark) => mark.passed).length,
-        average:
-          subject.grading_type === 'qualitative' || scored.length === 0
-            ? null
-            : scored.reduce((sum, mark) => sum + (mark.score ?? 0), 0) / scored.length,
-      }
-    })
-  }, [results.data, gradeId])
+  const rows = subjectRows(results.data ?? [], gradeId)
 
   if (results.isError) {
     return <ErrorState error={results.error} onRetry={() => void results.refetch()} labels={shell.error} />

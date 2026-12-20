@@ -1,5 +1,5 @@
 import type { StampTone } from '~/ui/stamp'
-import type { ResultStatus } from '../../api/types'
+import type { ResultStatus } from '~/portals/school/api/types'
 
 /**
  * The only legal moves, mirroring the server's state machine. Anything absent

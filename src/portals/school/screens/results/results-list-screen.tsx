@@ -6,34 +6,29 @@ import { Button } from '~/ui/button'
 import { DataTable, type Column } from '~/ui/data-table'
 import { EmptyState } from '~/ui/empty-state'
 import { ErrorState } from '~/ui/error-state'
-import { Field } from '~/ui/field'
 import { Icon } from '~/ui/icon'
-import { Modal } from '~/ui/modal'
 import { PageHeader } from '~/ui/page-header'
 import { Pagination } from '~/ui/pagination'
+import { paginationLabels } from '~/ui/pagination-labels'
 import { SearchInput } from '~/ui/search-input'
-import { Select } from '~/ui/select'
-import { Spinner } from '~/ui/spinner'
-import { useStudentList, useStudentTermResults } from '../../api/students'
-import type { Student, StudentTermSubject } from '../../api/types'
-import { useClassroomOptions, useCurriculumNames } from '../../api/use-options'
-import { GradeField, TermField } from '../../components/term-grade-fields'
-import { schoolText } from '../../school.i18n'
-import { ReportCardTable } from '../students/report-card-table'
+import { useStudentList } from '~/portals/school/api/students'
+import type { Student, StudentTermSubject } from '~/portals/school/api/types'
+import { useCurriculumNames } from '~/portals/school/api/use-term-options'
+import { schoolText } from '~/portals/school/school.i18n'
 import { fullName } from '../students/student-name'
-import { ResultEntryDrawer, type ResultEditContext } from './result-entry-drawer'
+import { buildEditContext } from './build-edit-context'
+import { ResultEntryDrawer } from './result-entry-drawer'
+import { ResultsFilters } from './results-filters'
 import { resultsText } from './results.i18n'
+import { StudentReportModal } from './student-report-modal'
 
 const PER_PAGE = 20
 const DEFAULTS = { term: '', grade: '', classroom: '', search: '' } as const
 
 /**
  * Browsing results here means finding a student and reading their whole
- * report card, not scanning a flat list of individual subject rows — so
- * the primary list is students (searchable by name/code, filterable by
- * grade/classroom), and picking one renders their term's full subject
- * table (ReportCardTable, the same one the student profile page uses)
- * right underneath, without leaving the page.
+ * report card, not scanning a flat list of subject rows — so the list is
+ * students, and picking one opens their term's full subject table.
  */
 export function ResultsListScreen() {
   const text = useDict(resultsText)
@@ -43,9 +38,7 @@ export function ResultsListScreen() {
   const [selectedStudent, setSelectedStudent] = useState<Student | null>(null)
   const [editingSubject, setEditingSubject] = useState<StudentTermSubject | null>(null)
   const { termName } = useCurriculumNames()
-
   const search = useDebouncedValue(values.search)
-  const classrooms = useClassroomOptions({ gradeId: values.grade || undefined })
 
   const list = useStudentList({
     page,
@@ -55,39 +48,24 @@ export function ResultsListScreen() {
     classroomId: values.classroom || undefined,
   })
 
-  const report = useStudentTermResults(selectedStudent?.id ?? '', values.term)
-
-  // Narrowing the grade invalidates whatever classroom was picked. Both
-  // must go through one setValues() call — two separate setValue() calls
-  // in the same tick race each other in react-router's setSearchParams and
-  // only the last one's change actually lands (see useTableParams).
+  // Narrowing the grade invalidates whatever classroom was picked. Both go
+  // through one setValues() call: two setValue() calls in the same tick race
+  // in react-router's setSearchParams and only the last one lands.
   const changeGrade = (value: string) => setValues({ grade: value, classroom: '' })
 
-  const enrollmentId = selectedStudent?.current_enrollment?.id
-  const editContext: ResultEditContext | undefined =
-    editingSubject && selectedStudent && enrollmentId
-      ? {
-          studentEnrollmentId: enrollmentId,
-          studentName: fullName(selectedStudent),
-          subjectId: editingSubject.subject_id,
-          subjectName: editingSubject.subject_name,
-          examPeriodId: values.term,
+  const editContext =
+    editingSubject && selectedStudent
+      ? buildEditContext({
+          student: selectedStudent,
+          subject: editingSubject,
+          termId: values.term,
           termName: termName(values.term),
-          gradingType: editingSubject.grading_type,
-          score: editingSubject.score,
-          maxScore: editingSubject.max_score,
-          qualitativeRating: editingSubject.qualitative_rating,
-          isAbsent: editingSubject.is_absent,
-        }
+        })
       : undefined
 
   const columns: readonly Column<Student>[] = [
     { key: 'name', header: text.columns.student, cell: (row) => fullName(row) },
-    {
-      key: 'code',
-      header: text.columns.code,
-      cell: (row) => <span className="font-mono">{row.student_code}</span>,
-    },
+    { key: 'code', header: text.columns.code, cell: (row) => <span className="font-mono">{row.student_code}</span> },
     {
       key: 'classroom',
       header: text.filters.classroom,
@@ -108,21 +86,7 @@ export function ResultsListScreen() {
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <TermField value={values.term} onChange={(value) => setValue('term', value)} required />
-        <GradeField value={values.grade} onChange={changeGrade} placeholder={shell.pickers.allGrades} />
-        <Field label={text.filters.classroom}>
-          {(props) => (
-            <Select
-              {...props}
-              value={values.classroom}
-              onChange={(event) => setValue('classroom', event.target.value)}
-              options={classrooms}
-              placeholder={text.filters.anyClassroom}
-            />
-          )}
-        </Field>
-      </div>
+      <ResultsFilters values={values} onChange={setValue} onGradeChange={changeGrade} />
 
       <SearchInput
         label={text.searchLabel}
@@ -143,45 +107,18 @@ export function ResultsListScreen() {
             isLoading={list.isLoading}
             empty={<EmptyState title={text.noStudentsTitle} description={text.noStudentsBody} />}
           />
-
           {list.data ? (
-            <Pagination
-              meta={list.data.meta}
-              onPageChange={setPage}
-              labels={{
-                previous: shell.common.previous,
-                next: shell.common.next,
-                summary: (meta) => shell.common.pageSummary(meta.current_page, meta.last_page, meta.total),
-              }}
-            />
+            <Pagination meta={list.data.meta} onPageChange={setPage} labels={paginationLabels(shell.common)} />
           ) : null}
         </>
       )}
 
-      <Modal
-        open={selectedStudent !== null}
+      <StudentReportModal
+        student={selectedStudent}
+        termId={values.term}
         onClose={() => setSelectedStudent(null)}
-        title={selectedStudent ? fullName(selectedStudent) : ''}
-        description={text.reportCardTitle}
-        closeLabel={shell.common.close}
-      >
-        {values.term === '' ? (
-          <p className="text-small text-muted">{text.pickTermPrompt}</p>
-        ) : report.isError ? (
-          <ErrorState error={report.error} onRetry={() => void report.refetch()} labels={shell.error} />
-        ) : report.isPending ? (
-          <div className="flex items-center gap-3 text-muted">
-            <Spinner className="text-accent" label={shell.guard.loading} />
-            <p className="text-small">{shell.guard.loading}</p>
-          </div>
-        ) : (
-          <ReportCardTable
-            subjects={report.data.subjects}
-            onEditSubject={enrollmentId ? setEditingSubject : undefined}
-          />
-        )}
-      </Modal>
-
+        onEditSubject={setEditingSubject}
+      />
       <ResultEntryDrawer open={entering} onClose={() => setEntering(false)} />
       <ResultEntryDrawer
         open={editingSubject !== null}

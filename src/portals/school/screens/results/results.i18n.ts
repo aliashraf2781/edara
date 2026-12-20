@@ -1,6 +1,6 @@
 import type { Dict } from '~/lib/i18n/locales'
-import { FAILED_LABEL, PASSED_LABEL } from '~/lib/curriculum'
-import type { QualitativeRating, ResultStatus } from '../../api/types'
+import { FAILED_LABEL, PASSED_LABEL } from '~/lib/qualitative'
+import type { QualitativeRating, ResultStatus } from '~/portals/school/api/types'
 
 export const resultsText: Dict<{
   title: string

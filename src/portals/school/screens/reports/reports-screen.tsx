@@ -1,7 +1,7 @@
 import { useTableParams } from '~/lib/hooks/use-table-params'
 import { useDict } from '~/lib/i18n/use-dict'
 import { PageHeader } from '~/ui/page-header'
-import { GradeField, TermField } from '../../components/term-grade-fields'
+import { GradeField, TermField } from '~/portals/school/components/term-grade-fields'
 import { reportsText } from './reports.i18n'
 import { SubjectBreakdownPanel } from './subject-breakdown-panel'
 import { SummaryPanel } from './summary-panel'

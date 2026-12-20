@@ -1,5 +1,5 @@
-import { isQualitativePass } from '~/lib/curriculum'
-import type { Result } from '../../api/types'
+import { isQualitativePass } from '~/lib/qualitative'
+import type { Result } from '~/portals/school/api/types'
 
 type MarkLabels = {
   absent: string
