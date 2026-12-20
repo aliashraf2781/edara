@@ -1,4 +1,7 @@
 import type { CurriculumSubject } from '~/lib/curriculum'
+import type { VerdictMode } from '~/lib/qualitative'
+
+export type { VerdictMode }
 
 export type SchoolUserStatus = 'active' | 'suspended'
 
@@ -96,6 +99,7 @@ export type Subject = {
   name: string
   grading_type: GradingType
   print_group: PrintGroup | null
+  verdict_mode?: VerdictMode | null
   /** Null for qualitative subjects. */
   max_score: number | null
   /** Null for qualitative subjects. */
@@ -137,6 +141,8 @@ export type StudentTermSubject = {
   subject_id: string
   subject_name: string
   grading_type: GradingType
+  print_group?: PrintGroup | null
+  verdict_mode?: VerdictMode | null
   score: number | null
   max_score: number | null
   pass_score: number | null
@@ -188,6 +194,7 @@ export type Result = {
   subject_id: string
   subject_name: string
   grading_type: GradingType
+  verdict_mode?: VerdictMode | null
   term_id: string
   exam_period_id: string
   /** Null when the subject is qualitative — see `qualitative_rating`. */
@@ -213,10 +220,15 @@ export type RosterStudent = {
   classroom: string
 }
 
+export type RosterSubject = CurriculumSubject & {
+  print_group?: PrintGroup | null
+  verdict_mode?: VerdictMode | null
+}
+
 export type Roster = {
   school: { code: string; name: string; directorate: string; governorate: string }
   grade: { id: string; name: string; level: number }
-  subjects: CurriculumSubject[]
+  subjects: RosterSubject[]
   students: RosterStudent[]
 }
 

@@ -8,6 +8,7 @@ export const validationText: Dict<{
   maxLength: (n: number) => string
   digits: (n: number) => string
   notNegative: string
+  numberRange: (min: number, max: number) => string
   atLeastOne: string
   passwordStrength: string
   passwordMismatch: string
@@ -22,6 +23,7 @@ export const validationText: Dict<{
     maxLength: (n) => `الحد الأقصى ${n} حرفًا`,
     digits: (n) => `أدخل ${n} أرقام`,
     notNegative: 'أدخل رقمًا موجبًا',
+    numberRange: (min, max) => `أدخل رقمًا بين ${min} و ${max}`,
     atLeastOne: 'اختر عنصرًا واحدًا على الأقل',
     passwordStrength: 'ثمانية أحرف على الأقل، مع حرف كبير وصغير ورقم ورمز',
     passwordMismatch: 'كلمتا المرور غير متطابقتين',
@@ -36,6 +38,7 @@ export const validationText: Dict<{
     maxLength: (n) => `Use at most ${n} characters`,
     digits: (n) => `Enter ${n} digits`,
     notNegative: 'Enter a positive number',
+    numberRange: (min, max) => `Enter a number between ${min} and ${max}`,
     atLeastOne: 'Select at least one',
     passwordStrength: 'At least 8 characters with upper and lower case, a number and a symbol',
     passwordMismatch: 'The passwords do not match',

@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
+import type { VerdictMode } from '~/lib/qualitative'
 import { schoolApi } from './client'
 import { schoolKeys } from './keys'
 
@@ -18,6 +19,7 @@ export type ArchivedResult = {
   score: number | null
   max_score: number | null
   qualitative_rating: string | null
+  verdict_mode?: VerdictMode | null
   is_absent: boolean
   status: string
   student?: {

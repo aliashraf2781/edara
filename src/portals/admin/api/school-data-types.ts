@@ -1,3 +1,7 @@
+import type { VerdictMode } from '~/lib/qualitative'
+
+export type { VerdictMode }
+
 export type GradingType = 'numeric' | 'qualitative'
 
 /** The four column groups printed across the official extract, in order. */
@@ -24,6 +28,7 @@ export type ReferenceSubject = {
   grading_type: GradingType
   /** Null prints a blank header cell on the extract's group-header row. */
   print_group: Exclude<SubjectGroup, 'blank'> | null
+  verdict_mode?: VerdictMode | null
   max_score: number | null
   pass_score: number | null
 }
@@ -85,6 +90,7 @@ export type SchoolStudentRow = {
   gender: 'male' | 'female'
   grade_id: string
   grade_name: string
+  grade_level?: number | null
   classroom_id: string
   classroom_name: string
 }
@@ -100,6 +106,7 @@ export type SchoolResultRow = {
   subject_id: string
   subject_name: string
   grading_type: GradingType
+  verdict_mode?: VerdictMode | null
   term_id: string
   term_name: string
   score: number | null
@@ -116,6 +123,7 @@ export type StudentTermSubject = {
   subject_name: string
   grading_type: GradingType
   print_group: Exclude<SubjectGroup, 'blank'> | null
+  verdict_mode?: VerdictMode | null
   score: number | null
   max_score: number | null
   pass_score: number | null
@@ -153,6 +161,7 @@ export type StudentRecord = {
 export type StudentDetail = {
   student: StudentRecord
   grade_name: string
+  grade_level?: number | null
   classroom_name: string
   terms: StudentTermStats[]
   school: { code: string; name: string; directorate: string; governorate: string | null }
