@@ -27,7 +27,7 @@ type ResourcePanelProps<T, F extends FieldValues> = {
   defaults: F
   toForm: (row: T) => F
   /** Transforms form values into the write payload. Defaults to identity. */
-  toPayload?: (values: F) => unknown
+  toPayload?: (values: F, initial: F) => unknown
   fields: readonly Path<F>[]
   renderFields: (form: UseFormReturn<F, unknown, F>, isEditing: boolean) => ReactNode
   /** Writes are hidden, not greyed, for teacher and data-entry roles. */

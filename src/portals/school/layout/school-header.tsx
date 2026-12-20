@@ -1,54 +1,78 @@
+import { useLocation, useNavigate } from 'react-router'
 import { useDict } from '~/lib/i18n/use-dict'
-import { Button } from '~/ui/button'
-import { Icon } from '~/ui/icon'
+import { Avatar } from '~/ui/avatar'
+import { DropdownMenu } from '~/ui/dropdown-menu'
 import { LocaleToggle, ThemeToggle } from '~/ui/preference-controls'
 import { Stamp } from '~/ui/stamp'
+import { Topbar } from '~/ui/topbar'
+import type { SchoolRole } from '../api/roles'
 import { useSchoolSession } from '../auth/session-context'
 import { useSchoolLogout } from '../auth/use-school-session'
 import { schoolText } from '../school.i18n'
-import type { SchoolRole } from '../api/roles'
+import { buildSchoolBreadcrumbs } from './school-breadcrumbs'
 
-export function SchoolHeader({ onMenuClick }: { onMenuClick: () => void }) {
+interface SchoolHeaderProps {
+  onMenuClick: () => void
+  onOpenSearch: () => void
+}
+
+export function SchoolHeader({ onMenuClick, onOpenSearch }: SchoolHeaderProps) {
   const text = useDict(schoolText)
   const { user, school } = useSchoolSession()
   const logout = useSchoolLogout()
+  const { pathname } = useLocation()
+  const navigate = useNavigate()
 
   return (
-    <header className="flex flex-wrap items-center justify-between gap-4 border-b border-line bg-surface px-4 py-3 shadow-xs sm:px-6">
-      <div className="flex items-center gap-3">
-        <Button variant="ghost" className="-ms-2 md:hidden" onClick={onMenuClick} aria-label={text.header.menu}>
-          <Icon name="menu" />
-        </Button>
-        {/* The school's own name, so nobody mistakes whose data they are reading. */}
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-control bg-accent/10 text-accent">
-          <Icon name="school" />
-        </span>
-        <div className="flex min-w-0 flex-col">
-          <p className="truncate text-h2 font-semibold text-ink">{school.name}</p>
-          <p className="font-mono text-small text-muted" dir="ltr">
-            {school.code}
-          </p>
-        </div>
-      </div>
+    <Topbar
+      onMenuClick={onMenuClick}
+      menuLabel={text.header.menu}
+      breadcrumbs={buildSchoolBreadcrumbs(pathname, school.name, text)}
+      breadcrumbLabel={text.header.breadcrumb}
+      onOpenSearch={onOpenSearch}
+      searchLabel={text.header.search}
+      actions={
+        <>
+          <LocaleToggle label={text.header.language} />
+          <ThemeToggle label={text.header.theme} />
 
-      <div className="flex flex-wrap items-center gap-3">
-        <div className="hidden items-center gap-2 border-e border-line pe-3 sm:flex">
-          <span className="text-body text-ink">{user.name}</span>
-          {user.roles.map((role) => (
-            <Stamp key={role} tone="neutral">
-              {text.roles[role as SchoolRole] ?? role}
-            </Stamp>
-          ))}
-        </div>
-
-        <LocaleToggle label={text.header.language} />
-        <ThemeToggle label={text.header.theme} />
-
-        <Button variant="ghost" loading={logout.isPending} onClick={() => logout.mutate()}>
-          <Icon name="logout" directional />
-          <span className="hidden text-small sm:inline">{text.header.signOut}</span>
-        </Button>
-      </div>
-    </header>
+          <DropdownMenu
+            triggerLabel={text.header.accountMenu}
+            trigger={
+              <>
+                <Avatar name={user.name} size="sm" shape="circle" />
+                <span className="hidden max-w-36 truncate text-small font-medium text-ink lg:inline">
+                  {user.name}
+                </span>
+              </>
+            }
+            header={
+              <div className="flex flex-col gap-1.5">
+                <p className="truncate text-small font-semibold text-ink">{user.name}</p>
+                <div className="flex flex-wrap gap-1">
+                  {user.roles.map((role) => (
+                    <Stamp key={role} tone="neutral" dot={false}>
+                      {text.roles[role as SchoolRole] ?? role}
+                    </Stamp>
+                  ))}
+                </div>
+              </div>
+            }
+            items={[
+              { id: 'profile', label: text.nav.profile, icon: 'user', onSelect: () => navigate('/school/profile') },
+              {
+                id: 'logout',
+                label: text.header.signOut,
+                icon: 'logout',
+                destructive: true,
+                dividerBefore: true,
+                disabled: logout.isPending,
+                onSelect: () => logout.mutate(),
+              },
+            ]}
+          />
+        </>
+      }
+    />
   )
 }

@@ -15,7 +15,7 @@ interface ResourceFormInput<T, F extends FieldValues> {
   defaults: F
   toForm: (row: T) => F
   /** Transforms form values into the write payload. Defaults to identity. */
-  toPayload?: (values: F) => unknown
+  toPayload?: (values: F, initial: F) => unknown
   fields: readonly Path<F>[]
   rowKey: (row: T) => string
 }
@@ -28,6 +28,7 @@ export function useResourceForm<T, F extends FieldValues>(input: ResourceFormInp
   const { notify } = useToast()
   const save = useSaveAcademic<T>(resource)
   const [editing, setEditing] = useState<{ id: string | null } | null>(null)
+  const [initial, setInitial] = useState<F>(defaults)
   const [formMessage, setFormMessage] = useState<string | null>(null)
 
   // The generic parameter cannot be proven to the resolver's own generics, so
@@ -38,8 +39,10 @@ export function useResourceForm<T, F extends FieldValues>(input: ResourceFormInp
   })
 
   const open = (row: T | null) => {
+    const initialValues = row ? toForm(row) : defaults
     setFormMessage(null)
-    form.reset((row ? toForm(row) : defaults) as never)
+    setInitial(initialValues)
+    form.reset(initialValues as never)
     setEditing({ id: row ? rowKey(row) : null })
   }
 
@@ -47,7 +50,7 @@ export function useResourceForm<T, F extends FieldValues>(input: ResourceFormInp
     if (!editing) return
     setFormMessage(null)
     try {
-      await save.mutateAsync({ id: editing.id, values: toPayload ? toPayload(values) : values })
+      await save.mutateAsync({ id: editing.id, values: toPayload ? toPayload(values, initial) : values })
       notify('success', editing.id === null ? text.created : text.saved)
       setEditing(null)
     } catch (error) {

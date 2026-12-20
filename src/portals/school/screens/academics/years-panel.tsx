@@ -1,19 +1,52 @@
+import { useWatch, type UseFormReturn } from 'react-hook-form'
 import { z } from 'zod'
 import { validationText } from '~/lib/forms/validation.i18n'
 import { useDict } from '~/lib/i18n/use-dict'
+import type { AcademicYear } from '~/portals/school/api/types'
+import { DateRangePicker } from '~/ui/date-range-picker'
 import { Field } from '~/ui/field'
 import { Stamp } from '~/ui/stamp'
 import { TextInput } from '~/ui/text-input'
-import type { AcademicYear } from '~/portals/school/api/types'
 import { academicsText } from './academics.i18n'
 import { ResourcePanel } from './resource-panel'
 
 const FIELDS = ['code', 'name', 'starts_on', 'ends_on'] as const
 
-/**
- * Read-only for a school: academic years are added only by the platform admin, who creates them
- * in every school at once (and sets which one is current).
- */
+interface YearFormValues {
+  code: string
+  name: string
+  starts_on: string
+  ends_on: string
+}
+
+function YearRangeField({ form }: { form: UseFormReturn<YearFormValues> }) {
+  const text = useDict(academicsText)
+  const startsOn = useWatch({ control: form.control, name: 'starts_on' })
+  const endsOn = useWatch({ control: form.control, name: 'ends_on' })
+  const rangeError =
+    form.formState.errors.starts_on?.message ?? form.formState.errors.ends_on?.message
+
+  return (
+    <Field label={text.fields.dateRange} error={rangeError} required>
+      {(props) => (
+        <DateRangePicker
+          id={props.id}
+          invalid={props['aria-invalid']}
+          ariaDescribedBy={props['aria-describedby']}
+          startValue={startsOn}
+          endValue={endsOn}
+          startLabel={text.fields.startsOn}
+          endLabel={text.fields.endsOn}
+          onRangeChange={(start, end) => {
+            form.setValue('starts_on', start, { shouldValidate: true, shouldDirty: true })
+            form.setValue('ends_on', end, { shouldValidate: true, shouldDirty: true })
+          }}
+        />
+      )}
+    </Field>
+  )
+}
+
 export function YearsPanel() {
   const text = useDict(academicsText)
   const v = useDict(validationText)
@@ -65,12 +98,7 @@ export function YearsPanel() {
           <Field label={text.fields.name} error={form.formState.errors.name?.message} required>
             {(props) => <TextInput {...props} {...form.register('name')} />}
           </Field>
-          <Field label={text.fields.startsOn} error={form.formState.errors.starts_on?.message} required>
-            {(props) => <TextInput {...props} {...form.register('starts_on')} type="date" dir="ltr" />}
-          </Field>
-          <Field label={text.fields.endsOn} error={form.formState.errors.ends_on?.message} required>
-            {(props) => <TextInput {...props} {...form.register('ends_on')} type="date" dir="ltr" />}
-          </Field>
+          <YearRangeField form={form} />
         </>
       )}
     />

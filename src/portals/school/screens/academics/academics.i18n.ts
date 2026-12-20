@@ -1,5 +1,6 @@
 import type { Dict } from '~/lib/i18n/locales'
 import type { GradingType } from '~/portals/school/api/types'
+import type { VerdictModeChoice } from './subject-form'
 
 export const academicsText: Dict<{
   title: string
@@ -16,6 +17,7 @@ export const academicsText: Dict<{
     name: string
     startsOn: string
     endsOn: string
+    dateRange: string
     isCurrent: string
     sortOrder: string
     stage: string
@@ -24,11 +26,15 @@ export const academicsText: Dict<{
     level: string
     capacity: string
     gradingType: string
+    verdictMode: string
     maxScore: string
     passScore: string
   }
+  levelHint: string
   gradingTypes: Record<GradingType, string>
   gradingTypeHint: string
+  verdictModes: Record<VerdictModeChoice, string>
+  verdictModeHint: string
   nameLockedHint: string
   empty: Record<'years' | 'stages' | 'grades' | 'classrooms' | 'subjects', { title: string; body: string }>
   readOnlyEmpty: string
@@ -57,6 +63,7 @@ export const academicsText: Dict<{
       name: 'الاسم',
       startsOn: 'تاريخ البداية',
       endsOn: 'تاريخ النهاية',
+      dateRange: 'الفترة الدراسية',
       isCurrent: 'العام الحالي',
       sortOrder: 'ترتيب العرض',
       stage: 'المرحلة التعليمية',
@@ -65,11 +72,21 @@ export const academicsText: Dict<{
       level: 'المستوى',
       capacity: 'السعة',
       gradingType: 'نوع التقييم',
+      verdictMode: 'طريقة عرض التقييم',
       maxScore: 'الدرجة العظمى',
       passScore: 'درجة النجاح',
     },
+    levelHint: 'من ١ إلى ٦ ابتدائي، ٧ إلى ٩ إعدادي، ١٠ إلى ١٢ ثانوي.',
     gradingTypes: { numeric: 'بالدرجات', qualitative: 'وصفي' },
     gradingTypeHint: 'المواد الوصفية تُقيَّم بمستوى (يتجاوز التوقعات … دون التوقعات) بدلًا من درجة رقمية.',
+    verdictModes: {
+      auto: 'تلقائي (حسب الصف ونوع التقييم)',
+      expectations: 'عبارات التوقعات',
+      color: 'ألوان',
+      pass_fail: 'اجتاز / لم يجتز',
+      numeric: 'رقمية',
+    },
+    verdictModeHint: 'يُرسَل فقط عند التغيير. اختيار «تلقائي» يعيد الإعداد الافتراضي للخادم.',
     nameLockedHint: 'اسم المادة مشترك بين كل الصفوف التي تُدرَّس فيها، ولا يمكن تعديله من هنا.',
     empty: {
       years: { title: 'لا أعوام دراسية', body: 'أضف العام الدراسي أولًا — كل شيء آخر يرتبط به.' },
@@ -105,6 +122,7 @@ export const academicsText: Dict<{
       name: 'Name',
       startsOn: 'Starts on',
       endsOn: 'Ends on',
+      dateRange: 'Academic period',
       isCurrent: 'Current year',
       sortOrder: 'Display order',
       stage: 'Educational stage',
@@ -113,12 +131,22 @@ export const academicsText: Dict<{
       level: 'Level',
       capacity: 'Capacity',
       gradingType: 'Grading type',
+      verdictMode: 'Verdict display mode',
       maxScore: 'Maximum score',
       passScore: 'Pass score',
     },
+    levelHint: '1–6 primary, 7–9 preparatory, 10–12 secondary.',
     gradingTypes: { numeric: 'Numeric', qualitative: 'Qualitative' },
     gradingTypeHint:
       'Qualitative subjects are rated on a band (exceeds expectations … below expectations) instead of a numeric score.',
+    verdictModes: {
+      auto: 'Automatic (by grade and grading type)',
+      expectations: 'Expectations',
+      color: 'Color band',
+      pass_fail: 'Pass / fail',
+      numeric: 'Numeric',
+    },
+    verdictModeHint: 'Only sent when changed. Selecting Automatic restores the server default.',
     nameLockedHint: "This subject's name is shared across every grade that offers it, and can't be edited from here.",
     empty: {
       years: { title: 'No academic years', body: 'Add the academic year first — everything else hangs off it.' },

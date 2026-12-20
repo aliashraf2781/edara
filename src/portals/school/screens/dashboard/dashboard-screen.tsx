@@ -26,7 +26,7 @@ export function DashboardScreen() {
         actions={
           <Link
             to="/school/reports"
-            className="inline-flex min-h-10 items-center gap-2 rounded-control border border-line bg-surface px-4 text-body text-ink transition-colors duration-150 ease-out hover:bg-sunken"
+            className="inline-flex h-11 items-center gap-2 rounded-control border border-line bg-surface px-4 text-small font-medium text-ink transition-colors duration-120 ease-out hover:bg-surface-hover"
           >
             {text.openReports}
             <Icon name="chevronEnd" directional />

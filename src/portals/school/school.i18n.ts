@@ -15,7 +15,17 @@ export const schoolText: Dict<{
     profile: string
     groups: { overview: string; academic: string; data: string; team: string; account: string }
   }
-  header: { signOut: string; theme: string; language: string; menu: string }
+  header: {
+    signOut: string
+    theme: string
+    language: string
+    menu: string
+    search: string
+    breadcrumb: string
+    accountMenu: string
+    collapseSidebar: string
+    expandSidebar: string
+  }
   guard: { loading: string; noAccess: string }
   error: { title: string; retry: string; rateLimited: (seconds: number) => string }
   common: {
@@ -75,7 +85,17 @@ export const schoolText: Dict<{
         account: 'الحساب',
       },
     },
-    header: { signOut: 'تسجيل الخروج', theme: 'المظهر', language: 'اللغة', menu: 'القائمة' },
+    header: {
+      signOut: 'تسجيل الخروج',
+      theme: 'المظهر',
+      language: 'اللغة',
+      menu: 'القائمة',
+      search: 'بحث سريع…',
+      breadcrumb: 'مسار التنقل',
+      accountMenu: 'قائمة الحساب',
+      collapseSidebar: 'طي القائمة الجانبية',
+      expandSidebar: 'توسيع القائمة الجانبية',
+    },
     guard: { loading: 'جارٍ فتح بوابة المدرسة', noAccess: 'هذه الشاشة غير متاحة لدورك.' },
     error: {
       title: 'تعذّر تحميل البيانات',
@@ -151,7 +171,17 @@ export const schoolText: Dict<{
         account: 'Account',
       },
     },
-    header: { signOut: 'Sign out', theme: 'Theme', language: 'Language', menu: 'Menu' },
+    header: {
+      signOut: 'Sign out',
+      theme: 'Theme',
+      language: 'Language',
+      menu: 'Menu',
+      search: 'Quick search…',
+      breadcrumb: 'Breadcrumb',
+      accountMenu: 'Account menu',
+      collapseSidebar: 'Collapse sidebar',
+      expandSidebar: 'Expand sidebar',
+    },
     guard: { loading: 'Opening the school portal', noAccess: 'This screen is not available to your role.' },
     error: {
       title: 'This could not be loaded',

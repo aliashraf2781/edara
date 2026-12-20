@@ -4,7 +4,7 @@ import { SelectField } from '~/ui/select-field'
 import { TextField } from '~/ui/text-field'
 import { useGradeOptions, useStageOptions } from '~/portals/school/api/use-options'
 import { academicsText } from './academics.i18n'
-import { GRADING_TYPES, type SubjectFormValues } from './subject-form'
+import { GRADING_TYPES, VERDICT_MODE_CHOICES, type SubjectFormValues } from './subject-form'
 
 type SubjectFormApi = UseFormReturn<SubjectFormValues, unknown, SubjectFormValues>
 
@@ -52,6 +52,13 @@ export function SubjectFields({ form, isEditing }: SubjectFieldsProps) {
         required
         options={GRADING_TYPES.map((value) => ({ value, label: text.gradingTypes[value] }))}
         {...form.register('grading_type')}
+      />
+      <SelectField
+        label={text.fields.verdictMode}
+        hint={text.verdictModeHint}
+        error={errors.verdict_mode?.message}
+        options={VERDICT_MODE_CHOICES.map((value) => ({ value, label: text.verdictModes[value] }))}
+        {...form.register('verdict_mode')}
       />
       <ScoreFields form={form} />
     </>

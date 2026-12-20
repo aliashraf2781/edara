@@ -20,7 +20,7 @@ export function GradesPanel({ editable }: { editable: boolean }) {
     educational_stage_id: z.string().min(1, v.required),
     code: z.string().trim().min(1, v.required),
     name: z.string().trim().min(1, v.required),
-    level: z.coerce.number().int().min(0, v.notNegative),
+    level: z.coerce.number().int().min(1, v.numberRange(1, 12)).max(12, v.numberRange(1, 12)),
   })
 
   const stageName = (id: string) => stages.find((option) => option.value === id)?.label ?? id
@@ -74,8 +74,8 @@ export function GradesPanel({ editable }: { editable: boolean }) {
           <Field label={text.fields.name} error={form.formState.errors.name?.message} required>
             {(props) => <TextInput {...props} {...form.register('name')} />}
           </Field>
-          <Field label={text.fields.level} error={form.formState.errors.level?.message}>
-            {(props) => <NumeralInput {...props} {...form.register('level')} type="number" min={0} />}
+          <Field label={text.fields.level} hint={text.levelHint} error={form.formState.errors.level?.message} required>
+            {(props) => <NumeralInput {...props} {...form.register('level')} type="number" min={1} max={12} />}
           </Field>
         </>
       )}
