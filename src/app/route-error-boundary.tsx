@@ -51,7 +51,7 @@ export function RouteErrorBoundary() {
 
   return (
     <div dir={direction} className="flex min-h-dvh items-center justify-center bg-paper px-4 py-16">
-      <div className="flex w-full max-w-md flex-col items-center gap-5 rounded-large border border-line bg-surface p-8 text-center shadow-popover">
+      <div className="flex w-full max-w-md flex-col items-center gap-5 rounded-featured bg-surface p-8 text-center">
         <span className="flex size-14 items-center justify-center rounded-full bg-danger/10 text-danger">
           <Icon name="alert" className="size-7" />
         </span>
