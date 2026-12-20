@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { applyFieldErrors } from '~/lib/forms/apply-field-errors'
 import { validationText } from '~/lib/forms/validation.i18n'
@@ -11,11 +11,11 @@ import { Card, CardBody, CardHeader } from '~/ui/card'
 import { DefinitionList } from '~/ui/definition-list'
 import { FormAlert } from '~/ui/form-alert'
 import { useToast } from '~/ui/toast'
-import { adminText } from '../../admin.i18n'
-import { PERMISSION } from '../../api/permissions'
-import { useUpdateTenant } from '../../api/tenants'
-import type { Tenant } from '../../api/types'
-import { useAdminSession } from '../../auth/session-context'
+import { adminText } from '~/portals/admin/admin.i18n'
+import { PERMISSION } from '~/portals/admin/api/permissions'
+import { useUpdateTenant } from '~/portals/admin/api/tenant-actions'
+import type { Tenant } from '~/portals/admin/api/types'
+import { useAdminSession } from '~/portals/admin/auth/session-context'
 import { ChangePasswordDialog } from './change-password-dialog'
 import { schoolFormText } from './school-detail.i18n'
 import { schoolsText } from './schools.i18n'
@@ -41,7 +41,7 @@ export function OverviewTab({ tenant }: { tenant: Tenant }) {
   const [passwordOpen, setPasswordOpen] = useState(false)
 
   const editable = can(PERMISSION.updateTenant)
-  const schema = useMemo(() => makeEditSchema(v), [v])
+  const schema = makeEditSchema(v)
   const form = useForm<EditFormValues>({
     resolver: zodResolver(schema),
     values: schoolFormFrom(tenant),

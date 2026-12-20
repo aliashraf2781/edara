@@ -2,9 +2,9 @@ import { useState } from 'react'
 import { useDict } from '~/lib/i18n/use-dict'
 import { Checkbox } from '~/ui/checkbox'
 import { Spinner } from '~/ui/spinner'
-import { adminText } from '../../admin.i18n'
-import { UNASSIGNABLE_ROLES } from '../../api/permissions'
-import { useGlobalRoles } from '../../api/users'
+import { adminText } from '~/portals/admin/admin.i18n'
+import { UNASSIGNABLE_ROLES } from '~/portals/admin/api/permissions'
+import { useGlobalRoles } from '~/portals/admin/api/roles'
 import { globalUsersText } from './users.i18n'
 
 type RolePickerProps = {

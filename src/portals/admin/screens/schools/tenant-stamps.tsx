@@ -1,5 +1,5 @@
 import { Stamp, type StampTone } from '~/ui/stamp'
-import type { ProvisioningStatus, TenantStatus } from '../../api/types'
+import type { ProvisioningStatus, TenantStatus } from '~/portals/admin/api/types'
 
 const STATUS_TONE: Record<TenantStatus, StampTone> = {
   pending: 'neutral',

@@ -5,9 +5,10 @@ import { Drawer } from '~/ui/drawer'
 import { Field } from '~/ui/field'
 import { Select } from '~/ui/select'
 import { useToast } from '~/ui/toast'
-import { adminText } from '../../admin.i18n'
-import type { GlobalUser, UserStatus } from '../../api/types'
-import { USER_STATUSES, useGlobalUserStatus } from '../../api/users'
+import { adminText } from '~/portals/admin/admin.i18n'
+import type { GlobalUser, UserStatus } from '~/portals/admin/api/types'
+import { USER_STATUSES } from '~/portals/admin/api/user-query'
+import { useGlobalUserStatus } from '~/portals/admin/api/users'
 import { globalUsersText } from './users.i18n'
 
 export function StatusDialog({ user, onClose }: { user: GlobalUser; onClose: () => void }) {

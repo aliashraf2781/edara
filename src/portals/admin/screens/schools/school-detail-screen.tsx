@@ -6,12 +6,12 @@ import { ErrorState } from '~/ui/error-state'
 import { Icon } from '~/ui/icon'
 import { NoAccess } from '~/ui/no-access'
 import { PageHeader } from '~/ui/page-header'
-import { Spinner } from '~/ui/spinner'
+import { LoadingBlock } from '~/ui/loading-block'
 import { Tabs, type TabItem } from '~/ui/tabs'
-import { adminText } from '../../admin.i18n'
-import { PERMISSION } from '../../api/permissions'
-import { useTenant } from '../../api/tenants'
-import { useAdminSession } from '../../auth/session-context'
+import { adminText } from '~/portals/admin/admin.i18n'
+import { PERMISSION } from '~/portals/admin/api/permissions'
+import { useTenant } from '~/portals/admin/api/tenants'
+import { useAdminSession } from '~/portals/admin/auth/session-context'
 import { DangerTab } from './danger-tab'
 import { OfficersTab } from './officers-tab'
 import { OverviewTab } from './overview-tab'
@@ -40,10 +40,7 @@ export function SchoolDetailScreen() {
 
   if (tenant.isPending) {
     return (
-      <div className="flex items-center gap-3 text-muted">
-        <Spinner className="text-accent" label={shell.guard.loading} />
-        <p className="text-small">{shell.guard.loading}</p>
-      </div>
+      <LoadingBlock label={shell.guard.loading} />
     )
   }
 

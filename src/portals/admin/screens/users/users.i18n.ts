@@ -1,5 +1,5 @@
 import type { Dict } from '~/lib/i18n/locales'
-import type { UserStatus } from '../../api/types'
+import type { UserStatus } from '~/portals/admin/api/types'
 
 export const globalUsersText: Dict<{
   title: string

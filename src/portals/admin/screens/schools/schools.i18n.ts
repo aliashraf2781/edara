@@ -1,5 +1,5 @@
 import type { Dict } from '~/lib/i18n/locales'
-import type { ProvisioningStatus, TenantStatus } from '../../api/types'
+import type { ProvisioningStatus, TenantStatus } from '~/portals/admin/api/types'
 
 type StatusLabels = {
   status: Record<TenantStatus, string>

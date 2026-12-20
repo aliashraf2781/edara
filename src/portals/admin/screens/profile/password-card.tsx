@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { applyFieldErrors } from '~/lib/forms/apply-field-errors'
@@ -11,8 +11,8 @@ import { Field } from '~/ui/field'
 import { FormAlert } from '~/ui/form-alert'
 import { TextInput } from '~/ui/text-input'
 import { useToast } from '~/ui/toast'
-import { adminText } from '../../admin.i18n'
-import { useChangePassword } from '../../api/profile'
+import { adminText } from '~/portals/admin/admin.i18n'
+import { useChangePassword } from '~/portals/admin/api/profile'
 import { profileText } from './profile.i18n'
 
 const FIELDS = ['current_password', 'new_password', 'new_password_confirmation'] as const
@@ -39,7 +39,7 @@ export function PasswordCard() {
   const changePassword = useChangePassword()
   const [formMessage, setFormMessage] = useState<string | null>(null)
 
-  const schema = useMemo(() => makeSchema(v), [v])
+  const schema = makeSchema(v)
   const form = useForm<PasswordForm>({
     resolver: zodResolver(schema),
     defaultValues: { current_password: '', new_password: '', new_password_confirmation: '' },

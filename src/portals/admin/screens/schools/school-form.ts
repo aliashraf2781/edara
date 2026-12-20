@@ -1,8 +1,8 @@
 import { z } from 'zod'
 import { STRONG_PASSWORD } from '~/lib/forms/validation.i18n'
 import type { ValidationText } from '~/lib/forms/validation.i18n'
-import type { TenantDraft, TenantUpdate } from '../../api/tenants'
-import type { Tenant } from '../../api/types'
+import type { TenantDraft, TenantUpdate } from '~/portals/admin/api/tenant-actions'
+import type { Tenant } from '~/portals/admin/api/types'
 
 /**
  * Creation is now `{ name, admin_email, admin_password }` — the code is

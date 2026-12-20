@@ -1,5 +1,5 @@
 import type { Dict } from '~/lib/i18n/locales'
-import type { PermissionGroupId } from '../../api/permissions'
+import type { PermissionGroupId } from '~/portals/admin/api/permissions'
 
 export const rolesText: Dict<{
   title: string

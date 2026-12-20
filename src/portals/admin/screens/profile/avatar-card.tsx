@@ -6,9 +6,9 @@ import { Card, CardBody, CardHeader } from '~/ui/card'
 import { ConfirmDialog } from '~/ui/dialog'
 import { Icon } from '~/ui/icon'
 import { useToast } from '~/ui/toast'
-import { adminText } from '../../admin.i18n'
-import { AVATAR_MAX_BYTES, AVATAR_TYPES, useAvatar } from '../../api/profile'
-import type { GlobalUser } from '../../api/types'
+import { adminText } from '~/portals/admin/admin.i18n'
+import { AVATAR_MAX_BYTES, AVATAR_TYPES, useAvatar } from '~/portals/admin/api/profile'
+import type { GlobalUser } from '~/portals/admin/api/types'
 import { profileText } from './profile.i18n'
 
 const MAX_MB = AVATAR_MAX_BYTES / 1024 / 1024

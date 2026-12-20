@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useNavigate } from 'react-router'
 import { applyFieldErrors } from '~/lib/forms/apply-field-errors'
@@ -7,17 +7,16 @@ import { validationText } from '~/lib/forms/validation.i18n'
 import { useDict } from '~/lib/i18n/use-dict'
 import { Button } from '~/ui/button'
 import { Card, CardBody } from '~/ui/card'
-import { Field } from '~/ui/field'
 import { FormAlert } from '~/ui/form-alert'
 import { NoAccess } from '~/ui/no-access'
 import { PageHeader } from '~/ui/page-header'
-import { TextInput } from '~/ui/text-input'
 import { useToast } from '~/ui/toast'
-import { adminText } from '../../admin.i18n'
-import { PERMISSION } from '../../api/permissions'
-import { useCreateTenant } from '../../api/tenants'
-import { useAdminSession } from '../../auth/session-context'
+import { adminText } from '~/portals/admin/admin.i18n'
+import { PERMISSION } from '~/portals/admin/api/permissions'
+import { useCreateTenant } from '~/portals/admin/api/tenant-actions'
+import { useAdminSession } from '~/portals/admin/auth/session-context'
 import { SchoolCreatedDialog } from './school-created-dialog'
+import { SchoolCreateFields } from './school-create-fields'
 import { schoolFormText } from './school-detail.i18n'
 import {
   CREATE_FIELDS,
@@ -47,9 +46,8 @@ export function SchoolCreateScreen() {
     typedEmail: string
   } | null>(null)
 
-  const schema = useMemo(() => makeCreateSchema(v), [v])
   const form = useForm<CreateFormValues>({
-    resolver: zodResolver(schema),
+    resolver: zodResolver(makeCreateSchema(v)),
     defaultValues: emptyCreateForm(),
   })
 
@@ -77,8 +75,6 @@ export function SchoolCreateScreen() {
     if (created) navigate(`/admin/schools/${created.code}`, { replace: true })
   }
 
-  const { errors } = form.formState
-
   return (
     <form noValidate onSubmit={onSubmit} className="flex flex-col gap-6">
       <PageHeader title={text.createTitle} description={text.createDescription} />
@@ -87,53 +83,7 @@ export function SchoolCreateScreen() {
         <CardBody className="flex flex-col gap-6">
           <FormAlert message={formMessage} />
 
-          <Field label={text.fields.name} error={errors.name?.message} required>
-            {(props) => <TextInput {...props} {...form.register('name')} autoComplete="off" />}
-          </Field>
-
-          <Field
-            label={text.fields.adminEmail}
-            error={errors.admin_email?.message}
-            hint={text.fields.adminEmailHint}
-            required
-          >
-            {(props) => (
-              <TextInput {...props} {...form.register('admin_email')} type="email" dir="ltr" autoComplete="off" />
-            )}
-          </Field>
-
-          <Field
-            label={text.fields.adminPassword}
-            error={errors.admin_password?.message}
-            hint={v.passwordStrength}
-            required
-          >
-            {(props) => (
-              <TextInput
-                {...props}
-                {...form.register('admin_password')}
-                type="password"
-                dir="ltr"
-                autoComplete="new-password"
-              />
-            )}
-          </Field>
-
-          <Field
-            label={text.fields.adminPasswordConfirmation}
-            error={errors.admin_password_confirmation?.message}
-            required
-          >
-            {(props) => (
-              <TextInput
-                {...props}
-                {...form.register('admin_password_confirmation')}
-                type="password"
-                dir="ltr"
-                autoComplete="new-password"
-              />
-            )}
-          </Field>
+          <SchoolCreateFields form={form} />
         </CardBody>
       </Card>
 

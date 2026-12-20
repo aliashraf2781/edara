@@ -2,9 +2,9 @@ import { useDict } from '~/lib/i18n/use-dict'
 import { EmptyState } from '~/ui/empty-state'
 import { NoAccess } from '~/ui/no-access'
 import { PageHeader } from '~/ui/page-header'
-import { adminText } from '../../admin.i18n'
-import { PERMISSION } from '../../api/permissions'
-import { useAdminSession } from '../../auth/session-context'
+import { adminText } from '~/portals/admin/admin.i18n'
+import { PERMISSION } from '~/portals/admin/api/permissions'
+import { useAdminSession } from '~/portals/admin/auth/session-context'
 import { auditText } from './audit.i18n'
 
 /**

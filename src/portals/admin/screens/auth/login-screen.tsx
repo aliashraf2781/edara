@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Navigate, useNavigate } from 'react-router'
 import { z } from 'zod'
@@ -12,8 +12,8 @@ import { Field } from '~/ui/field'
 import { FormAlert } from '~/ui/form-alert'
 import { Icon } from '~/ui/icon'
 import { TextInput } from '~/ui/text-input'
-import { adminText } from '../../admin.i18n'
-import { useAdminLogin, useAdminToken } from '../../auth/use-admin-session'
+import { adminText } from '~/portals/admin/admin.i18n'
+import { useAdminLogin, useAdminToken } from '~/portals/admin/auth/use-admin-session'
 import { adminLoginText } from './login.i18n'
 
 const makeSchema = (v: ValidationText) =>
@@ -33,7 +33,7 @@ export function AdminLoginScreen() {
   const login = useAdminLogin()
   const [formMessage, setFormMessage] = useState<string | null>(null)
 
-  const schema = useMemo(() => makeSchema(v), [v])
+  const schema = makeSchema(v)
   const form = useForm<LoginForm>({
     resolver: zodResolver(schema),
     defaultValues: { email: '', password: '' },

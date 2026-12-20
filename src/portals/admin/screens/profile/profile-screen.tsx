@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { applyFieldErrors } from '~/lib/forms/apply-field-errors'
@@ -14,11 +14,11 @@ import { Field } from '~/ui/field'
 import { FormAlert } from '~/ui/form-alert'
 import { PageHeader } from '~/ui/page-header'
 import { Select } from '~/ui/select'
-import { Spinner } from '~/ui/spinner'
+import { LoadingBlock } from '~/ui/loading-block'
 import { TextInput } from '~/ui/text-input'
 import { useToast } from '~/ui/toast'
-import { adminText } from '../../admin.i18n'
-import { useProfile, useUpdateProfile } from '../../api/profile'
+import { adminText } from '~/portals/admin/admin.i18n'
+import { useProfile, useUpdateProfile } from '~/portals/admin/api/profile'
 import { AvatarCard } from './avatar-card'
 import { PasswordCard } from './password-card'
 import { profileText } from './profile.i18n'
@@ -44,7 +44,7 @@ export function AdminProfileScreen() {
   const updateProfile = useUpdateProfile()
   const [formMessage, setFormMessage] = useState<string | null>(null)
 
-  const schema = useMemo(() => makeSchema(v.required), [v.required])
+  const schema = makeSchema(v.required)
   const form = useForm<ProfileForm>({
     resolver: zodResolver(schema),
     values: {
@@ -68,10 +68,7 @@ export function AdminProfileScreen() {
 
   if (profile.isPending) {
     return (
-      <div className="flex items-center gap-3 text-muted">
-        <Spinner className="text-accent" label={shell.guard.loading} />
-        <p className="text-small">{shell.guard.loading}</p>
-      </div>
+      <LoadingBlock label={shell.guard.loading} />
     )
   }
 
