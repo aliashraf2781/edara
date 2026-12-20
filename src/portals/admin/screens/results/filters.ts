@@ -1,4 +1,4 @@
-import type { AdminReference } from '../../api/types'
+import type { AdminReference } from '~/portals/admin/api/school-data-types'
 
 export type FilterKey = 'term' | 'grade' | 'classroom' | 'subject' | 'search'
 export type FilterValues = Record<FilterKey, string>

@@ -1,7 +1,7 @@
 import { useDict } from '~/lib/i18n/use-dict'
 import { SearchInput } from '~/ui/search-input'
 import { Select, type SelectOption } from '~/ui/select'
-import type { AdminReference } from '../../api/types'
+import type { AdminReference } from '~/portals/admin/api/school-data-types'
 import type { FilterKey, FilterValues } from './filters'
 import { resultsText } from './results.i18n'
 

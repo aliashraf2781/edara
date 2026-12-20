@@ -1,6 +1,6 @@
-import { FAILED_LABEL, PASSED_LABEL, isQualitativePass } from '~/lib/curriculum'
+import { FAILED_LABEL, PASSED_LABEL, isQualitativePass } from '~/lib/qualitative'
 import { Stamp } from '~/ui/stamp'
-import type { GradingType } from '../../api/types'
+import type { GradingType } from '~/portals/admin/api/school-data-types'
 
 type MarkSource = {
   grading_type: GradingType
