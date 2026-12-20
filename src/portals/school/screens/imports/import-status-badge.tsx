@@ -14,7 +14,7 @@ export function ImportStatusBadge({ row }: { row: ImportReport }) {
     return isImportStalled(row) ? (
       <Stamp tone="attention">{text.statusStalled}</Stamp>
     ) : (
-      <span className="inline-flex items-center gap-2 text-small text-accent">
+      <span className="inline-flex items-center gap-2 text-small text-info">
         <Spinner className="size-4" />
         {text.statusProcessing}
       </span>

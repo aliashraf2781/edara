@@ -6,7 +6,7 @@ import { importsText } from './imports.i18n'
 import type { BannerKind } from './report-banner-kind'
 
 const TONE_CLASS = {
-  processing: 'border-accent/30 border-s-accent bg-accent/8 text-accent',
+  processing: 'border-info/30 border-s-info bg-info/10 text-info',
   clean: 'border-success/30 border-s-success bg-success/8 text-success',
   other: 'border-attention/30 border-s-attention bg-attention/8 text-attention',
 } as const

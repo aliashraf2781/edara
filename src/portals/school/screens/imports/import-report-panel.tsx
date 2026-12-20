@@ -31,7 +31,7 @@ function StatTile({ label, value }: { label: string; value: number | null }) {
 function InfoLine({ children }: { children: string }) {
   return (
     <p className="flex items-center gap-2 text-small text-muted">
-      <Icon name="info" className="size-4 text-accent" />
+      <Icon name="info" className="size-4 text-info" />
       {children}
     </p>
   )

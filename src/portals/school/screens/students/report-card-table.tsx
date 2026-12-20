@@ -1,15 +1,9 @@
+import { qualitativeRatingLabel } from '~/lib/qualitative'
 import { useDict } from '~/lib/i18n/use-dict'
 import { EmptyState } from '~/ui/empty-state'
 import { Stamp } from '~/ui/stamp'
 import type { StudentTermSubject } from '~/portals/school/api/types'
 import { studentsText } from './students.i18n'
-
-const QUALITATIVE_LABEL: Record<string, string> = {
-  exceeds_expectations: 'يفوق التوقعات',
-  meets_expectations: 'التوقعات',
-  sometimes_meets_expectations: 'أحيانا التوقعات',
-  below_expectations: 'أقل من التوقعات',
-}
 
 /**
  * The printed report-card layout: subjects run across as columns, the
@@ -35,13 +29,13 @@ export function ReportCardTable({
   const scoreCell = (subject: StudentTermSubject) => {
     if (subject.is_absent) return text.absent
     if (subject.grading_type === 'qualitative') {
-      return subject.qualitative_rating ? QUALITATIVE_LABEL[subject.qualitative_rating] : text.none
+      return qualitativeRatingLabel(subject.qualitative_rating) ?? text.none
     }
     return subject.score ?? text.none
   }
 
   return (
-    <div className="overflow-x-auto rounded-card border border-line bg-surface shadow-xs">
+    <div className="overflow-x-auto rounded-card bg-surface">
       <table className="w-full border-collapse text-body">
         <caption className="sr-only">{text.title}</caption>
         <thead>
@@ -86,12 +80,15 @@ export function ReportCardTable({
               {text.rows.score}
             </th>
             {subjects.map((subject) => (
-              <td key={subject.subject_id} className="px-4 text-center font-mono">
+              <td
+                key={subject.subject_id}
+                className={`px-4 text-center ${subject.grading_type === 'numeric' && !subject.is_absent ? 'font-mono' : ''}`}
+              >
                 {onEditSubject ? (
                   <button
                     type="button"
                     onClick={() => onEditSubject(subject)}
-                    className="rounded-control px-2 py-1 underline decoration-dotted underline-offset-4 hover:bg-sunken hover:text-accent"
+                    className="rounded-control px-2 py-1 underline decoration-dotted underline-offset-4 hover:bg-sunken hover:text-ink"
                     title={text.editHint}
                   >
                     {scoreCell(subject)}

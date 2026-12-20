@@ -21,9 +21,9 @@ export function ResultDetailCard({ record }: { record: Result }) {
           items={[
             {
               term: text.columns.mark,
-              value: markLabel(record, { absent: text.absent, none: shell.common.none, qualitative: text.qualitative }),
-              // Only a numeric mark is a numeral — اجتياز must stay RTL.
-              mono: record.grading_type === 'numeric',
+              value: markLabel(record, { absent: text.absent, none: shell.common.none }),
+              // Only a numeric mark is a numeral — expectation phrases and absent labels must stay RTL.
+              mono: record.grading_type === 'numeric' && !record.is_absent,
             },
             { term: text.gradingTypeLabel, value: text.gradingTypes[record.grading_type] },
             { term: shell.pickers.term, value: termName(record.term_id) },

@@ -5,6 +5,7 @@ import { yearLabel } from '~/portals/school/api/use-options'
 import { Button } from '~/ui/button'
 import { Card, CardBody, CardHeader } from '~/ui/card'
 import { Field } from '~/ui/field'
+import { FileDropzone } from '~/ui/file-dropzone'
 import { Icon } from '~/ui/icon'
 import { ProgressBar } from '~/ui/spinner'
 import { AttentionNote } from './attention-note'
@@ -61,15 +62,23 @@ export function UploadCard({
         <TermRequestNotices form={form} selection={selection} />
         <DetectionFallback form={form} academicYearId={academicYearId} />
 
-        <Field label={text.file} hint={text.fileHint} required>
+        <Field label={text.file} required>
           {(props) => (
-            <input
-              {...props}
-              ref={form.fileInput}
-              type="file"
+            <FileDropzone
+              id={props.id}
+              inputRef={form.fileInput}
+              file={file}
               accept={IMPORT_EXTENSIONS.join(',')}
-              onChange={(event) => form.setFile(event.target.files?.[0] ?? null)}
-              className="h-10 w-full rounded-control border border-line bg-surface px-3 py-2 text-small text-ink file:me-3 file:rounded-control file:border-0 file:bg-sunken file:px-3 file:py-1 file:text-ink"
+              disabled={isUploading}
+              ariaInvalid={props['aria-invalid']}
+              ariaDescribedBy={props['aria-describedby']}
+              labels={{
+                prompt: text.dropPrompt,
+                hint: text.fileHint,
+                choose: text.chooseFile,
+                clear: text.clearFile,
+              }}
+              onChange={form.setFile}
             />
           )}
         </Field>

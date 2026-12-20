@@ -26,6 +26,12 @@ export const reportsText: Dict<{
   noData: string
   pickTermBody: string
   openReports: string
+  charts: {
+    outcomeSplit: string
+    gradePassRate: string
+    subjectPassRate: string
+    other: string
+  }
 }> = {
   ar: {
     title: 'التقارير',
@@ -64,6 +70,12 @@ export const reportsText: Dict<{
     noData: 'لا نتائج منشورة',
     pickTermBody: 'اختر الترم من القائمة أعلاه لعرض الملخص.',
     openReports: 'فتح التقارير',
+    charts: {
+      outcomeSplit: 'توزيع النتائج',
+      gradePassRate: 'نسبة النجاح حسب الصف',
+      subjectPassRate: 'نسبة النجاح حسب المادة',
+      other: 'أخرى / راسب',
+    },
   },
   en: {
     title: 'Reports',
@@ -91,5 +103,11 @@ export const reportsText: Dict<{
     noData: 'No published results',
     pickTermBody: 'Pick a term from the list above to see the summary.',
     openReports: 'Open reports',
+    charts: {
+      outcomeSplit: 'Outcome breakdown',
+      gradePassRate: 'Pass rate by grade',
+      subjectPassRate: 'Pass rate by subject',
+      other: 'Other / failed',
+    },
   },
 }

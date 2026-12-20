@@ -1,6 +1,7 @@
 import { useDict } from '~/lib/i18n/use-dict'
 import { yearLabel } from '~/portals/school/api/use-options'
 import { schoolText } from '~/portals/school/school.i18n'
+import { Checkbox } from '~/ui/checkbox'
 import { Field } from '~/ui/field'
 import { Select } from '~/ui/select'
 import { importsText } from './imports.i18n'
@@ -40,19 +41,14 @@ export function TermPicker({ form, selection, isUploading }: TermPickerProps) {
         </Field>
       </div>
 
-      <label className="flex max-w-prose items-start gap-3 text-small text-ink">
-        <input
-          type="checkbox"
-          className="mt-1 size-4 shrink-0"
-          checked={form.allTerms}
-          disabled={isUploading}
-          onChange={(event) => form.pickAllTerms(event.target.checked)}
-        />
-        <span className="flex flex-col gap-1">
-          <span className="font-medium">{text.allTermsLabel}</span>
-          <span className="text-muted">{text.allTermsHint}</span>
-        </span>
-      </label>
+      <Checkbox
+        label={text.allTermsLabel}
+        description={text.allTermsHint}
+        checked={form.allTerms}
+        disabled={isUploading}
+        onChange={(event) => form.pickAllTerms(event.target.checked)}
+        className="max-w-prose"
+      />
     </>
   )
 }

@@ -1,4 +1,4 @@
-import { isQualitativePass } from '~/lib/qualitative'
+import { qualitativeRatingLabel } from '~/lib/qualitative'
 import { useTableParams } from '~/lib/hooks/use-table-params'
 import { useDict } from '~/lib/i18n/use-dict'
 import { DataTable, type Column } from '~/ui/data-table'
@@ -38,7 +38,9 @@ export function ArchiveScreen() {
 
   const mark = (row: ArchivedResult) => {
     if (row.is_absent) return text.absent
-    if (row.qualitative_rating !== null) return isQualitativePass(row.qualitative_rating) ? text.passed : text.failed
+    if (row.qualitative_rating !== null) {
+      return <span className="font-sans">{qualitativeRatingLabel(row.qualitative_rating)}</span>
+    }
     if (row.score === null) return shell.common.none
     return `${row.score} / ${row.max_score ?? 100}`
   }

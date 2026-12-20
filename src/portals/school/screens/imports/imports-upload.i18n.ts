@@ -24,6 +24,9 @@ export const importsUploadText: Dict<{
   yearDetectionFailed: string
   file: string
   fileHint: string
+  dropPrompt: string
+  chooseFile: string
+  clearFile: string
   upload: string
   uploading: string
   noFile: string
@@ -55,6 +58,9 @@ export const importsUploadText: Dict<{
     yearDetectionFailed: 'لم نتمكن من التعرف على العام الدراسي من هذا الملف — اختره يدويًا ثم أعد الرفع.',
     file: 'ملف النتائج',
     fileHint: 'xlsx أو xls أو csv، بحد أقصى ١٠ ميجابايت.',
+    dropPrompt: 'اسحب الملف وأفلته هنا أو اختره من جهازك',
+    chooseFile: 'اختيار ملف',
+    clearFile: 'إزالة',
     upload: 'رفع النتائج',
     uploading: 'جارٍ رفع النتائج',
     noFile: 'اختر ملفًا أولًا.',
@@ -86,6 +92,9 @@ export const importsUploadText: Dict<{
     yearDetectionFailed: "Couldn't detect the academic year from this file — pick it manually, then upload again.",
     file: 'Results file',
     fileHint: 'xlsx, xls or csv, 10 MB maximum.',
+    dropPrompt: 'Drag and drop a file here, or choose from your device',
+    chooseFile: 'Choose file',
+    clearFile: 'Remove',
     upload: 'Upload results',
     uploading: 'Uploading results',
     noFile: 'Choose a file first.',

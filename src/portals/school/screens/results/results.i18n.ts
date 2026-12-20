@@ -1,5 +1,4 @@
 import type { Dict } from '~/lib/i18n/locales'
-import { FAILED_LABEL, PASSED_LABEL } from '~/lib/qualitative'
 import type { QualitativeRating, ResultStatus } from '~/portals/school/api/types'
 
 export const resultsText: Dict<{
@@ -28,8 +27,6 @@ export const resultsText: Dict<{
   statuses: Record<ResultStatus, string>
   actions: Record<ResultStatus, string>
   ratings: Record<QualitativeRating, string>
-  /** The two words a pass/fail subject may carry — the sheet's own vocabulary. */
-  qualitative: { passed: string; failed: string }
   gradingTypeLabel: string
   gradingTypes: { numeric: string; qualitative: string }
   absent: string
@@ -106,13 +103,12 @@ export const resultsText: Dict<{
     },
     ratings: {
       exceeds_expectations: 'يفوق التوقعات',
-      meets_expectations: 'يحقق التوقعات',
-      sometimes_meets_expectations: 'يحقق التوقعات أحيانًا',
-      below_expectations: 'أقل من التوقعات',
+      meets_expectations: 'يلبي التوقعات',
+      sometimes_meets_expectations: 'يلبي التوقعات أحيانًا',
+      below_expectations: 'أقل من المتوقع',
     },
-    qualitative: { passed: PASSED_LABEL, failed: FAILED_LABEL },
     gradingTypeLabel: 'نوع التقييم',
-    gradingTypes: { numeric: 'درجات', qualitative: 'اجتياز / لم يجتز' },
+    gradingTypes: { numeric: 'بالدرجات', qualitative: 'وصفي' },
     absent: 'غائب',
     entryTitle: 'إدخال درجة',
     entryDescription: 'تُحفظ الدرجة كمسودة، ثم تمر بمراحل المراجعة.',
@@ -191,9 +187,8 @@ export const resultsText: Dict<{
       sometimes_meets_expectations: 'Sometimes meets expectations',
       below_expectations: 'Below expectations',
     },
-    qualitative: { passed: 'Passed', failed: 'Not passed' },
     gradingTypeLabel: 'Grading',
-    gradingTypes: { numeric: 'Marks', qualitative: 'Pass / fail' },
+    gradingTypes: { numeric: 'Numeric', qualitative: 'Qualitative' },
     absent: 'Absent',
     entryTitle: 'Enter a mark',
     entryDescription: 'The mark is saved as a draft, then moves through review.',
