@@ -8,6 +8,7 @@ import { RequireAdmin } from '~/portals/admin/layout/require-admin'
 import { PrintError } from '../print/print-error'
 import { PrintLoading } from '../print/print-loading'
 import { usePrintEdits } from '../print/use-print-edits'
+import { StudentSwitcher } from '../print/student-switcher'
 import { printPage } from '../print-page'
 import { statementText } from './enrollment-statement.i18n'
 import type { StatementDetails } from './statement-details'
@@ -57,6 +58,10 @@ function Statement() {
         </Button>
 
         <div className="flex flex-wrap items-center gap-2">
+          <StudentSwitcher
+            schoolCode={code}
+            onPick={(student) => navigate(`/admin/schools/${code}/students/${student.id}/enrollment-statement`)}
+          />
           <Button onClick={edits.open}>
             <Icon name="pencil" />
             {text.fill}

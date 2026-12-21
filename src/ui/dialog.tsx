@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Button } from './button'
+import { cn } from './cn'
 import { useModalElement } from './use-modal-element'
 
 interface DialogProps {
@@ -9,9 +10,10 @@ interface DialogProps {
   children: ReactNode
   footer: ReactNode
   busy?: boolean
+  wide?: boolean
 }
 
-export function Dialog({ open, onClose, title, children, footer, busy = false }: DialogProps) {
+export function Dialog({ open, onClose, title, children, footer, busy = false, wide = false }: DialogProps) {
   const { ref, onBackdropClick } = useModalElement(open, onClose)
 
   return (
@@ -21,7 +23,11 @@ export function Dialog({ open, onClose, title, children, footer, busy = false }:
       onClose={busy ? undefined : onClose}
       onCancel={busy ? (event) => event.preventDefault() : undefined}
       onClick={busy ? undefined : onBackdropClick}
-      className="animate-dialog-in m-auto w-[calc(100%-2rem)] max-w-md rounded-card border border-line bg-surface p-0 text-ink backdrop:bg-scrim sm:w-full"
+      className={cn(
+        'animate-dialog-in m-auto w-[calc(100%-2rem)] rounded-card',
+        wide ? 'max-w-3xl overflow-visible' : 'max-w-md',
+        'border border-line bg-surface p-0 text-ink backdrop:bg-scrim sm:w-full',
+      )}
     >
       <div className="flex flex-col gap-5 p-6">
         <h2 className="text-h1 font-semibold text-ink">{title}</h2>

@@ -53,8 +53,10 @@ function StudentExtract() {
       <style>{EXTRACT_CSS}</style>
 
       <ExtractToolbar
+        schoolCode={code}
         onBack={() => navigate(`/admin/schools/${code}/students/${id}`)}
         onFill={edits.open}
+        onPickStudent={(student) => navigate(`/admin/schools/${code}/students/${student.id}/print`)}
         term={{ value: term?.term_id ?? '', options: termOptions, onChange: (value) => setValue('term', value) }}
         kind={
           selection.internationalAllowed

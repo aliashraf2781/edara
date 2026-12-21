@@ -5,6 +5,8 @@ export const documentsText: Dict<{
   description: string
   stepStage: string
   changeStage: string
+  allStages: string
+  stageFilter: string
   stages: Record<'primary' | 'preparatory' | 'secondary', { name: string; hint: string }>
   term: string
   pickSchool: string
@@ -33,6 +35,8 @@ export const documentsText: Dict<{
     description: 'استخرج بيان قيد أو مستخرج نتيجة رسمي لأي طالب في أي مدرسة.',
     stepStage: 'الخطوة ١ — اختر المرحلة',
     changeStage: 'تغيير المرحلة',
+    allStages: 'كل المراحل',
+    stageFilter: 'المرحلة التعليمية',
     stages: {
       primary: { name: 'المرحلة الابتدائية', hint: 'من الصف الأول إلى السادس.' },
       preparatory: { name: 'المرحلة الإعدادية', hint: 'من الصف الأول إلى الثالث الإعدادي.' },
@@ -65,6 +69,8 @@ export const documentsText: Dict<{
     description: 'Generate an enrollment statement or an official result extract for any student in any school.',
     stepStage: 'Step 1 — choose the stage',
     changeStage: 'Change stage',
+    allStages: 'All stages',
+    stageFilter: 'Educational stage',
     stages: {
       primary: { name: 'Primary stage', hint: 'Grades 1 to 6.' },
       preparatory: { name: 'Preparatory stage', hint: 'Grades 7 to 9.' },
