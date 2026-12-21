@@ -127,10 +127,10 @@ ${PRINT_FONT_FACE}
 .extract .title-wrap{
   display:flex;
   justify-content:center;
-  margin:-36px 0 14px;
+  margin:-55px 0 14px;
 }
 .extract .title-box{
-  padding:6px 26px;
+  padding:0 26px;
   font-weight:900;
   font-size:40px;
   display:flex;
