@@ -17,7 +17,7 @@ type SelectProps = ComponentProps<'select'> & {
 }
 
 export function Select({
-  options,
+  options: rawOptions,
   placeholder,
   compact = false,
   className,
@@ -33,6 +33,8 @@ export function Select({
   ...rest
 }: SelectProps) {
   const text = useDict(controlsText)
+  // The API sends numeric ids, but the field's value is always a string (URL or form), so `===` never matched.
+  const options = rawOptions.map((option) => ({ ...option, value: String(option.value) }))
   const { rootRef, triggerRef, open, openAbove, measureAndToggle, close } = useDismissiblePopover(280)
   const [activeIndex, setActiveIndex] = useState(0)
 
