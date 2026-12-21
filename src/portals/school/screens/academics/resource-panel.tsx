@@ -40,6 +40,9 @@ type ResourcePanelProps<T, F extends FieldValues> = {
  * resources. Only the columns, the schema and the fields differ.
  */
 export function ResourcePanel<T, F extends FieldValues>(props: ResourcePanelProps<T, F>) {
+  // React Hook Form mutates `form.formState` in place, so the compiler would
+  // cache the fields' JSX and validation errors would never appear.
+  'use no memo'
   const { resource, title, query, columns, rowKey, rowLabel, renderFields, editable, empty } = props
   const text = useDict(academicsText)
   const shell = useDict(schoolText)

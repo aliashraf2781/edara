@@ -23,6 +23,8 @@ const FORM_ID = 'edit-global-user'
 const hasAdminRole = (roles: readonly string[]) => roles.some((role) => ADMIN_ROLES.includes(role))
 
 export function EditUserDrawer({ user, onClose }: { user: GlobalUser; onClose: () => void }) {
+  // Fields read RHF's in-place formState; the compiler would cache them and hide errors.
+  'use no memo'
   const text = useDict(globalUsersText)
   const shell = useDict(adminText)
   const v = useDict(validationText)

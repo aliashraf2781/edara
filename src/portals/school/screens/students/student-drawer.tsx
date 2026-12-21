@@ -32,6 +32,8 @@ interface StudentDrawerProps {
 }
 
 export function StudentDrawer({ open, student, onClose }: StudentDrawerProps) {
+  // Fields read RHF's in-place formState; the compiler would cache them and hide errors.
+  'use no memo'
   const text = useDict(studentsText)
   const shell = useDict(schoolText)
   const v = useDict(validationText)

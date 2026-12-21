@@ -29,6 +29,8 @@ import {
 } from './school-form'
 
 export function OverviewTab({ tenant }: { tenant: Tenant }) {
+  // Fields read RHF's in-place formState; the compiler would cache them and hide errors.
+  'use no memo'
   const text = useDict(schoolFormText)
   const labels = useDict(schoolsText)
   const shell = useDict(adminText)

@@ -33,6 +33,8 @@ interface ResultEntryDrawerProps {
 }
 
 export function ResultEntryDrawer({ open, onClose, editContext }: ResultEntryDrawerProps) {
+  // Fields read RHF's in-place formState; the compiler would cache them and hide errors.
+  'use no memo'
   const text = useDict(resultsText)
   const shell = useDict(schoolText)
   const v = useDict(validationText)

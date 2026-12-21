@@ -25,6 +25,8 @@ interface StaffDrawerProps {
 }
 
 export function StaffDrawer({ open, staff, onClose }: StaffDrawerProps) {
+  // Fields read RHF's in-place formState; the compiler would cache them and hide errors.
+  'use no memo'
   const text = useDict(staffText)
   const shell = useDict(schoolText)
   const v = useDict(validationText)

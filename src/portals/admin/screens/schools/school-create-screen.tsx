@@ -32,6 +32,8 @@ import {
  * the operator sets the Super Admin's password themselves, right here.
  */
 export function SchoolCreateScreen() {
+  // Fields read RHF's in-place formState; the compiler would cache them and hide errors.
+  'use no memo'
   const text = useDict(schoolFormText)
   const shell = useDict(adminText)
   const v = useDict(validationText)

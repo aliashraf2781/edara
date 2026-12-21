@@ -14,6 +14,8 @@ interface SubjectFieldsProps {
 }
 
 export function SubjectFields({ form, isEditing }: SubjectFieldsProps) {
+  // Fields read RHF's in-place formState; the compiler would cache them and hide errors.
+  'use no memo'
   const text = useDict(academicsText)
   const grades = useGradeOptions()
   const stages = useStageOptions()

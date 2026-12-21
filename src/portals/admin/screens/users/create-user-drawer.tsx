@@ -19,6 +19,8 @@ const EMPTY_USER: UserFormValues = { name: '', email: '', password: '', password
 const FORM_ID = 'create-global-user'
 
 export function CreateUserDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
+  // Fields read RHF's in-place formState; the compiler would cache them and hide errors.
+  'use no memo'
   const text = useDict(globalUsersText)
   const shell = useDict(adminText)
   const v = useDict(validationText)
