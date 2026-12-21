@@ -80,13 +80,33 @@ export type Role = {
   updatedAt: string
 }
 
+export type AuditCauser = { name: string | null; type: 'school' | 'platform' | null }
+
+/** `null` means the field changed but its value is private and not kept. */
+export type AuditChange = { old: unknown; new: unknown } | null
+
 export type AuditLogEntry = {
   id: string
   logName: string
+  event: string | null
   description: string
-  subjectType: string | null
   causerId: string | null
+  causer: AuditCauser
+  school: { code: string; name: string } | null
+  subjectType: string | null
+  subjectId: string | null
+  subjectName: string | null
+  changes: Record<string, AuditChange>
+  details: Record<string, unknown>
+  ip: string | null
+  userAgent: string | null
   createdAt: string
+}
+
+export type AuditEventGroup = {
+  category: string
+  label: string
+  events: { event: string; label: string }[]
 }
 
 export type AdminIdentity = {

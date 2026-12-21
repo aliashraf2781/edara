@@ -10,7 +10,6 @@ export const adminText: Dict<{
     roles: string
     audit: string
     profile: string
-    comingSoon: string
     groups: { overview: string; results: string; access: string; account: string }
   }
   header: {
@@ -48,7 +47,6 @@ export const adminText: Dict<{
       roles: 'الأدوار',
       audit: 'سجل التدقيق',
       profile: 'حسابي',
-      comingSoon: 'قريبًا',
       groups: {
         overview: 'نظرة عامة',
         results: 'النتائج والإحصاءات',
@@ -99,7 +97,6 @@ export const adminText: Dict<{
       roles: 'Roles',
       audit: 'Audit log',
       profile: 'My profile',
-      comingSoon: 'Coming soon',
       groups: {
         overview: 'Overview',
         results: 'Results & statistics',

@@ -13,7 +13,10 @@ export const adminKeys = {
   users: () => [...adminKeys.all, 'users'] as const,
   userList: (params: QueryParams) => [...adminKeys.users(), 'list', params] as const,
   roles: () => [...adminKeys.all, 'roles'] as const,
-  auditLogs: (params: QueryParams) => [...adminKeys.all, 'audit-logs', params] as const,
+  audit: () => [...adminKeys.all, 'audit-logs'] as const,
+  // `description` is translated server-side, so the locale is part of the key.
+  auditLogs: (params: QueryParams, locale: string) => [...adminKeys.audit(), 'list', locale, params] as const,
+  auditEvents: (locale: string) => [...adminKeys.audit(), 'events', locale] as const,
   reference: (code: string) => [...adminKeys.all, 'reference', code] as const,
   insights: () => [...adminKeys.all, 'insights'] as const,
   schoolInsights: (termId: string) => [...adminKeys.insights(), 'schools', termId] as const,

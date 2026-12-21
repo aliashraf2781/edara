@@ -10,7 +10,6 @@ interface NavItem {
   label: string
   icon: IconName
   permission: string | null
-  pending?: boolean
 }
 
 export function AdminSidebar({ onToggleCollapse }: { onToggleCollapse: () => void }) {
@@ -27,7 +26,7 @@ export function AdminSidebar({ onToggleCollapse }: { onToggleCollapse: () => voi
   const access: NavItem[] = [
     { to: '/admin/users', label: text.nav.users, icon: 'users', permission: PERMISSION.viewGlobalUsers },
     { to: '/admin/roles', label: text.nav.roles, icon: 'shield', permission: PERMISSION.viewGlobalUsers },
-    { to: '/admin/audit-log', label: text.nav.audit, icon: 'clock', permission: PERMISSION.viewAuditLog, pending: true },
+    { to: '/admin/audit-log', label: text.nav.audit, icon: 'clock', permission: PERMISSION.viewAuditLog },
   ]
   const account: NavItem[] = [{ to: '/admin/profile', label: text.nav.profile, icon: 'user', permission: null }]
 
@@ -56,19 +55,7 @@ export function AdminSidebar({ onToggleCollapse }: { onToggleCollapse: () => voi
 
       <SidebarNavGroup label={text.nav.groups.access}>
         {visible(access).map((item) => (
-          <SidebarNavLink
-            key={item.to}
-            to={item.to}
-            icon={item.icon}
-            label={item.label}
-            badge={
-              item.pending ? (
-                <span className="rounded-pill bg-sunken px-2 py-0.5 text-[11px] font-medium text-muted">
-                  {text.nav.comingSoon}
-                </span>
-              ) : undefined
-            }
-          />
+          <SidebarNavLink key={item.to} to={item.to} icon={item.icon} label={item.label} />
         ))}
       </SidebarNavGroup>
 
