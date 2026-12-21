@@ -23,7 +23,7 @@ import { resultsText } from './results.i18n'
 import { StudentReportModal } from './student-report-modal'
 
 const PER_PAGE = 20
-const DEFAULTS = { term: '', grade: '', classroom: '', search: '' } as const
+const DEFAULTS = { term: '', stage: '', grade: '', search: '' } as const
 
 /**
  * Browsing results here means finding a student and reading their whole
@@ -44,14 +44,14 @@ export function ResultsListScreen() {
     page,
     perPage: PER_PAGE,
     search,
+    stageId: values.stage || undefined,
     gradeId: values.grade || undefined,
-    classroomId: values.classroom || undefined,
   })
 
-  // Narrowing the grade invalidates whatever classroom was picked. Both go
+  // Changing the stage invalidates whatever grade was picked. Both go
   // through one setValues() call: two setValue() calls in the same tick race
   // in react-router's setSearchParams and only the last one lands.
-  const changeGrade = (value: string) => setValues({ grade: value, classroom: '' })
+  const changeStage = (value: string) => setValues({ stage: value, grade: '' })
 
   const editContext =
     editingSubject && selectedStudent
@@ -86,7 +86,7 @@ export function ResultsListScreen() {
         }
       />
 
-      <ResultsFilters values={values} onChange={setValue} onGradeChange={changeGrade} />
+      <ResultsFilters values={values} onChange={setValue} onStageChange={changeStage} />
 
       <SearchInput
         label={text.searchLabel}

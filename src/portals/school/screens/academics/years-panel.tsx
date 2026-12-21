@@ -1,6 +1,8 @@
 import { useWatch, type UseFormReturn } from 'react-hook-form'
 import { z } from 'zod'
+import { formatDate, toDateInput } from '~/lib/format'
 import { validationText } from '~/lib/forms/validation.i18n'
+import { useLocale } from '~/lib/i18n/locale-context'
 import { useDict } from '~/lib/i18n/use-dict'
 import type { AcademicYear } from '~/portals/school/api/types'
 import { DateRangePicker } from '~/ui/date-range-picker'
@@ -50,6 +52,7 @@ function YearRangeField({ form }: { form: UseFormReturn<YearFormValues> }) {
 export function YearsPanel() {
   const text = useDict(academicsText)
   const v = useDict(validationText)
+  const { locale } = useLocale()
 
   const schema = z.object({
     code: z.string().trim().min(1, v.required),
@@ -72,8 +75,8 @@ export function YearsPanel() {
       toForm={(row) => ({
         code: row.code,
         name: row.name,
-        starts_on: row.starts_on,
-        ends_on: row.ends_on,
+        starts_on: toDateInput(row.starts_on),
+        ends_on: toDateInput(row.ends_on),
       })}
       columns={[
         { key: 'code', header: text.fields.code, cell: (row) => <span className="font-mono">{row.code}</span> },
@@ -87,8 +90,8 @@ export function YearsPanel() {
             </span>
           ),
         },
-        { key: 'starts', header: text.fields.startsOn, numeric: true, cell: (row) => row.starts_on },
-        { key: 'ends', header: text.fields.endsOn, numeric: true, cell: (row) => row.ends_on },
+        { key: 'starts', header: text.fields.startsOn, numeric: true, cell: (row) => formatDate(row.starts_on, locale) },
+        { key: 'ends', header: text.fields.endsOn, numeric: true, cell: (row) => formatDate(row.ends_on, locale) },
       ]}
       renderFields={(form) => (
         <>

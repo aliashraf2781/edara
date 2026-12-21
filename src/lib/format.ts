@@ -21,19 +21,23 @@ const formatterFor = (locale: Locale, options: Intl.DateTimeFormatOptions, tag: 
   return formatter
 }
 
+/** Date pickers only understand `YYYY-MM-DD`; the API may send a full timestamp for the same day. */
+export const toDateInput = (value: string | null | undefined): string => value?.match(/^\d{4}-\d{2}-\d{2}/)?.[0] ?? ''
+
 export const formatDate = (value: string | null | undefined, locale: Locale): string => {
   const date = parseApiDate(value)
   if (!date) return '—'
   return formatterFor(locale, { year: 'numeric', month: 'short', day: '2-digit' }, 'date').format(date)
 }
 
-export const formatDateTime = (value: string | null | undefined, locale: Locale): string => {
+/** `timeZone` pins the clock to one zone (audit rows are filtered by Egypt days, so they are shown in Egypt time). */
+export const formatDateTime = (value: string | null | undefined, locale: Locale, timeZone?: string): string => {
   const date = parseApiDate(value)
   if (!date) return '—'
   return formatterFor(
     locale,
-    { year: 'numeric', month: 'short', day: '2-digit', hour: '2-digit', minute: '2-digit' },
-    'datetime',
+    { year: 'numeric', month: 'short', day: '2-digit', hour: '2-digit', minute: '2-digit', timeZone },
+    timeZone ? `datetime:${timeZone}` : 'datetime',
   ).format(date)
 }
 

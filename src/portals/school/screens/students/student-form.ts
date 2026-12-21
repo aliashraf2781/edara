@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { toDateInput } from '~/lib/format'
 import type { ValidationText } from '~/lib/forms/validation.i18n'
 import type { Student } from '~/portals/school/api/types'
 
@@ -48,7 +49,7 @@ export const studentToForm = (student: Student): StudentForm => ({
   father_name: student.father_name ?? '',
   family_name: student.family_name ?? '',
   gender: student.gender,
-  birth_date: student.birth_date ?? '',
+  birth_date: toDateInput(student.birth_date),
   guardian_name: student.guardian_name ?? '',
   guardian_phone: student.guardian_phone ?? '',
 })

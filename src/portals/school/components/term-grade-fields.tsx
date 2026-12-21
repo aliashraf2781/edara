@@ -16,6 +16,8 @@ type PickerProps = {
   className?: string
 }
 
+type GradeFieldProps = PickerProps & { stageId?: string }
+
 export function TermField({ value, onChange, placeholder, label, required, error, className }: PickerProps) {
   const text = useDict(schoolText)
   const options = useAllExamPeriodOptions()
@@ -40,9 +42,9 @@ export function TermField({ value, onChange, placeholder, label, required, error
   )
 }
 
-export function GradeField({ value, onChange, placeholder, label, required, error, className }: PickerProps) {
+export function GradeField({ value, onChange, placeholder, label, required, error, className, stageId }: GradeFieldProps) {
   const text = useDict(schoolText)
-  const options = useGradeOptions()
+  const options = useGradeOptions(stageId)
 
   return (
     <Field label={label ?? text.pickers.grade} required={required} error={error} className={className}>

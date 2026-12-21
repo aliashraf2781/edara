@@ -8,16 +8,16 @@ export type StudentListParams = {
   page: number
   perPage: number
   search: string
+  stageId?: string
   gradeId?: string
-  classroomId?: string
 }
 
 const toQuery = (params: StudentListParams): QueryParams => ({
   page: params.page,
   per_page: params.perPage,
   search: params.search,
+  educational_stage_id: params.stageId,
   grade_id: params.gradeId,
-  classroom_id: params.classroomId,
 })
 
 /** Search covers student code, national ID and first/family name. */

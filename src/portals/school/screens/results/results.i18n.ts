@@ -12,7 +12,8 @@ export const resultsText: Dict<{
     subject: string
     status: string
     anyStatus: string
-    anyClassroom: string
+    stage: string
+    anyStage: string
     anySubject: string
   }
   columns: {
@@ -73,7 +74,8 @@ export const resultsText: Dict<{
       subject: 'المادة',
       status: 'الحالة',
       anyStatus: 'كل الحالات',
-      anyClassroom: 'كل الفصول',
+      stage: 'المرحلة',
+      anyStage: 'كل المراحل',
       anySubject: 'كل المواد',
     },
     columns: {
@@ -153,7 +155,8 @@ export const resultsText: Dict<{
       subject: 'Subject',
       status: 'Status',
       anyStatus: 'Any status',
-      anyClassroom: 'All classrooms',
+      stage: 'Stage',
+      anyStage: 'All stages',
       anySubject: 'All subjects',
     },
     columns: {
