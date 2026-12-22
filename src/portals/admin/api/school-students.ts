@@ -9,7 +9,8 @@ export type SchoolStudentParams = {
   perPage: number
   search: string
   gradeId: string
-  classroomId: string
+  classroomId?: string
+  stage?: string
 }
 
 export const studentQuery = (params: SchoolStudentParams): QueryParams => ({
@@ -18,6 +19,7 @@ export const studentQuery = (params: SchoolStudentParams): QueryParams => ({
   search: params.search,
   grade_id: params.gradeId,
   classroom_id: params.classroomId,
+  stage: params.stage,
 })
 
 export function useSchoolStudents(code: string, params: SchoolStudentParams, enabled = true) {

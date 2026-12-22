@@ -2,21 +2,24 @@ import { useDict } from '~/lib/i18n/use-dict'
 import { SearchInput } from '~/ui/search-input'
 import { Select, type SelectOption } from '~/ui/select'
 import type { AdminReference } from '~/portals/admin/api/school-data-types'
-import type { FilterKey, FilterValues } from './filters'
+import { documentsText } from '../documents/documents.i18n'
+import { STAGES } from '../documents/stages'
+import { gradesInStage, type FilterKey, type FilterValues } from './filters'
 import { resultsText } from './results.i18n'
 
 type ToolbarProps = {
   reference: AdminReference | undefined
   values: FilterValues
-  /** Trimmed down on the students screen, which has no term or subject. */
+  /** Each screen picks the filters its data can answer. */
   fields?: readonly FilterKey[]
   onChange: (key: FilterKey, value: string) => void
 }
 
-const ALL_FIELDS: readonly FilterKey[] = ['search', 'term', 'grade', 'classroom', 'subject']
+const ALL_FIELDS: readonly FilterKey[] = ['search', 'term', 'stage', 'grade', 'classroom', 'subject']
 
 export function ResultsToolbar({ reference, values, fields = ALL_FIELDS, onChange }: ToolbarProps) {
   const text = useDict(resultsText)
+  const stageText = useDict(documentsText)
 
   const classrooms = (reference?.classrooms ?? []).filter(
     (room) => values.grade === '' || room.grade_id === values.grade,
@@ -48,13 +51,23 @@ export function ResultsToolbar({ reference, values, fields = ALL_FIELDS, onChang
         />
       ) : null}
 
+      {show('stage') ? (
+        <Select
+          aria-label={stageText.stageFilter}
+          placeholder={stageText.allStages}
+          value={values.stage}
+          onChange={(event) => onChange('stage', event.target.value)}
+          options={STAGES.map(({ id }) => option(id, stageText.stages[id].name))}
+        />
+      ) : null}
+
       {show('grade') ? (
         <Select
           aria-label={text.filters.grade}
           placeholder={text.filters.allGrades}
           value={values.grade}
           onChange={(event) => onChange('grade', event.target.value)}
-          options={(reference?.grades ?? []).map((grade) => option(grade.id, grade.name))}
+          options={gradesInStage(reference, values.stage).map((grade) => option(grade.id, grade.name))}
         />
       ) : null}
 
