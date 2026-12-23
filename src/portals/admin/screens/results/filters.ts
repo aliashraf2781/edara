@@ -24,12 +24,14 @@ export function narrowFilters(
   values: FilterValues,
 ): FilterValues {
   if (!reference || values.grade === '') return values
-  if (!gradesInStage(reference, values.stage).some((grade) => grade.id === values.grade)) {
+  // The API sends numeric ids while filter values come from the URL as strings,
+  // so every comparison goes through String().
+  if (!gradesInStage(reference, values.stage).some((grade) => String(grade.id) === values.grade)) {
     return { ...values, grade: '', classroom: '', subject: '' }
   }
 
   const inGrade = (list: readonly { id: string; grade_id: string }[], id: string) =>
-    id === '' || list.some((row) => row.id === id && row.grade_id === values.grade)
+    id === '' || list.some((row) => String(row.id) === id && String(row.grade_id) === values.grade)
 
   return {
     ...values,

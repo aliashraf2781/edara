@@ -22,10 +22,10 @@ export function ResultsToolbar({ reference, values, fields = ALL_FIELDS, onChang
   const stageText = useDict(documentsText)
 
   const classrooms = (reference?.classrooms ?? []).filter(
-    (room) => values.grade === '' || room.grade_id === values.grade,
+    (room) => values.grade === '' || String(room.grade_id) === values.grade,
   )
   const subjects = (reference?.subjects ?? []).filter(
-    (subject) => values.grade === '' || subject.grade_id === values.grade,
+    (subject) => values.grade === '' || String(subject.grade_id) === values.grade,
   )
 
   const option = (value: string, label: string): SelectOption => ({ value, label })
