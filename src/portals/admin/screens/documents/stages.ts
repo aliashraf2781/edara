@@ -10,10 +10,24 @@ export const STAGES: readonly { id: StageId; first: number; last: number }[] = [
   { id: 'secondary', first: 10, last: 12 },
 ]
 
-const isInStage = (grade: GradeStat, stage: StageId) => {
-  const level = gradeLevelFromName(grade.grade_name)
+export const isLevelInStage = (level: number | undefined, stage: StageId) => {
   const range = STAGES.find((row) => row.id === stage)!
   return level !== undefined && level >= range.first && level <= range.last
+}
+
+/** A school's headline figures recounted from just these grades; zeroes when there are none. */
+export function totalsForGrades(row: SchoolStats, grades: readonly GradeStat[]): SchoolStats {
+  const results = grades.reduce((sum, grade) => sum + grade.total, 0)
+  const passed = grades.reduce((sum, grade) => sum + grade.passed, 0)
+  const weighted = grades.reduce((sum, grade) => sum + grade.average * grade.total, 0)
+  return {
+    ...row,
+    students: grades.reduce((sum, grade) => sum + grade.students, 0),
+    results,
+    passed,
+    passRate: results > 0 ? passed / results : 0,
+    average: results > 0 ? weighted / results : 0,
+  }
 }
 
 /**
@@ -23,18 +37,8 @@ const isInStage = (grade: GradeStat, stage: StageId) => {
 export function statsForStage(row: SchoolStats, stage: StageId): SchoolStats | null {
   if (row.byGrade.length === 0) return row.results > 0 ? row : null
 
-  const grades = row.byGrade.filter((grade) => isInStage(grade, stage) && grade.total > 0)
-  if (grades.length === 0) return null
-
-  const results = grades.reduce((sum, grade) => sum + grade.total, 0)
-  const passed = grades.reduce((sum, grade) => sum + grade.passed, 0)
-  const weighted = grades.reduce((sum, grade) => sum + grade.average * grade.total, 0)
-  return {
-    ...row,
-    students: grades.reduce((sum, grade) => sum + grade.students, 0),
-    results,
-    passed,
-    passRate: passed / results,
-    average: weighted / results,
-  }
+  const grades = row.byGrade.filter(
+    (grade) => isLevelInStage(gradeLevelFromName(grade.grade_name), stage) && grade.total > 0,
+  )
+  return grades.length > 0 ? totalsForGrades(row, grades) : null
 }

@@ -30,7 +30,7 @@ export function SchoolStudentsScreen() {
 
   const allowed = can(PERMISSION.viewTenant) || can(PERMISSION.viewTenants)
   const reference = useAdminReference(code)
-  const filters = narrowFilters(reference.data, { ...values, term: '', subject: '' })
+  const filters = narrowFilters(reference.data, { ...values, term: '', stage: '', subject: '' })
   const stats = useSchoolStats(code, '', allowed)
   const students = useSchoolStudents(
     code,
@@ -51,7 +51,7 @@ export function SchoolStudentsScreen() {
         fields={FIELDS}
         values={filters}
         onChange={(key, value) => {
-          if (key === 'term' || key === 'subject') return
+          if (key === 'term' || key === 'stage' || key === 'subject') return
           setValue(key, value)
         }}
       />
